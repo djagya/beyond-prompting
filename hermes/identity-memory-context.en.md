@@ -12,12 +12,12 @@ What the model sees at session start, top to bottom:
 
 | # | Slot | Source | Cap | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | Identity | `$HERMES_HOME/SOUL.md` only, never the working dir | `context_file_max_chars` when set, else a model-scaled cap with a 20,000-character floor (see §4) | Injected verbatim up to the cap. |
-| 2 | Topology | `$HERMES_HOME/ARCHITECTURE.md` | same cap as SOUL | On the fork build used here. Profile-scoped and independent of the working directory; also loaded in identity-bearing cron runs that have no project context. |
+| 1 | Identity | `$HERMES_HOME/SOUL.md` only, never the working dir | `context_file_max_chars` when set, else a model-scaled cap: a share of the model's context window, never below 20,000 characters (see §4) | Injected verbatim up to the cap. |
+| 2 | Topology (fork build) | `$HERMES_HOME/ARCHITECTURE.md` | same cap as SOUL | Profile-scoped and independent of the working directory. Also loaded in identity-bearing cron runs that have no project context. |
 | 3 | Tool guidance | built in | — | — |
 | 4 | Memory | `$HERMES_HOME/memories/MEMORY.md`, `USER.md` | `memory.memory_char_limit`, `memory.user_char_limit` | **Frozen at session start**; over the cap every entry still loads, but each new add is refused. This install sets both limits above the upstream defaults; read the effective values with `hermes config get`. |
 | 5 | Skills index | names + descriptions only | — | Full skill loaded on demand (`skills_list()` → `skill_view(name)`). |
-| 6 | Project context | first match from the working dir: `.hermes.md` → `AGENTS.override.md` → `AGENTS.md` → `CLAUDE.md` → `.cursorrules` / `.cursor/rules/*.mdc` | `context_file_max_chars` when set, otherwise a model-scaled cap | Only **one** type loads (§5). |
+| 6 | Project context | first type found from the working dir: `.hermes.md` (or `HERMES.md`, nearest one up to the git root) → `AGENTS.override.md` / `AGENTS.md` (git root down to the working dir) → `CLAUDE.md` → `.cursorrules` / `.cursor/rules/*.mdc` | `context_file_max_chars` when set, otherwise a model-scaled cap | Only **one** type loads (§5). Empty files are skipped. |
 | 7 | Timestamp, platform hints | built in | — | — |
 | 8 | Optional `/personality` overlay | config | — | — |
 
@@ -28,7 +28,7 @@ What bites in practice:
 - **The middle of an over-cap file is lost.** Past the cap, SOUL, ARCHITECTURE and project files keep their first 70% and last 20% around a marker that tells the agent to `read_file` the rest; Hermes logs a warning and shows a status line in chat. Whatever sat in the middle no longer shapes behaviour. Guard sizes in a script (§4) instead of waiting for that warning.
 - **Memory over its limit stops learning.** A store pushed over its limit (a hand edit, a lowered limit, an external writer) is not truncated: every entry still loads, so the prompt carries the whole oversized block, and every later add is refused until the store is back under. Only a log line says so; the agent simply stops saving new facts.
 - **Frozen snapshot.** A memory change made during a session takes effect next session. "I told you yesterday" with a still-open session is a frozen-snapshot problem, not a forgetting problem.
-- **Cron is different.** A cron job without a `workdir` loads no project context. An invariant that lives only in project context is invisible to scheduled runs; on the fork build used here, `ARCHITECTURE.md` still loads there, so scheduled-run invariants go in it.
+- **Cron is different.** A cron job without a `workdir` loads no project context. An invariant that lives only in project context is invisible to scheduled runs. `ARCHITECTURE.md` (row 2) still loads there, so put scheduled-run invariants in it.
 
 ## 2. Where things belong
 
@@ -128,7 +128,7 @@ Checklist:
 - Progressive disclosure: the prompt carries only the index; `skill_view(name)` loads the body; `skill_view(name, path)` loads a reference file.
 - **Write approval.** `skills.write_approval: true` stages every agent skill write for review (`/skills pending`, `/skills diff`, `/skills approve|reject`). Keep it on for skills and **off** for memory (`memory.write_approval: false`): scheduled jobs have no operator to approve, so a staged memory write never completes. Forbid memory writes per job by omitting the `memory` toolset instead.
 - **The approver must not be the author.** If the owner delegates queue review to the agent (a standing phrase such as "review pending skills"), freeze the tranche at inventory. Proposals staged after the freeze, including the reviewer's own same-run proposals or corrected composites of reviewed ones, are later arrivals: leave them pending and report them. Otherwise one run can stage and approve its own edits, and the gate reviews nothing.
-- These settings live in a config the agent can edit. Treat them as **asserted, not locked**: read the effective values back on every deploy (`hermes config get skills.write_approval`) and fail on a mismatch. The fork build used here also bakes a managed seed for these leaves; it fills only missing leaves, and `hermes config set` still overrides it, so it is not a lock either.
+- These settings live in a config the agent can edit. Treat them as **asserted, not locked**: read the effective values back on every deploy (`hermes config get skills.write_approval`) and fail on a mismatch. A managed seed for these leaves, where the image has one, is not a lock either ([setup reference §8](setup-reference.en.md#8-initial-config-baseline)).
 
 Keep each surface separate:
 
