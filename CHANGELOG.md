@@ -6,7 +6,7 @@ Notable changes to this collection, newest first. Each entry says what changed a
 
 - **Restructure.** Guides are split into portable practice ([`practice/`](practice/)) and a Hermes section ([`hermes/`](hermes/)). The README is now a front door with one catalogue and has a Russian twin. A [glossary](practice/glossary.en.md) defines the working terms. Rules that were repeated in several files now have one home each. The setup-patterns hub was folded into Operating Loops and removed. Validation history moved from prose into this changelog.
 - **Licenses.** Prose is under CC BY 4.0 ([LICENSE](LICENSE)); scripts, skills and templates are under MIT ([LICENSE-CODE](LICENSE-CODE)).
-- **Contributor docs and CI.** Added [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). CI runs the validator and a whitespace check on every pull request and push to `main`.
+- **Contributor docs and CI.** Added [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). CI runs the validator and a whitespace check on every pull request and push to `main`. The validator also checks `#anchors` in relative links.
 - **Russian fixes.** Wording in the Russian twins was corrected against the English text.
 - **Skill sync.** All nine skills were synced with the versions the reference deployment and Claude Code run, and share one frontmatter shape.
 

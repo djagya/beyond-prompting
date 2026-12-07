@@ -7,6 +7,7 @@ from pathlib import Path
 import json
 import re
 import sys
+from urllib.parse import unquote
 
 try:
     import yaml
@@ -58,6 +59,7 @@ def inspect(root):
             if target.startswith(("https://", "http://", "mailto:")):
                 continue
             file_part, _, fragment = target.partition("#")
+            fragment = unquote(fragment)
             resolved = (path.parent / file_part).resolve() if file_part else path
             if not resolved.is_relative_to(root.resolve()) or not resolved.exists():
                 errors.append({"file": rel, "kind": "relative_link", "target": target})
