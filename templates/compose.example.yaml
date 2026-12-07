@@ -11,7 +11,7 @@
 #   [fork]      only on the fork build that deployment runs; drop it on a
 #               stock upstream image unless your image documents the same
 #
-# Companion guide: guides/setup-reference.en.md (section 4 explains the why).
+# Companion guide: hermes/setup-reference.en.md (section 4 explains the why).
 #
 # Placeholders to replace:
 #   <registry>, <tag>, <digest>   image you reviewed (upstream or your fork)

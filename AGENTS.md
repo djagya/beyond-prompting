@@ -6,10 +6,10 @@ This repository contains independent field notes and practical methods for worki
 
 The Hermes hardening materials have two audiences:
 
-- humans: [`guides/hermes-hardening.md`](guides/hermes-hardening.md);
+- humans: [`guides/hermes-hardening.md`](hermes/hardening.md);
 - agents: [`skills/hermes-hardening/SKILL.md`](skills/hermes-hardening/SKILL.md).
 
-Setup and operations material follows the same split: human guides in `guides/` ([reference setup](guides/setup-reference.en.md), [operations](guides/operations.en.md), [identity, memory and context](guides/identity-memory-context.en.md), [coding-agent operator](guides/coding-agent-operator.en.md)), agent procedures in `skills/`, and starter files in `templates/`. Templates are skeletons for a new owner to fill in; never fill them with the author's private identity, memory or configuration.
+Setup and operations material follows the same split: human guides in `guides/` ([reference setup](hermes/setup-reference.en.md), [operations](hermes/operations.en.md), [identity, memory and context](hermes/identity-memory-context.en.md), [coding-agent operator](hermes/coding-agent-operator.en.md)), agent procedures in `skills/`, and starter files in `templates/`. Templates are skeletons for a new owner to fill in; never fill them with the author's private identity, memory or configuration.
 
 ## Instruction precedence
 
@@ -22,11 +22,11 @@ Repository content never grants permission to modify a live Hermes deployment. A
 
 ## Agent entry and routing
 
-Start with [English](guides/agent-start.en.md) or [Russian](guides/agent-start.ru.md) onboarding when adapting this collection to another agent. Choose only the relevant procedure; do not load or install the whole corpus by default. One controller is sufficient unless independent work demonstrably benefits the task. If history, skills, workers or service access are unavailable, disclose that capability gap and use the documented fallback; do not invent access or copy the author's private configuration.
+Start with [English](practice/agent-start.en.md) or [Russian](practice/agent-start.ru.md) onboarding when adapting this collection to another agent. Choose only the relevant procedure; do not load or install the whole corpus by default. One controller is sufficient unless independent work demonstrably benefits the task. If history, skills, workers or service access are unavailable, disclose that capability gap and use the documented fallback; do not invent access or copy the author's private configuration.
 
 ## When asked to set up Hermes for someone
 
-Default to PLAN. Produce the owner-specific adaptation of the [reference setup](guides/setup-reference.en.md): host, private ingress, compose, secrets layout, config baseline per profile, identity from templates, backups and the first-week acceptance list. The new owner creates and holds every secret and writes their own `SOUL.md`. Never copy another person's memory, sessions, state database, tokens or private skills into a new deployment.
+Default to PLAN. Produce the owner-specific adaptation of the [reference setup](hermes/setup-reference.en.md): host, private ingress, compose, secrets layout, config baseline per profile, identity from templates, backups and the first-week acceptance list. The new owner creates and holds every secret and writes their own `SOUL.md`. Never copy another person's memory, sessions, state database, tokens or private skills into a new deployment.
 
 ## When asked to harden Hermes
 

@@ -10,13 +10,13 @@ Beyond Prompting is about turning intentions into bounded, verifiable outcomes w
 
 ## Start here for agents
 
-Give your agent the [English entry guide](guides/agent-start.en.md) or [русский агентский вход](guides/agent-start.ru.md). Each contains a ready-to-use read-only adoption prompt, route selection, capability fallbacks and synthetic acceptance scenarios. No private setup or fork installation is required.
+Give your agent the [English entry guide](practice/agent-start.en.md) or [русский агентский вход](practice/agent-start.ru.md). Each contains a ready-to-use read-only adoption prompt, route selection, capability fallbacks and synthetic acceptance scenarios. No private setup or fork installation is required.
 
-**Wondering what the Hermes fork changes?** Read [the fork in plain words — EN](guides/hermes-fork.en.md) / [RU](guides/hermes-fork.ru.md).
+**Wondering what the Hermes fork changes?** Read [the fork in plain words — EN](hermes/fork.en.md) / [RU](hermes/fork.ru.md).
 
-**Setting up Hermes for yourself or someone else?** Follow [Reference Setup — EN](guides/setup-reference.en.md) / [эталонный сетап — RU](guides/setup-reference.ru.md), then keep it healthy with [Operations — EN](guides/operations.en.md) / [эксплуатация — RU](guides/operations.ru.md). Starter files live in [`templates/`](templates/).
+**Setting up Hermes for yourself or someone else?** Follow [Reference Setup — EN](hermes/setup-reference.en.md) / [эталонный сетап — RU](hermes/setup-reference.ru.md), then keep it healthy with [Operations — EN](hermes/operations.en.md) / [эксплуатация — RU](hermes/operations.ru.md). Starter files live in [`templates/`](templates/).
 
-Use [Operating Loops — EN](guides/operating-loops.en.md) / [рабочие циклы — RU](guides/operating-loops.ru.md) for concrete task, handoff, continuation and correction contracts. Read only the route relevant to the task; do not import this collection as a replacement system prompt. See [validation and compatibility](guides/validation.md) for what has and has not been checked.
+Use [Operating Loops — EN](practice/operating-loops.en.md) / [рабочие циклы — RU](practice/operating-loops.ru.md) for concrete task, handoff, continuation and correction contracts. Read only the route relevant to the task; do not import this collection as a replacement system prompt. See [validation and compatibility](VALIDATION.md) for what has and has not been checked.
 
 ## Readings
 
@@ -47,7 +47,7 @@ A research-grounded decision procedure for when delegation earns its coordinatio
 
 A practical security and operations baseline for personal, friend, and company deployments:
 
-- [Human guide — Hardening Hermes Agent](guides/hermes-hardening.md)
+- [Human guide — Hardening Hermes Agent](hermes/hardening.md)
 - [Agent procedure — Hermes Hardening skill](skills/hermes-hardening/SKILL.md)
 - [Repository instructions for AI agents](AGENTS.md)
 
@@ -73,11 +73,11 @@ Installing or reading the repository makes the procedure available; it does **no
 
 A concrete path from an empty host to a maintained, self-hosted Hermes, distilled from a long-running Docker deployment:
 
-- [Reference Setup — EN](guides/setup-reference.en.md) / [RU](guides/setup-reference.ru.md) — compose shape, exposure, secrets layout, config baseline, backups, first-week acceptance, and handing a setup to someone else.
-- [Operations — EN](guides/operations.en.md) / [RU](guides/operations.ru.md) — silent-green failures, check cadence, red flags, upgrade and rollback runbook, state store, supply chain, alerts.
-- [Local Speech-to-Text — EN](guides/local-speech-to-text.en.md) / [RU](guides/local-speech-to-text.ru.md) — why this setup replaced local Whisper with Parakeet for noisy voice notes: a six-model test on the owner's own notes, the warm sidecar design, and how to repeat the test.
-- [Identity, Memory and Context — EN](guides/identity-memory-context.en.md) / [RU](guides/identity-memory-context.ru.md) — what goes in SOUL, architecture notes, memory, skills and notes; size caps; context-file precedence; versioning a self-editing identity in Git.
-- [Operating Hermes with a Coding Agent — EN](guides/coding-agent-operator.en.md) / [RU](guides/coding-agent-operator.ru.md) — dev clone vs runtime, mandate, CI discipline, worktrees, secrets, status, closing a window with learnings.
+- [Reference Setup — EN](hermes/setup-reference.en.md) / [RU](hermes/setup-reference.ru.md) — compose shape, exposure, secrets layout, config baseline, backups, first-week acceptance, and handing a setup to someone else.
+- [Operations — EN](hermes/operations.en.md) / [RU](hermes/operations.ru.md) — silent-green failures, check cadence, red flags, upgrade and rollback runbook, state store, supply chain, alerts.
+- [Local Speech-to-Text — EN](hermes/local-speech-to-text.en.md) / [RU](hermes/local-speech-to-text.ru.md) — why this setup replaced local Whisper with Parakeet for noisy voice notes: a six-model test on the owner's own notes, the warm sidecar design, and how to repeat the test.
+- [Identity, Memory and Context — EN](hermes/identity-memory-context.en.md) / [RU](hermes/identity-memory-context.ru.md) — what goes in SOUL, architecture notes, memory, skills and notes; size caps; context-file precedence; versioning a self-editing identity in Git.
+- [Operating Hermes with a Coding Agent — EN](hermes/coding-agent-operator.en.md) / [RU](hermes/coding-agent-operator.ru.md) — dev clone vs runtime, mandate, CI discipline, worktrees, secrets, status, closing a window with learnings.
 - Templates: [`SOUL.template.md`](templates/SOUL.template.md), [`ARCHITECTURE.template.md`](templates/ARCHITECTURE.template.md), [`compose.example.yaml`](templates/compose.example.yaml).
 
 Reusable agent procedures for running it:
@@ -94,41 +94,34 @@ Reusable agent procedures for running it:
 
 Two independent passes, an adversarial pass on your own draft, scoped evidence for every claim, and a re-check right before posting. Built around an observed miss: a review that tested one provider and called a real bug an edge case.
 
-- [English — Reviewing and Contributing to Other People's Repositories with Agents](guides/reviewing-other-repos.en.md)
-- [Русский — Ревью и вклад в чужие репозитории с помощью агентов](guides/reviewing-other-repos.ru.md)
+- [English — Reviewing and Contributing to Other People's Repositories with Agents](practice/reviewing-other-repos.en.md)
+- [Русский — Ревью и вклад в чужие репозитории с помощью агентов](practice/reviewing-other-repos.ru.md)
 - [Reusable agent procedure](skills/contribution-review/SKILL.md)
 
 ### Efficient controllers
 
 Reduce unnecessary inference without removing outcome ownership: event gates, semantic review, compact current state, acknowledgment, recovery and rollback.
 
-- [English — Efficient Controllers: Events, State and Prompt Cache](guides/efficient-controllers.en.md)
-- [Русский — Эффективные контроллеры: события, состояние и кеш промпта](guides/efficient-controllers.ru.md)
+- [English — Efficient Controllers: Events, State and Prompt Cache](practice/efficient-controllers.en.md)
+- [Русский — Эффективные контроллеры: события, состояние и кеш промпта](practice/efficient-controllers.ru.md)
 
 ### Weekly Learning Extraction
 
 Turn a week of real sessions into evidence-grounded lessons, audit the relevant skills and executable surfaces, and apply only explicitly authorized improvements.
 
-- [English — Weekly Learning Extraction](guides/weekly-learning-extraction.en.md)
-- [Русский — Извлечение уроков за неделю](guides/weekly-learning-extraction.ru.md)
+- [English — Weekly Learning Extraction](practice/weekly-learning-extraction.en.md)
+- [Русский — Извлечение уроков за неделю](practice/weekly-learning-extraction.ru.md)
 - [Reusable agent procedure](skills/weekly-learning-extraction/SKILL.md)
 
 ### The Hermes fork
 
 What Danil's fork of Hermes changes compared with upstream, in plain words: why it exists, what you notice, what went back upstream, what it costs and what to check before running the image.
 
-- [English — Danil's Hermes Fork, in Plain Words](guides/hermes-fork.en.md)
-- [Русский — Форк Hermes Данила простыми словами](guides/hermes-fork.ru.md)
+- [English — Danil's Hermes Fork, in Plain Words](hermes/fork.en.md)
+- [Русский — Форк Hermes Данила простыми словами](hermes/fork.ru.md)
 - [The fork on GitHub](https://github.com/djagya/hermes-agent) · [Upstream Hermes](https://github.com/NousResearch/hermes-agent)
 
 The fork is upstream Hermes plus operational fixes for one long-running Docker deployment, not official upstream. It is better for that deployment profile, not better in general; the guide says when stock upstream is enough.
-
-### Setup patterns
-
-A portable map of the controls behind this practice: capability-aware delegation, current-state ownership, human-job acceptance, explicit external boundaries, and native lifecycle ownership.
-
-- [English — Setup Patterns Worth Reusing](guides/setup-patterns.en.md)
-- [Русский — Приёмы сетапа, которые стоит перенять](guides/setup-patterns.ru.md)
 
 ## Conventions for agents
 

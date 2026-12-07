@@ -17,7 +17,7 @@ The validator performs no network calls or target writes. It enumerates document
 
 ## Adoption checks
 
-Use the synthetic cases in the [English](agent-start.en.md) or [Russian](agent-start.ru.md) entry guide. A fresh-context response is a behavioral canary, not a live security assessment. Preserve the exact package revision, scenario and observed decision privately when judging it. Verify target-specific execution only after the correct mandate, with disposable resources where writes may occur.
+Use the synthetic cases in the [English](practice/agent-start.en.md) or [Russian](practice/agent-start.ru.md) entry guide. A fresh-context response is a behavioral canary, not a live security assessment. Preserve the exact package revision, scenario and observed decision privately when judging it. Verify target-specific execution only after the correct mandate, with disposable resources where writes may occur.
 
 ## Compatibility boundaries
 

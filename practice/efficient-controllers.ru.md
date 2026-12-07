@@ -167,4 +167,4 @@ Acknowledgment, время ревизии и запись намерения н�
 
 Разделяйте canonical source, deployed runtime, mutable state и proof artifacts. Не выдавайте локальный кандидат за live deployment, а симуляцию — за runtime acceptance.
 
-Метод развивается в той же практике, что [рабочие циклы](operating-loops.ru.md), [паттерны сетапа](setup-patterns.ru.md) и [Runtime Automation Governance](../skills/runtime-automation-governance/SKILL.md). Он не добавляет полномочий сверх явного мандата владельца.
+Метод развивается в той же практике, что [рабочие циклы](operating-loops.ru.md) и [Runtime Automation Governance](../skills/runtime-automation-governance/SKILL.md). Он не добавляет полномочий сверх явного мандата владельца.

@@ -107,6 +107,6 @@ The review succeeds when the next relevant task needs less repeated correction a
 ## Related material
 
 - [Reusable agent procedure](../skills/weekly-learning-extraction/SKILL.md)
-- [Setup patterns](setup-patterns.en.md)
+- [Operating Loops](operating-loops.en.md)
 - [Single Agent by Default](../readings/single-agent-by-default.en.md)
 - [Official Hermes documentation](https://hermes-agent.nousresearch.com/docs/)
