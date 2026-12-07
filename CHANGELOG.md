@@ -8,7 +8,18 @@ Notable changes to this collection, newest first. Each entry says what changed a
 - **Licenses.** Prose is under CC BY 4.0 ([LICENSE](LICENSE)); scripts, skills and templates are under MIT ([LICENSE-CODE](LICENSE-CODE)).
 - **Contributor docs and CI.** Added [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). CI runs the validator and a whitespace check on every pull request and push to `main`.
 - **Russian fixes.** Wording in the Russian twins was corrected against the English text.
-- **Skill sync.** Skills were synced with the versions in use.
+- **Skill sync.** All nine skills were synced with the versions the reference deployment and Claude Code run, and share one frontmatter shape.
+
+Moved paths (GitHub does not redirect old links):
+
+| Old path | New path |
+|---|---|
+| `guides/agent-start.*`, `operating-loops.*`, `efficient-controllers.*`, `reviewing-other-repos.*`, `weekly-learning-extraction.*` | `practice/<same name>` |
+| `guides/hermes-hardening.md` | `hermes/hardening.md` |
+| `guides/hermes-fork.*` | `hermes/fork.*` |
+| `guides/setup-reference.*`, `operations.*`, `identity-memory-context.*`, `coding-agent-operator.*`, `local-speech-to-text.*` | `hermes/<same name>` |
+| `guides/setup-patterns.*` | folded into `practice/operating-loops.*` |
+| `guides/validation.md` | `VALIDATION.md` |
 
 ## 2026-11-20
 

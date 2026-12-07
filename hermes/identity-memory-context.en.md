@@ -202,7 +202,7 @@ When you change something the agent owns or tracks (a skill it maintains, a task
 - **They write their own SOUL** — or the agent drafts it from a conversation with them and they approve it. Your agent's voice is tuned to you.
 - **Never copy your memory, USER profile, notes or personal skills.** Start memory empty; it fills from their corrections.
 - Ship only genuinely generic skills (governance, hygiene, runtime debugging). Personal skills go in a private overlay, if anywhere.
-- Set the policy trio on day one — `skills.write_approval: true`, `memory.write_approval: false`, `approvals.cron_mode: deny` (cron cannot self-approve dangerous commands) — in every profile, and assert it on every deploy ([setup reference §8](setup-reference.en.md#8-initial-config-baseline)).
+- Set the policy trio on day one — `skills.write_approval: true`, `memory.write_approval: false`, `approvals.cron_mode: deny` (cron cannot self-approve dangerous commands) — in every profile as the baseline, and assert it on every deploy. A home may run `cron_mode: approve` only as a recorded owner decision, as the reference deployment's default home does ([setup reference §8](setup-reference.en.md#8-initial-config-baseline)).
 - Give their agent its own data directory and profile. One gateway per data directory.
 - Add the size guard (§4) and the hijack shield (§5) before the first real session.
 
