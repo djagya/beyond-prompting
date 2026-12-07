@@ -159,7 +159,7 @@ The durable AI skill is not knowing how to make a model sound intelligent. It is
 
 ## Sources
 
-[1] [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+[1] [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 [2] [Simon Willison — The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta)
 [3] [Hermes Agent — Working with Skills](https://hermes-agent.nousresearch.com/docs/guides/work-with-skills)
 [4] [Anthropic — Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)

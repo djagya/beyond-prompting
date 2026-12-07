@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["pyyaml"]
+# ///
 """Read-only structural checks for Beyond Prompting; not runtime acceptance."""
 from pathlib import Path
 import json

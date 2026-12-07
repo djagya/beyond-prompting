@@ -74,7 +74,7 @@ Require fresh action-specific confirmation before irreversible outward communica
 - Every `guides/*.en.md` and `readings/*.en.md` has a `.ru.md` twin with the same heading structure; change both in the same commit. `hermes-hardening.md`, skills and templates are English-only.
 - Do not restate live values (current release, digest, version numbers as "current") in prose; describe how to read them on the target.
 - Do not copy private incident transcripts into public files. Extract the general control and remove identifying evidence.
-- Do not add a license or change ownership without Danil's explicit decision.
+- Prose is licensed [CC BY 4.0](LICENSE); `scripts/`, `skills/` and `templates/` are [MIT](LICENSE-CODE). Do not change licensing or ownership without Danil's explicit decision.
 
 ## Validation before claiming completion
 

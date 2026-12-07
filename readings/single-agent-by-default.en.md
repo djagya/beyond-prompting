@@ -224,7 +224,7 @@ The aim is not to minimize agent count. It is to spend coordination only where c
 
 [2] [Gao et al. — Single-agent or Multi-agent Systems? Why Not Both? (arXiv:2505.18286)](https://arxiv.org/abs/2505.18286)
 
-[3] [Anthropic — How we built our multi-agent research system](https://www.anthropic.com/engineering/built-multi-agent-research-system)
+[3] [Anthropic — How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
 
 [4] [Hermes Agent — Subagent Delegation](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation)
 
