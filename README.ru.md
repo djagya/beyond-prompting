@@ -2,9 +2,9 @@
 
 [English](README.md) · **Русский**
 
-Полевые заметки и рабочие методы, которые помогают получать от ИИ-агентов реальный и проверенный результат: ясные цели, проверка, границы полномочий и повторяемые skills. Материал для тех, кто уже работает с агентами вроде Claude Code, Codex или Hermes и ищет практику, которую можно применить; для операторов Hermes, которым нужны сетап и базовый уровень безопасности; и для агентов, которым дали ссылку на этот репозиторий.
+Полевые заметки и рабочие методы, которые помогают получать от ИИ-агентов реальный и проверенный результат: ясные цели, проверка, границы полномочий и повторяемые skills. Материал для тех, кто уже работает с агентами вроде Claude Code, Codex или Hermes и ищет практику, которую можно применить; для операторов Hermes, которым нужны установка и базовый уровень безопасности; и для агентов, которым дали ссылку на этот репозиторий.
 
-Методы выросли из долгой ежедневной работы с кастомизированным [Hermes Agent](https://hermes-agent.nousresearch.com/). Общая практика подходит любому агенту с инструментами; отдельный раздел о Hermes описывает сетап, эксплуатацию и hardening.
+Методы выросли из долгой ежедневной работы с кастомизированным [Hermes Agent](https://hermes-agent.nousresearch.com/). Общая практика подходит любому агенту с инструментами; отдельный раздел о Hermes описывает установку, эксплуатацию и hardening.
 
 **Независимая публикация Данила. Это не официальная документация Nous Research или Hermes Agent, и Nous Research её не одобряла.**
 
@@ -12,7 +12,7 @@
 
 - **Вам нужны идеи.** Прочитайте [«За пределами промптинга»](readings/beyond-prompting.ru.md), затем выберите материал из каталога ниже.
 - **Вы хотите, чтобы агент перенял практику.** Дайте ему [агентский вход](practice/agent-start.ru.md) ([EN](practice/agent-start.en.md)). В нём есть read-only запрос на адаптацию, список маршрутов, запасные пути при нехватке возможностей и проверочные случаи. Агент должен читать только нужный маршрут, а не загружать всю коллекцию в системный промпт.
-- **У вас работает Hermes.** Начните с [Hardening Hermes Agent](hermes/hardening.md) (на английском) или, для новой установки, с [эталонного сетапа](hermes/setup-reference.ru.md).
+- **У вас работает Hermes.** Начните с [Hardening Hermes Agent](hermes/hardening.md) (на английском) или, для новой установки, с [эталонной установки](hermes/setup-reference.ru.md).
 - **Непонятен термин.** Загляните в [словарь](practice/glossary.ru.md).
 
 Что проверено и что нет — в [VALIDATION.md](VALIDATION.md); что менялось — в [CHANGELOG.md](CHANGELOG.md) (оба на английском).
@@ -36,12 +36,12 @@
 | [Словарь](practice/glossary.ru.md) | Рабочие термины этих руководств простыми словами. | Люди, агенты | Переносимое | [EN](practice/glossary.en.md), RU |
 | **Hermes** | | | | |
 | [Hardening Hermes Agent](hermes/hardening.md) | Базовый уровень безопасности и эксплуатации: полномочия, профили, секреты, инструменты, approvals, gateway, MCP, задания без присмотра, восстановление, обновления, приёмочные тесты. | Операторы | Hermes | EN |
-| [Эталонный сетап](hermes/setup-reference.ru.md) | От пустого хоста до работающей Docker-установки с закреплённым digest; передача сетапа другому человеку. | Операторы | Hermes | [EN](hermes/setup-reference.en.md), RU |
+| [Эталонная установка](hermes/setup-reference.ru.md) | От пустого хоста до работающей Docker-установки с закреплённым digest; передача установки другому человеку. | Операторы | Hermes | [EN](hermes/setup-reference.en.md), RU |
 | [Эксплуатация](hermes/operations.ru.md) | Как месяцами держать систему здоровой: проверки, тревожные признаки, обновление и откат, state store, бэкапы, алерты. | Операторы | Hermes | [EN](hermes/operations.en.md), RU |
 | [Identity, память и контекст](hermes/identity-memory-context.ru.md) | Что класть в SOUL, архитектурные заметки, память, skills и заметки; лимиты размера; самоизменяемая identity в Git. | Операторы | Hermes | [EN](hermes/identity-memory-context.en.md), RU |
 | [Hermes и coding agent](hermes/coding-agent-operator.ru.md) | Рабочий контракт для coding agent, который обслуживает развёртывание Hermes. | Операторы, coding agents | Hermes | [EN](hermes/coding-agent-operator.en.md), RU |
 | [Форк Hermes простыми словами](hermes/fork.ru.md) | Что форк Данила меняет по сравнению с upstream, чего он стоит и когда достаточно стандартного upstream. | Операторы | Hermes | [EN](hermes/fork.en.md), RU |
-| [Локальное распознавание речи](hermes/local-speech-to-text.ru.md) | Почему один сетап перешёл с Whisper на Parakeet для шумных голосовых и как повторить тест. | Операторы | Hermes | [EN](hermes/local-speech-to-text.en.md), RU |
+| [Локальное распознавание речи](hermes/local-speech-to-text.ru.md) | Почему одна установка перешла с Whisper на Parakeet для шумных голосовых и как повторить тест. | Операторы | Hermes | [EN](hermes/local-speech-to-text.en.md), RU |
 | **Skills** | | | | |
 | [contribution-review](skills/contribution-review/SKILL.md) | Проверить каждое техническое утверждение до публикации ревью, PR, issue или комментария в чужом репозитории. | Агенты | Переносимое | EN |
 | [public-contribution-integrity](skills/public-contribution-integrity/SKILL.md) | Проверить любой публичный push, PR, issue, комментарий или релиз на происхождение, приватность и точность публикации. | Агенты | Переносимое | EN |
@@ -55,7 +55,7 @@
 | **Шаблоны** | | | | |
 | [SOUL.template.md](templates/SOUL.template.md) | Каркас файла identity агента. | Операторы | Hermes | EN |
 | [ARCHITECTURE.template.md](templates/ARCHITECTURE.template.md) | Каркас заметок о каналах, маршрутизации и владении. | Операторы | Hermes | EN |
-| [compose.example.yaml](templates/compose.example.yaml) | Пример Docker Compose с пояснениями для эталонного сетапа. | Операторы | Hermes | EN |
+| [compose.example.yaml](templates/compose.example.yaml) | Пример Docker Compose с пояснениями для эталонной установки. | Операторы | Hermes | EN |
 
 ## Как пользоваться skills
 
@@ -101,7 +101,7 @@ Codex читает skills из `~/.agents/skills/<name>/` для пользов�
 
 ## Участие
 
-Исправления, контрпримеры и отчёты о вашем собственном сетапе приветствуются. См. [CONTRIBUTING.md](CONTRIBUTING.md); вклад распространяется на тех же лицензионных условиях. О проблемах безопасности сообщайте приватно, как описано в [SECURITY.md](SECURITY.md).
+Исправления, контрпримеры и отчёты о вашей собственной установке приветствуются. См. [CONTRIBUTING.md](CONTRIBUTING.md); вклад распространяется на тех же лицензионных условиях. О проблемах безопасности сообщайте приватно, как описано в [SECURITY.md](SECURITY.md).
 
 ## Авторство и происхождение
 
