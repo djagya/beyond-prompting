@@ -1,107 +1,107 @@
 # Efficient Controllers: Events, State and Prompt Cache
 
-A design method for reducing unnecessary model work without reducing a [controller's](glossary.en.md#controller) responsibility for a delegated outcome.
+A method for cutting needless model work without cutting a [controller's](glossary.en.md#controller) responsibility for the outcome it was given.
 
-**Independent operational synthesis, not official Hermes documentation or a verified deployment recipe.** The architecture and acceptance scenarios below are a proposed engineering contract. They do not establish measured savings or authorize changing a running system.
+**Independent practice notes, not official Hermes documentation or a verified deployment recipe.** The design and the acceptance scenarios below are a proposed engineering contract. They show no measured savings, and they do not authorize changing a running system.
 
 ## 1. Preserve the job before optimizing its cost
 
-A controller may own an outcome, not merely process task-status notifications. It must notice stalled progress, incomplete acceptance and work that no longer serves the agreed goal. Replacing it with a status-change handler can make inference cheaper while quietly removing that responsibility.
+A controller may own an outcome. Then it does more than process task-status notifications. It must notice stalled progress, incomplete acceptance and work that no longer serves the agreed goal. If you replace it with a handler for status changes, inference gets cheaper, but that responsibility quietly disappears.
 
 Separate three kinds of work:
 
-- **Event response:** an executor finishes, a requirement changes, an expected check completes or a specific deadline arrives.
-- **Semantic review:** assess whether an active project is making useful progress, including problems that produce no formal event.
-- **Useful execution:** carry an available integration or acceptance action to a verifiable stopping point.
+- **Event response:** a worker finishes, a requirement changes, an expected check completes or a specific deadline arrives.
+- **Semantic review:** judge whether an active project is making useful progress, including problems that produce no formal event.
+- **Useful execution:** carry an available integration or acceptance action to a point where it can be verified.
 
-An illustrative policy is to start processing material events within five minutes and detect signal-free stagnation within an hour. These are owner-selected targets, not universal defaults or platform guarantees. Record overload, source failures, scheduling delay and a controller busy with its own useful run as degradation rather than removing them from the measurements. Integration may legitimately take longer than the event-response target.
+An illustrative policy: start processing material events within five minutes, and detect stagnation that gives no signal within an hour. The owner chooses these targets. They are not universal defaults or platform guarantees. Count overload, source failures, scheduling delay and a controller that is busy with its own useful run as degradation, and keep them in the measurements. Integration may legitimately take longer than the event-response target.
 
-Useful work should end at a logical boundary. Waiting for a worker, CI, access or a human decision should generally happen outside a model run. A small fixed call budget is not a substitute for this distinction; retain a separate runaway safeguard.
+Useful work should end at a logical boundary. Waiting for a worker, CI, access or a human decision should usually happen outside a model run. A small fixed call budget is not a substitute for this rule. Keep a separate runaway safeguard.
 
 ## 2. Cache is not controller memory
 
-Provider prompt caching reuses computation for eligible repeated input. It does not decide which project facts are current or maintain a durable record of handled events.
+Provider prompt caching reuses computation for repeated input that qualifies. It does not decide which project facts are current, and it keeps no durable record of handled events.
 
-Keep these concepts distinct:
+Keep these four apart:
 
 - **Authoritative sources:** accepted requirements, native task state, exact candidate identities and evidence.
-- **Compact decision state:** the current interpretation, pending work and references needed for the next decision.
-- **Conversation history:** a record of prior interactions, including explanations that may no longer be current.
-- **Provider cache:** an execution optimization whose coverage and billing rules depend on the provider.
+- **Compact decision state:** the current reading of the situation, the pending work, and the references needed for the next decision.
+- **Conversation history:** a record of earlier exchanges, including explanations that may no longer be current.
+- **Provider cache:** an optimization of speed and cost. What it covers and how it is billed depends on the provider.
 
-Summed input tokens count repeated context on successive calls. They are not the size of one continuously growing history. Measure total input, cache-read input, uncached input, cache write and output separately. Neither a high cache-hit ratio nor a silent final response establishes that a run was worthwhile. Subscription quota consumption is a separate question.
+Summed input tokens count the repeated context of each successive call. They do not measure one history that keeps growing. Measure total input, cache-read input, uncached input, cache write and output separately. A high cache-hit ratio does not show that a run was worthwhile, and neither does a silent final response. Subscription quota use is a separate question.
 
-Keep stable instructions and tool definitions deterministic within a configuration version. Put changing observations after the stable material where the platform supports that arrangement. Check where the platform actually assembles per-run material: when injected observations precede the job text inside a volatile instruction, standing rules written into the job text are themselves volatile, and cacheable standing material belongs in the platform's stable prefix facility. Do not retain obsolete instructions to preserve cache hits, mutate past messages mid-run or make keep-warm requests without a demonstrated need.
+Keep stable instructions and tool definitions deterministic within one configuration version. Where the platform allows it, put changing observations after the stable material. Check where the platform really assembles the per-run material. If injected observations come before the job text inside a volatile instruction, then standing rules written into the job text are volatile too. Cacheable standing material belongs in the platform's stable prefix facility. Do not keep obsolete instructions just to preserve cache hits. Do not change past messages in the middle of a run. Do not send keep-warm requests unless you have shown a need.
 
 ## 3. Put a cheap gate before inference
 
-The simplest architecture is often an existing scheduler, an inexpensive observation step and one controller run when a decision is due:
+The simplest design is often an existing scheduler, a cheap observation step and one controller run only when a decision is due:
 
 1. Read explicitly allowed sources.
-2. Detect a material change, due wait check, semantic-review deadline or permitted recovery attempt.
+2. Look for a material change, a wait check that is due, a semantic-review deadline or a permitted recovery attempt.
 3. If none applies, exit before inference.
-4. Otherwise supply the wake reason, compact state and relevant changes to one controller.
-5. Perform a bounded action or record an explicit wait.
-6. Persist the considered source revision and decision result.
+4. Otherwise give one controller the wake reason, the compact state and the relevant changes.
+5. Take a bounded action or record an explicit wait.
+6. Save the source revision you considered and the result of the decision.
 
-A frequent scheduler tick need not mean frequent inference. A model-generated “nothing changed” response has already paid the model cost.
+A frequent scheduler tick does not have to mean frequent inference. A model reply that says "nothing changed" has already paid the model cost.
 
-Prefer native claims, execution history, monitor suppression and incident handling before adding a daemon, scheduler or cursor database. Native facilities must be inspected for their exact semantics, not treated as proof of an application-level delivery protocol.
+Before you add a daemon, a scheduler or a cursor database, prefer the native claims, execution history, monitor suppression and incident handling. Inspect what these facilities exactly do. Do not treat them as proof of an application-level delivery protocol.
 
-For Hermes, consult the current [Scheduled Tasks documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron/). Fresh scheduled sessions, available monitor features, continuity injection and durable per-job facilities depend on the target build. Confirm the installed interface and source before using version-sensitive behaviour. No commands in this guide install or modify them.
+For Hermes, read the current [Scheduled Tasks documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron/). Whether fresh scheduled sessions, monitor features, continuity injection and durable per-job facilities exist depends on the target build. Confirm the installed interface and source before you rely on behaviour that depends on the version. No command in this guide installs or changes them.
 
 ### Material signals, not directory churn
 
-Define a source manifest with a locator, authoritative owner, material revision rule, read capability and failure behaviour for each source.
+For each source, define an entry in a source manifest: a locator, the authoritative owner, the rule for what counts as a material revision, the read capability and what happens on failure.
 
 Include only what the delegated outcome needs:
 
 - active requirements and accepted corrections;
 - relevant task ownership, dependencies, handoffs and terminal outcomes;
 - selected acceptance records and exact candidate or artifact identities;
-- specific external operations already being awaited;
+- specific external operations you are already waiting for;
 - named wait deadlines and resumption conditions.
 
-Exclude heartbeats, read timestamps, incidental logs and the controller's own administrative updates as independent wake reasons. Do not exclude a changed requirement or substantive handoff merely because task status is unchanged. Hashing every comment is noisy; ignoring all comment content can miss authoritative changes. Select the actual requirement-bearing sources.
+Do not let heartbeats, read timestamps, incidental logs and the controller's own administrative updates count as wake reasons on their own. But do not exclude a changed requirement or a substantive handoff just because the task status did not change. Hashing every comment is noisy. Ignoring all comment content can miss authoritative changes. Pick the sources that actually carry requirements.
 
-An unavailable source is unknown or error, not unchanged. Hold the action that depends on it; do not automatically freeze unrelated authorized work. Represent each source's availability as a stable part of the gate output that changes only when availability changes, so one dead source neither storms the model with repeated wakes nor silently freezes every independent stream. Retry or escalate through a bounded existing operational path, not a model storm.
+An unavailable source is unknown or an error, not unchanged. Hold the action that depends on it. Do not automatically freeze other authorized work. Show each source's availability as a stable part of the gate output, one that changes only when availability changes. Then one dead source neither floods the model with repeated wakes nor silently freezes every independent stream. Retry or escalate through a bounded path that already exists in operations, not through a flood of model calls.
 
 ### Separate event and review clocks
 
-Coalesce accumulated events for the same project. Preserve arrivals during an active run without starting a competing writer.
+Coalesce the events that pile up for the same project. Keep arrivals that come during an active run, and do not start a second writer beside it.
 
-A semantic-review deadline is separate from event polling. A small event pass must not postpone it unless that pass performed the review. Leave time for queueing and analysis when setting the deadline. Validate natural scheduler cadence; an interval setting alone is not proof of wall-clock timing.
+A semantic-review deadline is separate from event polling. A small event pass must not postpone it, unless that pass did the review. When you set the deadline, leave time for queueing and analysis. Check the natural scheduler cadence. An interval setting alone does not prove wall-clock timing.
 
-A completed finite mandate should not restart because a timer expired. A known human hold does not justify repeatedly asking the same question. Explicit ongoing maintenance responsibilities retain their own conditions.
+A finite mandate that is complete should not restart because a timer expired. A known human hold does not justify asking the same question again and again. Explicit ongoing maintenance duties keep their own conditions.
 
 ## 4. Keep a small current-state contract
 
-The compact state is an index of the current decision, not a second source of truth or a prose archive.
+The compact state is an index of the current decision. It is not a second source of truth and not a prose archive.
 
 Useful fields include:
 
 - format version and controller identity;
-- mandate revision and authoritative source references;
+- mandate revision and references to the authoritative sources;
 - explicit mode: active, waiting or finite-complete;
 - the last source revisions considered;
-- accepted results with exact evidence references;
+- accepted results, with exact evidence references;
 - active owners and dependencies;
-- named waits, their targets, next checks and resumption conditions;
+- named waits: their targets, next checks and resumption conditions;
 - pending wake or recovery ticket;
 - last completed semantic review;
-- next permitted action, or its precise absence.
+- the next permitted action, or the exact reason there is none.
 
-Reuse an existing durable per-job facility where its semantics fit. Keep evidence payloads elsewhere. Moving a large previous report into a scratchpad that is automatically injected on every run is not an optimization.
+Reuse an existing durable per-job facility where its behaviour fits. Keep evidence payloads elsewhere. Moving a large previous report into a scratchpad that is injected automatically on every run is not an optimization.
 
-An atomic write to one record prevents mixed fields, but does not establish compare-and-set, fencing or exclusive ownership. Prove the actual single-writer path, including recovery and late processes, before depending on it. If the available facility cannot provide a required property, choose a supported alternative or explicitly commission a narrow platform change.
+An atomic write to one record prevents mixed fields. It does not give you compare-and-set, fencing or exclusive ownership. Before you depend on it, prove the actual single-writer path, including recovery and late processes. If the facility you have cannot give a property you need, choose a supported alternative, or explicitly commission a narrow change to the platform.
 
-Missing, corrupt, incompatible or silently omitted state requires reconstruction from authoritative sources before dependent mutation. It is not evidence of an empty or completed project. Terminal modes are reconstructed from authoritative records — an acceptance receipt or a mandate revision — never from the absence of state: if the mode cannot be determined, treat it as unknown, do not revive finished work, do not re-ask a known human hold, and escalate once.
+State that is missing, corrupt, incompatible or silently dropped must be rebuilt from authoritative sources before any action that depends on it. It is not evidence that the project is empty or done. Rebuild terminal modes from authoritative records, such as an acceptance receipt or a mandate revision, never from the absence of state. If you cannot determine the mode, treat it as unknown: do not revive finished work, do not re-ask a known human hold, and escalate once.
 
-A previous-run answer may help continuity but is not a current-state record. Remove that input only after demonstrating equivalent continuity and recovery with the replacement.
+A previous run's answer may help continuity, but it is not a current-state record. Remove that input only after you have shown that the replacement gives equivalent continuity and recovery.
 
 ## 5. Observed does not mean handled
 
-A monitor can remember a changed payload before the model successfully processes it. That can be a deliberate platform policy to avoid endless re-alerts. It does not acknowledge the controller's business decision.
+A monitor can remember a changed payload before the model has processed it successfully. That may be a deliberate platform policy to avoid endless re-alerts. It does not mean the controller has made its business decision.
 
 Distinguish:
 
@@ -109,62 +109,62 @@ Distinguish:
 - **Pending ticket:** what still needs a decision or reconciliation.
 - **Handled revision:** the specific snapshot for which a durable decision exists.
 
-A required protocol is:
+A required protocol:
 
-1. Capture the source revision and wake reason without marking them handled.
-2. Let native observation bookkeeping advance without clearing application-level pending work.
+1. Capture the source revision and the wake reason, without marking them handled.
+2. Let the native observation bookkeeping move forward, without clearing the application's pending work.
 3. Process the captured revision under valid ownership and authority.
-4. After a durable result, acknowledge that revision. An explicit justified wait is a result; it need not mean project completion.
-5. Keep later arrivals pending rather than acknowledging an uncaptured future snapshot.
-6. On failure before acknowledgment, retain the pending work and allow a bounded retry when eligible. An unchanged monitor hash must not suppress recovery forever.
-7. Before repeating an ambiguous external action, reconcile its exact target and existing receipt. Missing acknowledgment does not prove the action did not happen. Record the intended target and an idempotency key before issuing a non-idempotent effect, so a successor can reconcile an effect whose identifier was not knowable in advance.
+4. After a durable result, acknowledge that revision. An explicit, justified wait counts as a result. It does not have to mean the project is complete.
+5. Keep later arrivals pending. Do not acknowledge a future snapshot you have not captured.
+6. If processing fails before acknowledgment, keep the work pending and allow a bounded retry when it is eligible. An unchanged monitor hash must not suppress recovery forever.
+7. Before you repeat an ambiguous external action, reconcile its exact target and any existing receipt. A missing acknowledgment does not prove the action did not happen. Before you issue a non-idempotent effect, record its intended target and an idempotency key. Then a successor can reconcile an effect whose identifier could not be known in advance.
 
-Retry eligibility, deadlines and limits must be durable and integrated with the execution lifecycle. Do not change an attempt number on every idle tick just to force a new hash. Pending must survive a crash before the model's first write. One candidate derives it by comparing observed source revisions with the handled checkpoint; another uses a compatible observer-owned delivery journal persisted before native observation commit. A lost or corrupt delivery journal must not mean handled: reconstruct pending from authoritative sources and the checkpoint. Key retry eligibility on lifecycle events such as a failed execution, which change once per failure and never per idle tick. The physical carrier remains a proof obligation, not a reason to invent another storage service. A pending/handled protocol needs crash, concurrency and recovery proof; naming these fields is not that proof.
+Retry eligibility, deadlines and limits must be durable and part of the execution lifecycle. Do not change an attempt number on every idle tick just to force a new hash. Pending work must survive a crash before the model's first write. There are two candidate ways to do this. One derives pending work by comparing the observed source revisions with the handled checkpoint. The other uses a compatible delivery journal, owned by the observer and saved before the native observation commits. A lost or corrupt delivery journal must not count as handled: rebuild pending work from the authoritative sources and the checkpoint. Base retry eligibility on lifecycle events, such as a failed execution, that change once per failure and never once per idle tick. Where this is physically stored is still something you must prove. It is no reason to invent another storage service. A pending/handled protocol needs proof under crashes, concurrency and recovery. Naming these fields is not that proof.
 
-Acknowledgment, review timestamps and intent writes must not create new wake events. Checkpoint content belongs in the decision context, not in the wake fingerprint. If the native monitor hashes the entire gate output, do not serialize a controller-written checkpoint revision there; keep state-read failures distinguishable through stable health classes instead. Prove both the wake and no-extra-wake paths on the target build.
+Acknowledgments, review timestamps and intent writes must not create new wake events. Checkpoint content belongs in the decision context, not in the wake fingerprint. If the native monitor hashes the whole gate output, do not write a controller-written checkpoint revision into that output. Keep state-read failures distinguishable through stable health classes instead. Prove both paths on the target build: the wake, and the absence of an extra wake.
 
 ## 6. Bound runs by progress, not arbitrary smallness
 
-Normal stopping points include a verified completed action, a worker handoff, an external wait, a real authority or capability gate, and exhaustion of the permitted recovery path.
+Normal stopping points include a verified completed action, a worker handoff, an external wait, a real gate on authority or capability, and a used-up permitted recovery path.
 
-A controller may continue a related useful integration without restarting only to satisfy a tiny budget. Long runs are diagnostic signals, not proof of waste.
+A controller may continue a related useful integration without restarting, instead of stopping only to meet a tiny budget. A long run is a diagnostic signal, not proof of waste.
 
-A runaway safeguard should notice repeated actions against unchanged inputs and targets without new demonstrated progress. Keep a platform-level call budget as a high last-resort ceiling rather than a normal pass boundary, and detect loops by progress signatures recorded in the controller's own state. New source evidence invalidates the relevant prior decision, not every safety limit.
+A runaway safeguard should notice repeated actions against unchanged inputs and targets with no new demonstrated progress. Keep a platform-level call budget as a high, last-resort ceiling, not as a normal boundary for a pass. Detect loops with progress signatures recorded in the controller's own state. New source evidence invalidates the prior decision it concerns, not every safety limit.
 
-Before repeating a verification suite, identify what invalidated the old evidence and whether its candidate and environment still match. An administrative “unverified” label alone is not proof that code changed. Investigate a reproducible evidence/feedback mismatch at its owner; do not silently disable verification gates.
+Before you repeat a verification suite, find out what invalidated the old evidence, and whether its candidate and environment still match. An administrative "unverified" label alone does not prove the code changed. Investigate a reproducible mismatch between evidence and feedback at its owner. Do not silently disable verification gates.
 
 ## 7. Define proof before rollout
 
-The following are acceptance obligations, not reported test results:
+These are acceptance obligations, not reported test results:
 
 - Unchanged observations suppress inference until a real deadline.
-- Heartbeats do not wake the model, but a changed handoff or requirement at the same task status does.
-- A specific external check can wake the waiting controller without a task-board change.
-- Source failures remain visible without creating endless inference.
-- A crash after observation commit but before model completion leaves recoverable pending work.
+- Heartbeats do not wake the model. A changed handoff or requirement at the same task status does.
+- A specific external check can wake the waiting controller without a change on the task board.
+- Source failures stay visible without causing endless inference.
+- A crash after the observation commit but before the model finishes leaves pending work that can be recovered.
 - A crash after an external effect but before acknowledgment does not duplicate that effect.
-- Arrivals during processing survive acknowledgment of the earlier snapshot.
-- Coalescing and recovery preserve one active writer, including protection from late stale writers.
-- Missing or invalid compact state cannot unlock dependent actions.
+- Arrivals during processing survive the acknowledgment of the earlier snapshot.
+- Coalescing and recovery keep one active writer, and protect against late stale writers.
+- Missing or invalid compact state cannot unlock actions that depend on it.
 - Restarts, clock boundaries and queues do not hide overdue reviews.
-- Constant real events cannot indefinitely starve semantic review.
+- A constant stream of real events cannot starve semantic review forever.
 - Completed work and known human holds do not turn into automatic new work.
-- Unchanged compatible evidence is not re-created solely for an administrative marker.
+- Unchanged, compatible evidence is not re-created only for an administrative marker.
 
-First use synthetic fixtures and saved observations, including a deliberately broken ordering as a negative control. Then compare a read-only shadow gate with manually classified material events. A shadow gate must not become a second controller with write authority.
+First use synthetic fixtures and saved observations. Include a deliberately broken ordering as a negative control. Then compare a read-only shadow gate with events that people classified as material by hand. A shadow gate must not become a second controller with write authority.
 
-A live pilot needs an explicit mutation mandate, one selected controller, source coverage, a preserved rollback and an observed no-change-to-real-change cycle. Observe natural fires and actual continuation, not only a successful configuration write. Roll out further only after acceptance.
+A live pilot needs an explicit mutation mandate, one chosen controller, source coverage, a preserved rollback, and an observed cycle from no change to a real change. Watch natural fires and actual continuation, not only a successful configuration write. Roll out further only after acceptance.
 
-Measure wake reasons, useful actions, avoidable repeats, per-event time from material change to detection and to processing start, pending-event age, review age, the time until blocked dependent actions are actually unblocked, recovery outcomes and tokens by category. Do not predict a savings percentage from a previous high-volume window without comparable project activity and a classified baseline.
+Measure wake reasons, useful actions, avoidable repeats, the time per event from material change to detection and to the start of processing, pending-event age, review age, the time until blocked dependent actions are actually unblocked, recovery outcomes, and tokens by category. Do not predict a percentage of savings from an earlier high-volume window unless project activity is comparable and you have a classified baseline.
 
-Use null with a reason when authoritative event timestamps are unavailable, and report arrivals during a busy run separately. Inter-start intervals cannot substitute for event or unblock latency. Do not claim preserved latency targets when the required measurements are missing.
+Use null with a reason when authoritative event timestamps are not available. Report arrivals during a busy run separately. Intervals between starts cannot stand in for event latency or unblock latency. Do not claim latency targets were preserved when the measurements needed to show it are missing.
 
 ## 8. Rollback and evidence boundaries
 
-Preserve the prior behavioural configuration, exact executable source and compatible state before a pilot. Do not overwrite newer scheduler bookkeeping with an old whole-file snapshot.
+Before a pilot, preserve the prior behavioural configuration, the exact executable source and a compatible state. Do not overwrite newer scheduler bookkeeping with an old snapshot of the whole file.
 
-Quiesce or fence the active owner, retain pending external-effect handles, reconcile actual outcomes and restore compatible configuration and state. Decide the disposition of the new compact state explicitly — archive it out of band and remove it, or retain it with a translation the restored controller understands — and convert still-pending work into an input the restored configuration will actually see. Returning to an old monitor with an incompatible hash or checkpoint can swallow work rather than recover it.
+Quiesce or fence the active owner. Keep the handles of pending external effects. Reconcile the real outcomes. Restore a compatible configuration and state. Decide explicitly what happens to the new compact state: archive it out of band and remove it, or keep it with a translation the restored controller understands. Convert work that is still pending into an input the restored configuration will actually see. Going back to an old monitor with an incompatible hash or checkpoint can swallow work instead of recovering it.
 
-Keep canonical source, deployed runtime, mutable state and proof artifacts distinct. Do not present a local candidate as a live deployment or a simulation as runtime acceptance.
+Keep the canonical source, the deployed runtime, mutable state and proof artifacts apart. Do not present a local candidate as a live deployment, or a simulation as runtime acceptance.
 
-This method is developed within the same practice described in [Operating Loops](operating-loops.en.md) and [Runtime Automation Governance](../skills/runtime-automation-governance/SKILL.md). It adds no authority beyond the owner's explicit mandate.
+This method comes from the same practice as [Operating Loops](operating-loops.en.md) and [Runtime Automation Governance](../skills/runtime-automation-governance/SKILL.md). It adds no authority beyond the owner's explicit mandate.
