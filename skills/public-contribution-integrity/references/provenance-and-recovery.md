@@ -31,7 +31,7 @@ For external or generated substantive material: source and license, compatibilit
 
 ### Metadata vs provenance
 
-Author, Committer, trailers, branch names and squash containers are metadata. Changing them never changes provenance. A matching patch ID is evidence of matching normalized content, not of derivation or authorship — corroborate with lineage, range-diff and public PR heads.
+Author, Committer, trailers, branch names and squash containers are metadata. Changing them never changes provenance. Never squash, extract, replay or recommit foreign implementation under the owner's identity, and never remove credit to make a PR look single-author. A matching patch ID is evidence of matching normalized content, not of derivation or authorship — corroborate with lineage, range-diff and public PR heads.
 
 ## Full outgoing publication graph
 
@@ -46,7 +46,10 @@ Search for: private tracker/chat/document URLs and ids; credentials, authenticat
 - `Complementary` — distinct layer or failure mode;
 - `Alternative to` — independently produced competing design;
 - `Follow-up` — independent delta on merged work;
-- `Supersedes` — complete replacement, with maintainer acknowledgement or established norm.
+- `Supersedes` — complete replacement, with maintainer acknowledgement or established norm;
+- `Does not supersede` — partial overlap or a different layer.
+
+Contributors do not own problem spaces; independent overlap is not foreign provenance.
 
 Audit closing keywords across commit messages, PR text and comments. Never close another contributor's PR without authority.
 

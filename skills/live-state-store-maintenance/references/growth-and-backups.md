@@ -20,7 +20,7 @@ Report the split: canonical rows, duplicate copies, provider/blob columns, FTS i
 
 ## Levers, least destructive first
 
-1. `hermes sessions optimize` — merges FTS segments and vacuums; no session data changes.
+1. `hermes sessions optimize` — merges FTS segments and vacuums; no session data changes. On the agent's own live store, run it only in an operator window with every writer stopped.
 2. `hermes sessions optimize-storage` — migrates the FTS layout to a compact form. Run it in its own storage window: verified snapshot → stop every writer → baseline integrity/counts → migrate → integrity, counts and search proof → start. Close that window before an image upgrade; never combine the two in one rollback domain. Compaction is not permission to prune rows.
 3. Archive-then-prune (below).
 4. Remove redundant archived compaction copies in place, offline, in one exclusive transaction: write every removed row to a checksummed archive and verify it before the delete; keep one canonical copy per call; before COMMIT, prove each session's surviving rows are byte-identical to before and that the full-text index still matches its content table; otherwise roll back. Ship a restore that puts rows back under their original ids. On one long-running install this removed about a third of the store with no session lost. It rewrites history rows, so it needs the owner's approval and a verified snapshot (practice, not an official Hermes procedure).
@@ -58,6 +58,6 @@ The built-in auto-prune deletes directly with no archive hook: keep it **off** a
 
 Rollback/checkpoint stores (for example a bare-git checkpoint store with per-project refs) are recovery history; the working directories are authoritative. Keep the two apart when explaining any deletion.
 
-- A broken ref (target object missing): keep a small forensic receipt of that ref and its metadata, prove the object is absent, remove only that ref/metadata unit, re-run the native integrity check, then the native prune.
-- A cap that does not converge: measure after **one** native prune. If size barely moves, a retention floor (for example one checkpoint per root) probably exceeds the cap; stop repeating the command and choose explicitly between whole-root eviction, fewer roots, a larger cap or an approved reset.
+- A broken ref (target object missing): keep a small forensic receipt of that ref and its metadata, prove the object is absent, confirm the repair cannot touch the project's working directory, remove only that ref/metadata unit, re-run the native integrity check, then the native prune. Dangling objects before GC are normal; missing referenced objects are not.
+- A cap that does not converge: measure after **one** native prune. If size barely moves, a retention floor (for example one checkpoint per root) probably exceeds the cap; stop repeating the command and choose explicitly between whole-root eviction, fewer roots, a larger cap or an approved reset. Newer hard-cap implementations evict whole roots and report whether the cap was met (non-zero exit when not); if such a run reports success while measured bytes stay above the cap, treat it as a product defect or a concurrent-writer race, not normal retention. Cap semantics are version-sensitive: read the deployed source.
 - A reset uses the native clear command after authorization, never a raw recursive delete, and removes rollback history, not project files. If the store regrows fast, fix why transient directories become checkpoint roots instead of disabling checkpoints globally.

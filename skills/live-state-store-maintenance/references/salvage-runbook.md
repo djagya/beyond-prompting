@@ -94,4 +94,17 @@ The service will rebuild FTS from canonical rows. Do not restart, upgrade or run
 
 ## Large but healthy WAL
 
-Not a repair case. Checkpoint online from a second connection **using the engine the writer runs**: `PRAGMA wal_checkpoint(TRUNCATE);`. If it returns busy, report; do not kill the writer to force it.
+Not a repair case, and only for other services' stores: the agent's own live session store is checkpointed in an operator window with every writer stopped (hard rule 9). Checkpoint online from a second connection **using the engine the writer runs**: `PRAGMA wal_checkpoint(TRUNCATE);`. If it returns busy, report; do not kill the writer to force it.
+
+## Sealed image: temporary engine override
+
+Prefer an image that ships a fixed SQLite. When the image is sealed and an emergency override is explicitly authorized:
+
+1. Download the official SQLite amalgamation and verify its published SHA3-256 before compiling.
+2. Build a user-owned `libsqlite3.so.0` with a compatible SONAME and the features the service needs (for Hermes: FTS5 with trigram, JSON).
+3. Smoke-test it alone with an absolute `LD_PRELOAD` path: reported version, an FTS5 trigram create and query, JSON functions, a read-only open of the snapshot.
+4. Do not widen write permissions into a sealed virtual environment to install it.
+5. Activate it at the narrowest point (for example the supervised service's run script), stage a one-step rollback, and restart at a safe boundary outside the agent's turn.
+6. After restart, prove the PID changed, the process maps contain the verified library, and a fresh process reports the safe version. Run no heavy migration before that.
+
+State durability separately for each claim: this process, a supervised restart, container recreation, an image update, canonical source. A run-script edit on a tmpfs supervisor tree survives a service restart and disappears on container recreation; the library can persist while its activation does not. Call it a bounded runtime override, not an upgrade.

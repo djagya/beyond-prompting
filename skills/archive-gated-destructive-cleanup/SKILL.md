@@ -1,10 +1,11 @@
 ---
 name: archive-gated-destructive-cleanup
 description: Delete caches, scratch trees, git worktrees, experiment outputs or other payloads only after classifying every child and, for anything valuable, proving it is recoverable from a verified archive. Use before any bulk, recursive or space-reclaiming delete on an agent host or data directory.
+license: MIT
 compatibility: Tool-agnostic (POSIX shell, git, any archive store with read-back). Application-managed state such as databases and checkpoint stores needs its own native procedure.
 metadata:
   author: Danil
-  version: "0.2.0"
+  version: "0.3.0"
   category: operations
   tags: cleanup, deletion, archives, disk, worktrees, fail-closed
 ---
@@ -23,6 +24,8 @@ Not for files created and consumed inside one bounded command. Not for databases
 Core invariant:
 
 > A path may be deleted only when it is classified as disposable, or its exact current bytes are recoverable from a named, verified archive member — and it is not part of a protected live surface.
+
+A sensible default retention policy: keep decision, financial and authority evidence and recent diagnostics; clean repetitive status output, stale worktrees and redundant backups (still through this gate when the bytes are valuable).
 
 Archive proof and restore proof are different: the first shows the bytes are durable, the second that the remaining system can still be rebuilt or operated. Require both when the cleanup could remove operational recovery material (rebuild capsules, model registries, frozen controls).
 
@@ -70,6 +73,7 @@ Check references from configs, scripts, registries and notes (e.g. a model path 
 - Remove only when `git -C <worktree> status --porcelain` is empty: `git worktree remove <worktree>`. The branch stays.
 - Leave a dirty tree, and leave a detached HEAD whose commit is on no branch or remote (`git branch -a --contains <sha>` is empty) — report it instead. A task's worktree stays until its branch is on the remote and integration is verified.
 - Never `rm -rf` a worktree or any directory inside one; that deletes tracked files and leaves stale metadata. Finish with `git worktree prune --dry-run` to review.
+- When a git repository is itself the archive (a notes vault, a docs repository), a file's archive is its committed and pushed history: confirm that per file instead of building a quarantine tree, and never create a quarantine folder inside the repository. Ignored files have no git copy; copy them out before deleting.
 
 ### 4. Leased scratch
 
@@ -88,6 +92,7 @@ Details, decision table and execution modes: [`references/manifest-and-execution
 ### 6. Execute narrowly
 
 - Quiesce producers (stop, lock or snapshot) so hashes are stable.
+- Check free space for the journal and any quarantine copy before the first move.
 - Run a global preflight over the whole candidate set; if any candidate drifted, delete **nothing**.
 - Delete manifest-listed files individually with a just-in-time recheck; remove empty directories with `rmdir`. No `rm -rf` on approved roots for valuable tiers.
 - Journal each mutation (append + fsync) so an interruption is reconstructible.
@@ -107,4 +112,6 @@ Scope and authority; per-tier counts and bytes; manifest hash; blocked items wit
 - A successful `rm` is not a verified cleanup.
 - A clean `git status` in the parent repo says nothing about a worktree's unpushed commits.
 - Failed attempts, mismatch reports and interrupted journals are evidence, not trash.
+- Identical bytes are not redundancy. Before deduplicating, retarget every consumer (Markdown links, JSON or YAML output locators, publication manifests) and keep copies that hold separate evidence or history roles.
+- When closing archive gaps, logs and `.pyc` files get no weaker gate: archive them in a supplement or keep them.
 - Logical bytes deleted are not necessarily disk space freed.
