@@ -37,7 +37,7 @@
 | **Hermes** | | | | |
 | [Hardening Hermes Agent](hermes/hardening.md) | Базовый уровень безопасности и эксплуатации: полномочия, профили, секреты, инструменты, approvals, gateway, MCP, задания без присмотра, восстановление, обновления, приёмочные тесты. | Операторы | Hermes | EN |
 | [Эталонный сетап](hermes/setup-reference.ru.md) | От пустого хоста до работающей Docker-установки с закреплённым digest; передача сетапа другому человеку. | Операторы | Hermes | [EN](hermes/setup-reference.en.md), RU |
-| [Эксплуатация](hermes/operations.ru.md) | Как месяцами держать систему здоровой: проверки, тревожные признаки, обновление и откат, state store, бэкапы, alerts. | Операторы | Hermes | [EN](hermes/operations.en.md), RU |
+| [Эксплуатация](hermes/operations.ru.md) | Как месяцами держать систему здоровой: проверки, тревожные признаки, обновление и откат, state store, бэкапы, алерты. | Операторы | Hermes | [EN](hermes/operations.en.md), RU |
 | [Identity, память и контекст](hermes/identity-memory-context.ru.md) | Что класть в SOUL, архитектурные заметки, память, skills и заметки; лимиты размера; самоизменяемая identity в Git. | Операторы | Hermes | [EN](hermes/identity-memory-context.en.md), RU |
 | [Hermes и coding agent](hermes/coding-agent-operator.ru.md) | Рабочий контракт для coding agent, который обслуживает развёртывание Hermes. | Операторы, coding agents | Hermes | [EN](hermes/coding-agent-operator.en.md), RU |
 | [Форк Hermes простыми словами](hermes/fork.ru.md) | Что форк Данила меняет по сравнению с upstream, чего он стоит и когда достаточно стандартного upstream. | Операторы | Hermes | [EN](hermes/fork.en.md), RU |
@@ -48,7 +48,7 @@
 | [simplify-system](skills/simplify-system/SKILL.md) | Read-only ревью одного разросшегося поведения: к одному источнику истины и одному пути решения. | Агенты | Переносимое | EN |
 | [archive-gated-destructive-cleanup](skills/archive-gated-destructive-cleanup/SKILL.md) | Классифицировать, архивировать и проверить перед любым массовым удалением. | Агенты | Переносимое | EN |
 | [weekly-learning-extraction](skills/weekly-learning-extraction/SKILL.md) | Извлечь уроки из недели сессий и предложить минимальные исправления. | Агенты | Переносимое | EN |
-| [runtime-automation-governance](skills/runtime-automation-governance/SKILL.md) | Проверить cron jobs, hooks, plugins и сервисы: реальные возможности, расписание, владение и пути alerts. | Агенты | Переносимое, примеры для Hermes | EN |
+| [runtime-automation-governance](skills/runtime-automation-governance/SKILL.md) | Проверить cron jobs, hooks, plugins и сервисы: реальные возможности, расписание, владение и пути алертов. | Агенты | Переносимое, примеры для Hermes | EN |
 | [memory-skill-boundary-hygiene](skills/memory-skill-boundary-hygiene/SKILL.md) | Держать всегда загружаемую память маленькой и переносить факты к их владельцам. | Агенты | Переносимое, примеры для Hermes | EN |
 | [live-state-store-maintenance](skills/live-state-store-maintenance/SKILL.md) | Диагностировать, сохранить, починить и сжать живое SQLite-хранилище сессий, не повредив его. | Агенты | Переносимое, примеры для Hermes | EN |
 | [hermes-hardening](skills/hermes-hardening/SKILL.md) | Процедура для агента к руководству Hardening Hermes Agent: оценка, план, применение, проверка. | Агенты | Hermes | EN |
