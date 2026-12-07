@@ -14,6 +14,7 @@
 | `DROP_FALSE` | Claim is wrong | Correction evidence and source of truth |
 | `DROP_REVOKED` | User explicitly withdrew it | Revocation evidence |
 | `DROP_STALE` | Task progress, transient IDs, completed work | None beyond classification; never use for global preferences or environment facts |
+| `PRESERVE_UNRESOLVED` | Unknown, consent-sensitive, direct-correction or identity claim with no fully proven disposition yet | None: the claim survives byte-exact and makes no retention-test claim |
 
 Global preferences and environment facts cannot disappear as merely "stale". Project context, procedures, rich personal material and persona material never qualify for `KEEP` or `COMPRESS_IN_PLACE`. Persona/identity claims are never changed by unattended hygiene.
 
@@ -21,6 +22,7 @@ Global preferences and environment facts cannot disappear as merely "stale". Pro
 
 - **Many trigger → path entries** ("dreams go to folder A", "training logs to file B"): build or update one router skill; keep at most one memory pointer to it if that pointer passes the retention test.
 - **Persona/voice corrections in memory**: if they should apply every turn, propose them for the identity file; remove from memory only after approved patch and read-back.
+- **A procedure that took trial and error to find**: it belongs in a skill, never in memory.
 - **"Identity file lives at X"**: drop; the identity file is auto-loaded and can describe its own location.
 - **Charged or personal phrases stored too literally**: decide whether it is an explicit preference (memory may fit), a taste artifact (notes), or a durable voice rule (identity proposal).
 - **Audit memory against notes**: break entries into atomic claims; mark each confirmed / partially anchored / not found / interface preference / memory-only. Do not edit during an audit; propose a canonical note where a source of truth is missing.
