@@ -1,10 +1,11 @@
 ---
 name: contribution-review
 description: Check the technical claims in a review, pull request, issue or comment before posting it to a repository you do not own. Scope and evidence for every claim, two independent passes, an adversarial pass on the draft, and a re-check of the head commit right before posting. Use before any forge review, PR, issue or technical comment in someone else's project.
+license: MIT
 compatibility: Any forge (GitHub, GitLab, Codeberg, etc.) and any agent that can read code and run commands. Sub-agents help but are optional.
 metadata:
   author: Danil
-  version: "0.1.0"
+  version: "0.2.0"
   category: software-development
   tags: code-review, pull-requests, issues, open-source, evidence, adversarial-review
 ---
@@ -12,6 +13,8 @@ metadata:
 # Contribution Review
 
 Practice-derived procedure, not a forge or project policy.
+
+Why it exists: a review found a real bug in a pull request and rated it "mostly pre-existing, does not block". Another contributor then showed it failed every time for a provider that builds its endpoint at runtime instead of storing it. One provider had been probed and the claim covered all of them; one pass wrote the draft; nobody tried to refute it; the last step only reworded and posted. Each rule below closes one of those gaps.
 
 ## When to use
 
@@ -51,11 +54,11 @@ For your own PR, "reproduced on main" means a test or command that fails on the 
 
 ## Rule 2: two independent passes
 
-Run two reviewers (sub-agents, or fresh sessions if you have none) on the same commit. Neither sees the other's output. Merge the findings yourself; settle disagreements with a command or a code read, never a vote.
+Run two reviewers (sub-agents with read-only tools, or fresh sessions if you have none) on the same commit. Give both the same brief: the repository, the exact SHA, the diff or draft topic, and Rules 1 and 4. Neither sees the other's output. Merge the findings yourself; settle disagreements with a command or a code read, never a vote.
 
 When the code branches by provider, backend, platform or config, each reviewer lists the variants from the code (every resolver, adapter or handler in the dispatch) and checks the claim on each, or limits the claim to the variants checked.
 
-Same-model reviewers are independent contexts, not different models. Say which you used.
+Same-model reviewers are independent contexts, not different models. If you want model diversity, a multi-model run can serve as one pass. Say which method you used.
 
 ## Rule 3: adversarial pass on the draft
 
@@ -94,6 +97,7 @@ All must be yes, else fix the draft or do not post:
 - [ ] Each severity word has a counter-case check behind it.
 - [ ] Guesses are labelled or phrased as questions.
 - [ ] The head SHA is unchanged since the last check; no new comment made a point stale.
+- [ ] `public-contribution-integrity` passed for this exact text.
 - [ ] The owner approved this exact text, or a standing approval covers it.
 
 ## Evidence
