@@ -90,7 +90,7 @@ The pattern used here is a **guarded transaction** run by a plugin, not free-for
 - **Open** once: snapshot exact private pre-images of both stores and record counts and watermarks. Opening mutates nothing.
 - **Inspect destinations** read-only. A vault destination written in the same run is a compare-and-swap write that is read back before any memory change; a pre-existing destination is bound to the exact hash observed at inspection.
 - **Commit** once with the complete plan for both stores. The runtime checks exact claim coverage, destination receipts and the retention test, applies both stores under locks, and on a late failure compensates back to the pre-images without overwriting foreign bytes. Incomplete compensation is reported as `PARTIAL_MUTATION`, never as success.
-- Per-run caps (for example one new note, three updated notes, two staged skill proposals). No active-skill edits, no identity edits, no web, MCP or task tools.
+- Per-run caps (for example one new note, three updated notes, a bounded number of staged skill proposals). Caps bound writes, never review: inventory every claim, and defer the over-cap remainder by name. No active-skill edits, no identity edits, no web, MCP or task tools.
 - Terminal status is always visible: `MUTATED`, `BOUND_HIT`, `STAGED`, `ABORTED_DRIFT` (live state changed after the snapshot), `FAILED_VERIFY`, `PARTIAL_MUTATION`. Only a warning-free `NOOP` may be silent.
 - Size the per-operation receipt cap to the largest number of claims one entry can hold; a smaller cap makes those entries unmovable and pins the stores at their limits.
 - One open transaction at a time. Never commit a stale transaction after a newer run changed the stores; its pre-images are outdated.

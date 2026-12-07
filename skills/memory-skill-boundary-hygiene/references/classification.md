@@ -13,7 +13,7 @@
 | `DROP_DUPLICATE` | Same claim retained elsewhere in memory or identity | Name the exact retained copy; confirm it survives the complete after-state of both stores |
 | `DROP_FALSE` | Claim is wrong | Correction evidence and source of truth |
 | `DROP_REVOKED` | User explicitly withdrew it | Revocation evidence |
-| `DROP_STALE` | Task progress, transient IDs, completed work | None beyond classification; never use for global preferences or environment facts |
+| `DROP_STALE` | Task progress, transient IDs, completed work | Concrete current evidence that it is stale; never age alone or a failed retention test; never use for global preferences or environment facts |
 | `PRESERVE_UNRESOLVED` | Unknown, consent-sensitive, direct-correction or identity claim with no fully proven disposition yet | None: the claim survives byte-exact and makes no retention-test claim |
 
 Global preferences and environment facts cannot disappear as merely "stale". Project context, procedures, rich personal material and persona material never qualify for `KEEP` or `COMPRESS_IN_PLACE`. Persona/identity claims are never changed by unattended hygiene.
