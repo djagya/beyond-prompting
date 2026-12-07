@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Hermes Agent, the target's own CLI and filesystem evidence; official Hermes documentation is a secondary reference.
 metadata:
   author: Danil and Sera
-  version: "0.3.0"
+  version: "0.3.1"
   category: security
   tags: hermes, security, hardening, deployment, audit
 ---
@@ -137,7 +137,7 @@ Also establish from the effective host/runtime:
 
 - OS identity and privilege;
 - process/service owner;
-- container/VM backend, capabilities, seccomp, resource limits (the image starts as root to remap UID and then drops privileges with `gosu`, and `no-new-privileges` breaks that remap; judge the gateway process's effective UID, `cap_drop: [ALL]` plus the minimal re-added set, and that seccomp is never `unconfined`). A plain `docker exec` into such a container lands as root: run every inspection command as the runtime user (`docker exec -u <runtime-user>`), or root-owned files it writes can break the gateway;
+- container/VM backend, capabilities, seccomp, resource limits (the image starts as root to remap UID and then drops privileges, with `s6-setuidgid` on s6-based images and `gosu` on older ones, and `no-new-privileges` breaks that remap; judge the gateway process's effective UID, `cap_drop: [ALL]` plus the minimal re-added set, and that seccomp is never `unconfined`). A plain `docker exec` into such a container lands as root (on images with the exec shim, the image's `hermes` command drops to the runtime user by itself; a shell, `sqlite3` or `git` does not): run every inspection command as the runtime user (`docker exec -u <runtime-user>`), or root-owned files it writes can break the gateway;
 - gateway topology: one multiplexed gateway serves every profile unless a profile sets `gateway.standalone: true` (`gateway.multiplex_profiles: false` is rewritten to `true` at boot); whether any sidecar starts a second gateway on the same data directory;
 - sensitive mounts and filesystem permissions;
 - listener bind addresses, host publishing, firewall, proxy, TLS/auth, and authorized external reachability;

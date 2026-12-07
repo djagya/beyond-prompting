@@ -15,7 +15,7 @@
 секретов. Классифицируй каждую рекомендуемую практику: переносимая,
 специфичная для Hermes, зависящая от версии или неприменимая здесь.
 Сохрани моих действующих владельцев, инструкции и границы согласования;
-не копируй сетап автора.
+не копируй установку автора.
 
 Верни три самые полезные для меня адаптации: текущие доказательства,
 точные предлагаемые целевые системы, проверки приёмки, восстановление
@@ -33,7 +33,7 @@
 - **Выбрать делегирование:** [«Один агент по умолчанию»](../readings/single-agent-by-default.ru.md). Специалист должен принести отдельный результат, который можно проверить.
 - **Укрепить развёртывание Hermes:** [«Hardening Hermes Agent»](../hermes/hardening.md) (на английском) и его [процедура](../skills/hermes-hardening/SKILL.md). Команды относятся к Hermes, поэтому сначала проверь версию своей целевой системы.
 - **Сравнить форк Hermes с upstream:** [«Форк Hermes Данила простыми словами»](../hermes/fork.ru.md). Ни форк, ни его приватное развёртывание не нужны.
-- **Поднять новый Hermes (для себя или для другого человека):** [«Эталонный сетап: запуск self-hosted Hermes»](../hermes/setup-reference.ru.md), затем [«Identity, память и контекст: что знает твой агент и где это живёт»](../hermes/identity-memory-context.ru.md). [Шаблоны](../templates/) — отправная точка. Новый владелец сам пишет свою identity и сам создаёт свои секреты.
+- **Поднять новый Hermes (для себя или для другого человека):** [«Эталонная установка: запуск Hermes на своём сервере»](../hermes/setup-reference.ru.md), затем [«Identity, память и контекст: что знает твой агент и где это живёт»](../hermes/identity-memory-context.ru.md). [Шаблоны](../templates/) — отправная точка. Новый владелец сам пишет свою identity и сам создаёт свои секреты.
 - **Поддерживать работающий Hermes:** [«Долгоживущий Hermes: полевое руководство по эксплуатации»](../hermes/operations.ru.md) и процедуры [runtime automation governance](../skills/runtime-automation-governance/SKILL.md), [live state store](../skills/live-state-store-maintenance/SKILL.md) и [destructive cleanup](../skills/archive-gated-destructive-cleanup/SKILL.md).
 - **Вести Hermes через coding agent:** [«Эксплуатация Hermes вместе с coding agent»](../hermes/coding-agent-operator.ru.md).
 - **Проверять чужой репозиторий или вносить в него вклад:** [«Ревью и вклад в чужие репозитории с помощью агентов»](reviewing-other-repos.ru.md) и его [процедура](../skills/contribution-review/SKILL.md). Перед публикацией прочитай [public contribution integrity](../skills/public-contribution-integrity/SKILL.md).

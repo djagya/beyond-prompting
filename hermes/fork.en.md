@@ -4,7 +4,7 @@
 
 [Danil's fork](https://github.com/djagya/hermes-agent) is [upstream Hermes](https://github.com/NousResearch/hermes-agent) plus several hundred changes made while running one assistant, Sera, around the clock in Docker. Sera talks over Telegram, runs many scheduled jobs, edits its own skills under approval, logs into websites, and pays at checkouts with the owner's approval. Each change in the fork came from something that broke, leaked or went quiet in that setup.
 
-This page explains what the fork changes, why, and what it costs you. It was checked against the fork's release branch on 2026-11-20. Branches move, so treat every "fork-only" claim as dated and re-check it before you rely on it.
+This page explains what the fork changes, why, and what it costs you. It was last checked against the fork's newest release branch and upstream `main` on 2026-12-07. Branches move, so treat every "fork-only" claim as dated and re-check it before you rely on it.
 
 ## The short version
 
@@ -40,13 +40,13 @@ Each item says what you notice, why it exists, and whether it works on its own o
 - **The container fails loudly instead of running broken.** It refuses to start with less than 2 GiB of free disk, with a database it cannot open, or after a failed config migration. A Docker health check covers the gateway, the disk, the database and the migrations. Upstream warns and carries on after a failed migration.
 - **The session database is never rebuilt live.** On a store of several GB with many writers, a live search-index rebuild was what kept corrupting it. The fork never runs one on an open database. If the index goes stale, search falls back to a slower query, and the repair waits for an offline maintenance window.
 - **The password manager does not lock you out.** With 1Password, all references in one item are read in one call. A rate-limit stops reading and backs off, and the last good value fills in for a value lost to throttling or a network error, but never after an authentication failure. Without this, a 1Password service account runs out of reads, and the next restart comes up without its messaging tokens.
-- **MCP connections that use OAuth stay connected.** Tokens refresh a minute before they expire and once more when a server rejects one, and a failed early refresh keeps the token that still works. Without this, a long-running gateway lost its MCP tools in the middle of the day. Proposed upstream (open PRs).
+- **MCP connections that use OAuth stay connected.** Tokens refresh a minute before they expire and once more when a server rejects one, and a failed early refresh keeps the token that still works. Without this, a long-running gateway lost its MCP tools in the middle of the day. Proposed upstream; see [What went back to upstream](#what-went-back-to-upstream).
 
 ### 2. Approvals mean exactly what you approved
 
 - **Skill and memory edits are bound to what you reviewed.** An approval applies once, to the exact text you saw. If the skill changed after you reviewed it, the edit is refused and staged again. A batch of skill edits rolls back as a whole when one fails.
-- **Deny rules look inside wrapped commands.** A deny rule also matches a command hidden inside `eval "…"` or `env -S "…"`. The smart-approval model returns typed outcomes, and the approval log records whether a model or a person decided.
-- **Telegram approval buttons work once.** Each button carries a random single-use token bound to its request, chat and message. A replayed tap, a button from before a restart, or someone else's tap does nothing. Upstream numbers the buttons with a counter that starts again at every restart, so an old button could match a new request.
+- **Deny rules look inside wrapped commands.** A deny rule also matches a command hidden inside `eval "…"` or `env -S "…"`. Upstream took this fix in December 2026. The smart-approval model returns typed outcomes, and the approval log records whether a model or a person decided.
+- **Telegram approval buttons work once.** Each button carries a random single-use token bound to its request, chat and message. A replayed tap, a button from before a restart, or someone else's tap does nothing. Upstream used to number the buttons from 1 after every restart, so an old button could match a new request. It now starts at a random number, which closes most of that gap.
 - **Scheduled jobs cannot approve themselves.** By default, a cron run refuses anything that needs approval instead of waiting for an answer nobody will give.
 
 ### 3. Logins and cards, without the model seeing them
@@ -92,7 +92,7 @@ The service itself lives in Danil's private deployment repository, so this whole
 
 ### 8. A tighter image
 
-- **Tools that open untrusted files run in a sandbox.** PDF, OCR, office, image, archive and media tools run inside bubblewrap with no network and limits on CPU, processes and output. CI attacks the sandbox with 16 hostile files: archives that write outside their folder, decompression bombs, office macros and a fork bomb among them.
+- **Tools that open untrusted files run in a sandbox.** PDF, OCR, office, image, archive and media tools run inside bubblewrap with no network and limits on CPU, processes and output. CI attacks the sandbox with 16 hostile inputs: archives that write outside their folder, decompression bombs, office macros and a fork bomb among them.
 - **Nothing is downloaded at runtime.** Plugin installs at startup are turned off, and the tools the image needs (`gh`, the 1Password CLI, a guarded mail client, two MCP servers, the Home Assistant plugin) are built in.
 - **Release checks.** Each image is scanned with Trivy and blocked on fixable high or critical vulnerabilities. The image that passed the tests is the image that gets published. It carries a signed GitHub build attestation, and its version shows the upstream release it is based on plus the number of commits on top.
 
@@ -123,32 +123,38 @@ The service itself lives in Danil's private deployment repository, so this whole
 
 ## What went back to upstream
 
-Fixes are proposed upstream as separate pull requests, so the fork can shrink over time. As of 2026-11-20:
+Fixes are proposed upstream as separate pull requests, so the fork can shrink over time. Upstream usually lands outside work as a salvage: it closes the original PR and carries the commits into its own, with credit kept. So a closed PR may still mean the fix landed. Read the PR thread, or check whether the commit is on upstream `main`.
 
-- Five upstream PRs have merged with parts of this work in them, as salvages or with co-author credit. They cover Telegram image albums, a reply to a voice note still reaching speech-to-text, a terminal guard that blocked harmless commands, `eval` payloads reaching the hard command floor, and a CI cache fix.
-- Nine more PRs are open. They cover MCP OAuth recovery, deny rules inside `eval` and `env -S`, card expiry dates, kanban notices, cron monitoring, browser error output and a package-manager cache.
-- Some fork changes stopped being differences because upstream fixed the same problem itself. Examples are `hermes config set` with lists and mappings, a repository-config code-execution fix, cron script timeouts and catch-up of missed runs.
+- **Landed upstream** (each found on upstream `main` on 2026-12-07): Telegram image albums, a reply to a voice note still reaching speech-to-text, a terminal guard that blocked harmless commands, `eval` payloads reaching the hard command floor, deny rules inside `eval` and `env -S`, and a CI cache fix.
+- **Still proposed or reworked:** MCP OAuth recovery, card expiry dates, kanban notices, cron monitoring, browser error output and a package-manager cache, among others.
+- **Fixed by upstream itself:** some fork changes stopped being differences because upstream solved the same problem. Examples are `hermes config set` with lists and mappings, a repository-config code-execution fix, cron script timeouts and catch-up of missed runs.
+
+For the live list, open [the fork author's upstream pull requests](https://github.com/NousResearch/hermes-agent/pulls?q=is%3Apr+author%3Adjagya), or run:
+
+```bash
+gh pr list -R NousResearch/hermes-agent --author djagya --state all
+```
 
 Each release cut drops what upstream has taken.
 
 ## Detailed reference
 
-For an engineer comparing builds. Status is relative to upstream `main` on 2026-11-20.
+For an engineer comparing builds. Status is relative to upstream `main` on 2026-12-07. For PR status, use the link above.
 
 | Area | What the fork changes | Upstream status |
 |---|---|---|
 | `ARCHITECTURE.md` prompt slot | Loads `$HERMES_HOME/ARCHITECTURE.md` after `SOUL.md`. It belongs to the profile, does not depend on the working directory, and loads in cron runs that carry identity. | Fork-only. |
 | Managed config scope | The image's managed config is a seed: it fills only values your config leaves out. `config set` wins, `config unset` lets the seed show through, and managed `.env` secrets stay refused. | Fork-only. Upstream rejects `set` and `unset` on a managed key. |
 | Session store full-text index | No live `rebuild` or drop-and-recreate on an open database. A stale index is detached and search falls back to `LIKE`. The startup lease around index DDL is one hour. | Fork-only. Upstream rebuilds live behind an admission lock. |
-| 1Password secret source | One `op item get` per item. A rate limit sets a per-account backoff. A per-reference last-good cache fills values lost to throttling, network errors or timeouts, never after an auth failure. A `hermes` started from the agent's own shell reads only the cache. | Fork-only. Upstream's last-good cache covers Bitwarden only. |
+| 1Password secret source | One `op item get` per item. A rate limit sets a per-account backoff. A per-reference last-good cache fills values lost to throttling, network errors or timeouts, never after an auth failure. A `hermes` started from the agent's own shell reads only the cache. | Fork-only. Upstream runs one `op read` per reference and caches only complete pulls. Its last-good fallback covers Bitwarden only. |
 | Skill and memory write approval | Durable staged writes, approval bound to the payload digest, a base-state digest check under a cross-process lock, batch rollback, and quarantine for an ambiguous outcome. Background-review proposals have a ceiling, expire and are superseded. | Fork-only. A payload-binding PR was closed upstream. |
-| Command approval | Deny rules match inside `eval` and inside `env -S` with unresolved `${…}`. Typed smart-approval outcomes. Bounded provenance of helpers defined in earlier code cells. Typed "could not scan" outcome. | Partly upstream: `eval` reaches the hardline floor. Deny rules inside `eval` and `env -S` are in an open PR. |
-| Gateway | Interrupted turns resume after a restart (`gateway.resume_interrupted`). Single-use, request-bound tokens on Telegram approval buttons. | Fork-only. |
+| Command approval | Deny rules match inside `eval` and inside `env -S` with unresolved `${…}`. Typed smart-approval outcomes. Bounded provenance of helpers defined in earlier code cells. Typed "could not scan" outcome. | Mostly upstream: `eval` reaches the hardline floor, and deny rules inside `eval` and `env -S` landed in December 2026. The typed outcomes and helper provenance are fork-only. |
+| Gateway | Interrupted turns resume after a restart (`gateway.resume_interrupted`). Single-use, request-bound tokens on Telegram approval buttons. | Fork-only. Upstream starts its button ids at a random number after each restart. |
 | Telegram | Delivery receipts and message links, the first answer before queued voice transcription, interim-message media, long replies as rich messages, native cron albums. | Partly upstream: standalone albums and replied voice notes landed upstream. |
-| Credential vault | Card fill across reviewed payment providers with a per-purchase Telegram approval that also covers one Pay press, order detection, per-purchase destination consent, post-fill slot lockdown, confirmation-page handover, masking of filled values, signup passwords, single-use recovery codes, one-time letter logins, typed fill outcomes. | Fork-only. A card-expiry fix is in an open PR. |
-| Cron | Per-job alert thresholds, opt-in grouping of network outages, credit exhaustion counted as failure, per-job fallback models, longer output retention. | Fork-only. A monitoring PR is open. Script timeouts and catch-up are upstream. |
-| Kanban | A stable `blocker_key` for repeated blockers, snapshot-guarded operator recovery from the CLI, typed PR-acceptance failures, a typed exit when a mandatory skill is missing, retry of failed deliveries. | Fork-only. Parts are in open PRs. |
-| Providers | xAI subscription routing (a port of an open community PR), Claude subscription sign-in from inside a container, MCP OAuth refresh and recovery. | Fork-only. MCP OAuth is in open PRs. |
+| Credential vault | Card fill across reviewed payment providers with a per-purchase Telegram approval that also covers one Pay press, order detection, per-purchase destination consent, post-fill slot lockdown, confirmation-page handover, masking of filled values, signup passwords, single-use recovery codes, one-time letter logins, typed fill outcomes. | Fork-only. A card-expiry fix is proposed upstream. |
+| Cron | Per-job alert thresholds, opt-in grouping of network outages, credit exhaustion counted as failure, per-job fallback models, longer output retention. | Fork-only. A monitoring fix is proposed upstream. Script timeouts and catch-up are upstream. |
+| Kanban | A stable `blocker_key` for repeated blockers, snapshot-guarded operator recovery from the CLI, typed PR-acceptance failures, a typed exit when a mandatory skill is missing, retry of failed deliveries. | Fork-only. Parts are proposed upstream. |
+| Providers | xAI subscription routing (a port of an open community PR), Claude subscription sign-in from inside a container, MCP OAuth refresh and recovery. | Fork-only. MCP OAuth is proposed upstream. |
 | Browser (managed) | A client for an external browser-control service: slots leased per task and identity, file transfer, pop-up policy, phone handoff with automatic wake-up, operator-installed site bridges, UX capture. | Fork-only. Needs a private service. Off unless configured. |
 | Container image | No compilers at runtime, Debian packages from a dated snapshot, a bubblewrap toolbox tested against hostile files, baked CLIs and MCP servers, the Home Assistant plugin bundled with a cold-boot grace period, `HEALTHCHECK`, strict boot gates, runtime plugin installs turned off. | Fork-only. Both images pin the Debian base by digest. Process supervision with s6 is upstream. |
 | Release and supply chain | Version taken from the nearest upstream tag plus commit distance. The build fails on a mismatched branch or `pyproject.toml`. amd64 image published to GHCR after a Trivy gate, the tested image is the published image, build-provenance attestation, SBOMs as short-lived run artifacts. | Fork-only pipeline. Upstream publishes multi-arch images to Docker Hub. |
