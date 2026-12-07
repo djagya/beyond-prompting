@@ -21,7 +21,8 @@
 #
 # Start and redeploy through your deploy script, not `docker compose up hermes`
 # by hand: the script applies identity, re-links supervised services and
-# asserts the config policy. A recreate empties /run/hermes-service.
+# asserts the config policy. A recreate empties /run/hermes-service
+# (`/run/service` on images before v0.23).
 
 name: hermes-stack
 
@@ -45,17 +46,20 @@ services:
     restart: unless-stopped
 
     # [image] Runs the supervised gateway (s6-overlay keeps it alive). Because
-    # of this, a one-off `docker compose run hermes` needs the explicit binary:
-    #   docker compose run --rm hermes /opt/hermes/.venv/bin/hermes <subcommand>
+    # of this, a one-off `docker compose run` replaces this command. The image
+    # passes a first argument that is not a program to `hermes`:
+    #   docker compose run --rm hermes <subcommand>
     command: ["gateway", "run"]
 
     # [image] The image's /init must start as root: it remaps the in-container
     # `hermes` user to HERMES_UID/HERMES_GID and fixes volume ownership, then
     # drops privileges for every service. Explicit here so nobody "hardens"
-    # it to a non-root user and breaks the remap. Recent images default to
-    # uid 10000 otherwise. Do NOT override `entrypoint`.
-    # Consequence: plain `docker exec hermes …` runs as root and leaves
-    # root-owned files in ./data/hermes. Exec as `-u hermes` via a wrapper.
+    # it to a non-root user and breaks the remap. The image's `hermes` user
+    # is uid 10000 unless HERMES_UID is set. Do NOT override `entrypoint`.
+    # Consequence: on images with the exec shim, the image's `hermes` command
+    # drops to the runtime user, but any other `docker exec hermes …` runs as
+    # root and leaves root-owned files in ./data/hermes. Exec as `-u hermes`
+    # via a wrapper.
     user: "0:0"
 
     # [practice] No `no-new-privileges` on this service: the uid remap and the

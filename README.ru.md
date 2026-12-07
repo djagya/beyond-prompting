@@ -37,7 +37,7 @@
 | **Hermes** | | | | |
 | [Hardening Hermes Agent](hermes/hardening.md) | Базовый уровень безопасности и эксплуатации: полномочия, профили, секреты, инструменты, approvals, gateway, MCP, задания без присмотра, восстановление, обновления, приёмочные тесты. | Операторы | Hermes | EN |
 | [Эталонная установка](hermes/setup-reference.ru.md) | От пустого хоста до работающей Docker-установки с закреплённым digest; передача установки другому человеку. | Операторы | Hermes | [EN](hermes/setup-reference.en.md), RU |
-| [Эксплуатация](hermes/operations.ru.md) | Как месяцами держать систему здоровой: проверки, тревожные признаки, обновление и откат, state store, бэкапы, алерты. | Операторы | Hermes | [EN](hermes/operations.en.md), RU |
+| [Эксплуатация](hermes/operations.ru.md) | Как месяцами держать систему здоровой: проверки, тревожные признаки, обновление и откат, хранилище состояния, бэкапы, алерты. | Операторы | Hermes | [EN](hermes/operations.en.md), RU |
 | [Identity, память и контекст](hermes/identity-memory-context.ru.md) | Что класть в SOUL, архитектурные заметки, память, skills и заметки; лимиты размера; самоизменяемая identity в Git. | Операторы | Hermes | [EN](hermes/identity-memory-context.en.md), RU |
 | [Hermes и coding agent](hermes/coding-agent-operator.ru.md) | Рабочий контракт для coding agent, который обслуживает развёртывание Hermes. | Операторы, coding agents | Hermes | [EN](hermes/coding-agent-operator.en.md), RU |
 | [Форк Hermes простыми словами](hermes/fork.ru.md) | Что форк Данила меняет по сравнению с upstream, чего он стоит и когда достаточно стандартного upstream. | Операторы | Hermes | [EN](hermes/fork.en.md), RU |

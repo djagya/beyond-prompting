@@ -28,7 +28,7 @@ What bites in practice:
 - **The middle of an over-cap file is lost.** Past the cap, SOUL, ARCHITECTURE and project files keep their first 70% and last 20%. A marker sits between them and tells the agent to `read_file` the rest. Hermes logs a warning and shows a status line in chat. Whatever sat in the middle no longer shapes behaviour. Guard sizes in a script (§4) instead of waiting for that warning.
 - **Memory over its limit stops learning.** A store can be pushed over its limit by a hand edit, a lowered limit or an external writer. It is not truncated. Every entry still loads, so the prompt carries the whole oversized block, and every later add is refused until the store is back under the limit. Only a log line says so. The agent simply stops saving new facts.
 - **Frozen snapshot.** A memory change made during a session takes effect next session. "I told you yesterday" with a still-open session is a frozen-snapshot problem, not a forgetting problem.
-- **Cron is different.** A cron job without a `workdir` loads no project context. An invariant that lives only in project context is invisible to scheduled runs. `ARCHITECTURE.md` (row 2) still loads there, so put scheduled-run invariants in it.
+- **Cron is different.** A cron job without a `workdir` loads no project context. An invariant that lives only in project context is invisible to scheduled runs. On the fork build (row 2), `ARCHITECTURE.md` still loads there, so put scheduled-run invariants in it.
 
 ## 2. Where things belong
 
@@ -149,7 +149,7 @@ Checklist:
 - Progressive disclosure: the prompt carries only the index; `skill_view(name)` loads the body; `skill_view(name, path)` loads a reference file.
 - **Write approval.** `skills.write_approval: true` stages every agent skill write for review (`/skills pending`, `/skills diff`, `/skills approve|reject`). Keep it on for skills and **off** for memory (`memory.write_approval: false`). Scheduled jobs have no operator to approve, so a staged memory write never completes. To forbid memory writes for a job, omit the `memory` toolset instead.
 - **The approver must not be the author.** Suppose the owner delegates queue review to the agent (a standing phrase such as "review pending skills"). Then freeze the tranche at inventory. Proposals staged after the freeze are later arrivals. That includes the reviewer's own same-run proposals and corrected composites of reviewed ones. Leave them pending and report them. Otherwise one run can stage and approve its own edits, and the gate reviews nothing.
-- These settings live in a config the agent can edit. Treat them as **asserted, not locked**. On every deploy, read the effective values back (`hermes config get skills.write_approval`) and fail on a mismatch. A managed seed for these leaves, where the image has one, is not a lock either ([setup reference §8](setup-reference.en.md#8-initial-config-baseline)).
+- These settings live in a config the agent can edit. Treat them as **asserted, not locked**. On every deploy, read the effective values back (`hermes config get skills.write_approval`) and fail on a mismatch. The fork build bakes a managed seed for these leaves; it is not a lock either ([setup reference §8](setup-reference.en.md#8-initial-config-baseline)).
 
 Keep each surface separate:
 

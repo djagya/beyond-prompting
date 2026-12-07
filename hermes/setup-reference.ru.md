@@ -137,7 +137,7 @@ docker compose run --rm hermes \
 
 - Сначала примени identity, чтобы не победили значения по умолчанию, заложенные в образ.
 - Мастер настройки нужен только пока нет `$HERMES_HOME/.env`. Запускай его, когда gateway не работает.
-- Команда `hermes` в образе сама переходит на пользователя runtime, если её запустили от root. Любая другая команда через `docker exec` работает от **root**. Файлы, которые она пишет в папку данных, принадлежат root и ломают задания хоста (публикацию, бэкап). Пользуйся маленькой обёрткой (`hermes-cli.sh` выше), которая выполняет `docker exec -u hermes <container> /opt/hermes/.venv/bin/hermes "$@"`, и добавляй `-u hermes` к любой другой команде в контейнере.
+- В образах с exec shim команда `hermes` в образе сама переходит на пользователя runtime, если её запустили от root. Любая другая команда через `docker exec` работает от **root**. Файлы, которые она пишет в папку данных, принадлежат root и ломают задания хоста (публикацию, бэкап). Пользуйся маленькой обёрткой (`hermes-cli.sh` выше), которая выполняет `docker exec -u hermes <container> /opt/hermes/.venv/bin/hermes "$@"`, и добавляй `-u hermes` к любой другой команде в контейнере.
 
 ## 8. Начальная базовая конфигурация
 
@@ -153,7 +153,7 @@ hermes config set security.allow_private_urls false
 hermes config set cron.catch_up_missed false     # a gateway that was down does not replay missed runs
 ```
 
-Gateway читает `config.yaml` только при загрузке. После изменения перезапусти службу gateway на месте: `docker exec -u hermes <container> s6-svc -r /run/hermes-service/gateway-default`. Не пересоздавай ради этого контейнер. Пересоздание стирает папки служб времени выполнения. Шаг загрузки восстанавливает слоты gateway, но каждую службу, которую ты подключал сам, придётся подключить заново.
+Gateway читает `config.yaml` только при загрузке. После изменения перезапусти службу gateway на месте: `docker exec -u hermes <container> s6-svc -r /run/hermes-service/gateway-default` (`/run/service` в образах до v0.23). Не пересоздавай ради этого контейнер. Пересоздание стирает папки служб runtime. Шаг загрузки восстанавливает слоты gateway, но каждую службу, которую ты подключал сам, придётся подключить заново.
 
 Зачем каждый ключ:
 
@@ -190,7 +190,7 @@ done
 
 ## 9. Identity в git
 
-Напиши `SOUL.md` и `ARCHITECTURE.md` по [`templates/SOUL.template.md`](../templates/SOUL.template.md) и [`templates/ARCHITECTURE.template.md`](../templates/ARCHITECTURE.template.md). Храни их в `hermes/identity/` и применяй к папке данных только добавлением. `SOUL.md` загружается из `$HERMES_HOME` в любой сборке. Слот `ARCHITECTURE.md` — функция используемой здесь сборки форка, поэтому проверь, что твоя версия его загружает. Порядок слотов, лимиты размера, двусторонняя синхронизация с агентом, который правит сам себя, и перехват проектного контекста описаны в [«Identity, память и контекст»](identity-memory-context.ru.md). Cron-задания и память — состояние времени выполнения, поэтому через git они **не** разворачиваются.
+Напиши `SOUL.md` и `ARCHITECTURE.md` по [`templates/SOUL.template.md`](../templates/SOUL.template.md) и [`templates/ARCHITECTURE.template.md`](../templates/ARCHITECTURE.template.md). Храни их в `hermes/identity/` и применяй к папке данных только добавлением. `SOUL.md` загружается из `$HERMES_HOME` в любой сборке. Слот `ARCHITECTURE.md` — функция используемой здесь сборки форка, поэтому проверь, что твоя версия его загружает. Порядок слотов, лимиты размера, двусторонняя синхронизация с агентом, который правит сам себя, и перехват проектного контекста описаны в [«Identity, память и контекст»](identity-memory-context.ru.md). Cron-задания и память — состояние runtime, поэтому через git они **не** разворачиваются.
 
 ## 10. Бэкапы
 

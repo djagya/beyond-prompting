@@ -137,7 +137,7 @@ docker compose run --rm hermes \
 
 - Apply the identity first, so the image's seeded defaults don't win.
 - You need the wizard only while `$HERMES_HOME/.env` is missing. Run it while no gateway is running.
-- The image's `hermes` command drops to the runtime user when you start it as root. Any other command you run with `docker exec` runs as **root**. Files it writes into the data dir are then root-owned and break host jobs (publish, backup). Use a small wrapper (`hermes-cli.sh` above) that runs `docker exec -u hermes <container> /opt/hermes/.venv/bin/hermes "$@"`, and add `-u hermes` to any other command you run in the container.
+- On images with the exec shim, the image's `hermes` command drops to the runtime user when you start it as root. Any other command you run with `docker exec` runs as **root**. Files it writes into the data dir are then root-owned and break host jobs (publish, backup). Use a small wrapper (`hermes-cli.sh` above) that runs `docker exec -u hermes <container> /opt/hermes/.venv/bin/hermes "$@"`, and add `-u hermes` to any other command you run in the container.
 
 ## 8. Initial config baseline
 
@@ -153,7 +153,7 @@ hermes config set security.allow_private_urls false
 hermes config set cron.catch_up_missed false     # a gateway that was down does not replay missed runs
 ```
 
-The gateway reads `config.yaml` only at boot. After a change, restart the gateway service in place: `docker exec -u hermes <container> s6-svc -r /run/hermes-service/gateway-default`. Do not recreate the container for it. A recreate wipes the runtime service directories. The boot step rebuilds the gateway slots, but every service you linked yourself must be linked again.
+The gateway reads `config.yaml` only at boot. After a change, restart the gateway service in place: `docker exec -u hermes <container> s6-svc -r /run/hermes-service/gateway-default` (`/run/service` on images before v0.23). Do not recreate the container for it. A recreate wipes the runtime service directories. The boot step rebuilds the gateway slots, but every service you linked yourself must be linked again.
 
 Why each one:
 

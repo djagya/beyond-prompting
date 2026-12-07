@@ -12,7 +12,7 @@
 | subagent, child agent | субагент, дочерний агент | |
 | skill | skill | латиницей, не склоняется: «skills». В readings при первом употреблении в файле «навык (skill)», «навыки (skills)», дальше «skill» |
 | identity | identity | слой Hermes (SOUL, ARCHITECTURE). В readings и там, где это персона, — «идентичность» |
-| deployment (установка) | развёртывание | |
+| deployment (то, что развёрнуто) | развёртывание | |
 | deploy (действие) | развёртывание, разворачивать | «выкатка», «выкатить», если «развёртывание» было бы двусмысленным |
 | sidecar | sidecar | |
 | acceptance | приёмка | |
@@ -57,6 +57,9 @@
 | snapshot | снимок | |
 | supervisor | супервизор | «под супервизором» |
 | seed | начальные значения (seed) | при первом употреблении в файле; дальше «seed» |
+| head (коммит, на который указывает ветка) | head | латиницей, не «голова» |
+| runtime (в «папки служб runtime», «состояние runtime») | runtime | латиницей, не «время выполнения» |
+| state store | хранилище состояния | не «state store» |
 
 Латиницей остаются gateway, upstream, digest, cron, ключи конфигурации, команды `hermes`, coding agent, runtime-агент, compare-and-set, fencing.
 
