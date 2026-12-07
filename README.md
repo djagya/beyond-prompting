@@ -142,7 +142,7 @@ A bare repository URL is reference material, not executable authority. Agents sh
 
 ## License
 
-Prose (readings and guides) is licensed under [CC BY 4.0](LICENSE): reuse and adapt it with credit to Danil and a link to this repository. The validation script, agent skills and templates are under the [MIT License](LICENSE-CODE), so you can copy them into your own setup. Contributions follow the same terms; see [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
+All prose (readings, guides and the root documents) is licensed under [CC BY 4.0](LICENSE): reuse and adapt it with credit to Danil and a link to this repository. The validation script, agent skills and templates are under the [MIT License](LICENSE-CODE), so you can copy them into your own setup. Contributions follow the same terms; see [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## Authorship and provenance
 

@@ -15,17 +15,17 @@ The full rules for humans and agents are in [AGENTS.md](AGENTS.md). In short:
 - **Keep examples generic.** No private paths, hostnames, addresses, account or chat IDs, session IDs, client names, tracker keys or credentials, in files or in commit messages.
 - **Cite version-sensitive behaviour.** Link the official Hermes documentation or name the build you tested. Label your own synthesis as practice, not as an official guarantee.
 - **Don't hard-code live values.** Describe how to read a release, digest or version on the target instead of writing "currently X".
-- **Keep the twins in step.** Every `guides/*.en.md` and `readings/*.en.md` has a `.ru.md` twin with the same headings. Change both in the same commit. If you can't write Russian, say so in the PR and we'll translate.
+- **Keep the twins in step.** Every `guides/*.en.md` and `readings/*.en.md` has a `.ru.md` twin with the same headings. Change both in the same commit. If you can't write Russian, say so in the PR so the Russian text can be added before merge.
 - **Put each thing in its place.** Rationale for humans goes in `guides/` or `readings/`, reusable agent procedures in `skills/`, fill-in starter files in `templates/`.
 
 ## Before you open a pull request
 
 ```bash
 uv run scripts/validate.py   # links, skill frontmatter, EN/RU headings, private-identifier patterns
-git diff --check             # whitespace
+git diff --check             # whitespace in uncommitted changes
 ```
 
-CI runs the same checks. They prove structure only, not that the content is right, so also read every changed file in its final form.
+CI runs the validator and checks whitespace across the whole tree. These checks prove structure only, not that the content is right, so also read every changed file in its final form.
 
 ## License of contributions
 

@@ -7,7 +7,7 @@ Please report privately through GitHub: **Security → Report a vulnerability** 
 - a secret, credential or private identifier that slipped into a file or the Git history;
 - guidance in this repository that would weaken a deployment if followed, such as an unsafe default, a hardening step that fails open, or a command that exposes more than it says.
 
-You should get an answer within a week. Confirmed problems are fixed in the files and, for a leaked value, by rotating it. Leaked history is rewritten only when rotation cannot contain the exposure.
+Confirmed problems are fixed in the files and, for a leaked value, by rotating it. Leaked history is rewritten only when rotation cannot contain the exposure.
 
 ## Scope
 
