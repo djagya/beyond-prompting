@@ -62,7 +62,7 @@ Define acceptance by three separate questions. Are the facts correct? Can the us
 
 A handoff names the source and version or the retrieval date, the scope tested, where the artifact is, what is uncertain, and who owns what remains. The controller verifies the claims that matter and returns the useful synthesis to the request that started the work. A task-status notification is not the result that was promised.
 
-An ambiguous outcome is unknown, not failed. Say a non-idempotent action (send, payment, publication, import, resource creation) timed out or lost its response. First look at the exact target, the provider receipt or the log. Repeat the action only when you have proof it was not applied, or when you use a documented idempotency key. Otherwise report a blocker with the evidence you collected.
+An ambiguous outcome is unknown, not failed. Suppose a non-idempotent action (send, payment, publication, import, resource creation) timed out or lost its response. First look at the exact target, the provider receipt or the log. Repeat the action only when you have proof it was not applied, or when you use a documented idempotency key. Otherwise report a blocker with the evidence you collected.
 
 Do not repeat an unsafe action just to get fresher evidence. Reuse valid evidence for an unchanged exact candidate. Refresh facts that can change when the next decision depends on them. A request to prove a patch does not imply a deployment, purchase, send or negative write test.
 

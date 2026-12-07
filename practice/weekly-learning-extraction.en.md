@@ -103,7 +103,7 @@ By default, source locators belong in a private evidence report. When sharing is
 
 Put reusable procedures in the skill that already owns them. Put project decisions in project state. Put only facts that truly span sessions and concern the person in bounded memory. Identity changes need their own approval. Keep private evidence private, and publish only generic examples.
 
-The review succeeds when the next relevant task needs less repeated correction and returns a better verified result. It does not succeed because the assistant wrote more rules.
+The review succeeds when the next relevant task needs less repeated correction and returns a better verified result. Writing more rules is not success.
 
 ## Related material
 

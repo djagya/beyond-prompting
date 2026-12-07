@@ -48,7 +48,7 @@ A frequent scheduler tick does not have to mean frequent inference. A model repl
 
 Before you add a daemon, a scheduler or a cursor database, prefer the native claims, execution history, monitor suppression and incident handling. Inspect what these facilities exactly do. Do not treat them as proof of an application-level delivery protocol.
 
-For Hermes, read the current [Scheduled Tasks documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron/). Whether fresh scheduled sessions, monitor features, continuity injection and durable per-job facilities exist depends on the target build. Confirm the installed interface and source before you rely on behaviour that depends on the version. No command in this guide installs or changes them.
+For Hermes, read the current [Scheduled Tasks documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron/). Fresh scheduled sessions, available monitor features, continuity injection and durable per-job facilities depend on the target build. Confirm the installed interface and source before you rely on behaviour that depends on the version. No command in this guide installs or changes them.
 
 ### Material signals, not directory churn
 
@@ -64,7 +64,7 @@ Include only what the delegated outcome needs:
 
 Do not let heartbeats, read timestamps, incidental logs and the controller's own administrative updates count as wake reasons on their own. But do not exclude a changed requirement or a substantive handoff just because the task status did not change. Hashing every comment is noisy. Ignoring all comment content can miss authoritative changes. Pick the sources that actually carry requirements.
 
-An unavailable source is unknown or an error, not unchanged. Hold the action that depends on it. Do not automatically freeze other authorized work. Show each source's availability as a stable part of the gate output, one that changes only when availability changes. Then one dead source neither floods the model with repeated wakes nor silently freezes every independent stream. Retry or escalate through a bounded path that already exists in operations, not through a flood of model calls.
+An unavailable source is unknown or an error, not unchanged. Hold the action that depends on it. Do not automatically freeze unrelated authorized work. Show each source's availability as a stable part of the gate output, one that changes only when availability changes. Then one dead source neither floods the model with repeated wakes nor silently freezes every independent stream. Retry or escalate through a bounded path that already exists in operations, not through a flood of model calls.
 
 ### Separate event and review clocks
 
@@ -95,7 +95,7 @@ Reuse an existing durable per-job facility where its behaviour fits. Keep eviden
 
 An atomic write to one record prevents mixed fields. It does not give you compare-and-set, fencing or exclusive ownership. Before you depend on it, prove the actual single-writer path, including recovery and late processes. If the facility you have cannot give a property you need, choose a supported alternative, or explicitly commission a narrow change to the platform.
 
-State that is missing, corrupt, incompatible or silently dropped must be rebuilt from authoritative sources before any action that depends on it. It is not evidence that the project is empty or done. Rebuild terminal modes from authoritative records, such as an acceptance receipt or a mandate revision, never from the absence of state. If you cannot determine the mode, treat it as unknown: do not revive finished work, do not re-ask a known human hold, and escalate once.
+State that is missing, corrupt, incompatible or silently dropped must be rebuilt from authoritative sources before any later change that depends on it. It is not evidence that the project is empty or done. Rebuild terminal modes from authoritative records, such as an acceptance receipt or a mandate revision, never from the absence of state. If you cannot determine the mode, treat it as unknown: do not revive finished work, do not re-ask a known human hold, and escalate once.
 
 A previous run's answer may help continuity, but it is not a current-state record. Remove that input only after you have shown that the replacement gives equivalent continuity and recovery.
 

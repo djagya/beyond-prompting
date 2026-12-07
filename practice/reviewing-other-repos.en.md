@@ -84,7 +84,7 @@ Post only when every line below is true:
 - Each severity word has a counter-case check behind it.
 - Guesses are labelled, or written as questions.
 - The head commit has not changed since the last check, and no new comment made a point stale.
-- The owner approved posting this exact text, or a standing mandate covers it.
+- The owner approved posting this exact text, or a standing approval covers it.
 
 Keep the drafts, both pass outputs, the adversarial marks and the command logs with the work item. When someone corrects you, thank them. Confirm the correction or dispute it with evidence. Then add the check your procedure missed.
 
