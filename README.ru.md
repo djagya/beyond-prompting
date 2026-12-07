@@ -30,14 +30,14 @@
 | **Практика** | | | | |
 | [Агентский вход](practice/agent-start.ru.md) | Запрос на адаптацию, список маршрутов, запасные пути и синтетические проверочные случаи. | Агенты | Переносимое | [EN](practice/agent-start.en.md), RU |
 | [Рабочие циклы](practice/operating-loops.ru.md) | Контракты делегирования, продолжения, коррекций, приёмки, неоднозначных результатов и состояний отказа. | Люди, агенты | Переносимое | [EN](practice/operating-loops.en.md), RU |
-| [Эффективные контроллеры](practice/efficient-controllers.ru.md) | Меньше лишних вызовов модели за счёт event gates, компактного текущего состояния и кеша промпта, без потери владения результатом. | Люди | Переносимое | [EN](practice/efficient-controllers.en.md), RU |
+| [Эффективные контроллеры](practice/efficient-controllers.ru.md) | Меньше лишних вызовов модели за счёт гейтов по событиям, компактного текущего состояния и кеша промпта, без потери владения результатом. | Люди | Переносимое | [EN](practice/efficient-controllers.en.md), RU |
 | [Ревью чужих репозиториев](practice/reviewing-other-repos.ru.md) | Два независимых прохода, состязательный проход и доказательство для каждого утверждения до публикации. | Люди | Переносимое | [EN](practice/reviewing-other-repos.en.md), RU |
 | [Извлечение уроков за неделю](practice/weekly-learning-extraction.ru.md) | Превратить неделю сессий в проверенные уроки и небольшие разрешённые исправления. | Люди | Переносимое | [EN](practice/weekly-learning-extraction.en.md), RU |
 | [Словарь](practice/glossary.ru.md) | Рабочие термины этих руководств простыми словами. | Люди, агенты | Переносимое | [EN](practice/glossary.en.md), RU |
 | **Hermes** | | | | |
 | [Hardening Hermes Agent](hermes/hardening.md) | Базовый уровень безопасности и эксплуатации: полномочия, профили, секреты, инструменты, approvals, gateway, MCP, задания без присмотра, восстановление, обновления, приёмочные тесты. | Операторы | Hermes | EN |
 | [Эталонный сетап](hermes/setup-reference.ru.md) | От пустого хоста до работающей Docker-установки с закреплённым digest; передача сетапа другому человеку. | Операторы | Hermes | [EN](hermes/setup-reference.en.md), RU |
-| [Эксплуатация](hermes/operations.ru.md) | Как месяцами держать систему здоровой: проверки, тревожные признаки, обновление и откат, state store, бэкапы, alerts. | Операторы | Hermes | [EN](hermes/operations.en.md), RU |
+| [Эксплуатация](hermes/operations.ru.md) | Как месяцами держать систему здоровой: проверки, тревожные признаки, обновление и откат, state store, бэкапы, алерты. | Операторы | Hermes | [EN](hermes/operations.en.md), RU |
 | [Identity, память и контекст](hermes/identity-memory-context.ru.md) | Что класть в SOUL, архитектурные заметки, память, skills и заметки; лимиты размера; самоизменяемая identity в Git. | Операторы | Hermes | [EN](hermes/identity-memory-context.en.md), RU |
 | [Hermes и coding agent](hermes/coding-agent-operator.ru.md) | Рабочий контракт для coding agent, который обслуживает развёртывание Hermes. | Операторы, coding agents | Hermes | [EN](hermes/coding-agent-operator.en.md), RU |
 | [Форк Hermes простыми словами](hermes/fork.ru.md) | Что форк Данила меняет по сравнению с upstream, чего он стоит и когда достаточно стандартного upstream. | Операторы | Hermes | [EN](hermes/fork.en.md), RU |
@@ -48,10 +48,10 @@
 | [simplify-system](skills/simplify-system/SKILL.md) | Read-only ревью одного разросшегося поведения: к одному источнику истины и одному пути решения. | Агенты | Переносимое | EN |
 | [archive-gated-destructive-cleanup](skills/archive-gated-destructive-cleanup/SKILL.md) | Классифицировать, архивировать и проверить перед любым массовым удалением. | Агенты | Переносимое | EN |
 | [weekly-learning-extraction](skills/weekly-learning-extraction/SKILL.md) | Извлечь уроки из недели сессий и предложить минимальные исправления. | Агенты | Переносимое | EN |
-| [runtime-automation-governance](skills/runtime-automation-governance/SKILL.md) | Проверить cron jobs, hooks, plugins и сервисы: реальные возможности, расписание, владение и пути alerts. | Агенты | Переносимое, примеры для Hermes | EN |
+| [runtime-automation-governance](skills/runtime-automation-governance/SKILL.md) | Проверить cron jobs, hooks, plugins и сервисы: реальные возможности, расписание, владение и пути алертов. | Агенты | Переносимое, примеры для Hermes | EN |
 | [memory-skill-boundary-hygiene](skills/memory-skill-boundary-hygiene/SKILL.md) | Держать всегда загружаемую память маленькой и переносить факты к их владельцам. | Агенты | Переносимое, примеры для Hermes | EN |
 | [live-state-store-maintenance](skills/live-state-store-maintenance/SKILL.md) | Диагностировать, сохранить, починить и сжать живое SQLite-хранилище сессий, не повредив его. | Агенты | Переносимое, примеры для Hermes | EN |
-| [hermes-hardening](skills/hermes-hardening/SKILL.md) | Процедура для агента к hardening guide: оценка, план, применение, проверка. | Агенты | Hermes | EN |
+| [hermes-hardening](skills/hermes-hardening/SKILL.md) | Процедура для агента к руководству Hardening Hermes Agent: оценка, план, применение, проверка. | Агенты | Hermes | EN |
 | **Шаблоны** | | | | |
 | [SOUL.template.md](templates/SOUL.template.md) | Каркас файла identity агента. | Операторы | Hermes | EN |
 | [ARCHITECTURE.template.md](templates/ARCHITECTURE.template.md) | Каркас заметок о каналах, маршрутизации и владении. | Операторы | Hermes | EN |

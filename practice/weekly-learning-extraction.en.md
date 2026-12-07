@@ -2,7 +2,7 @@
 
 **Independent field guide; not official Hermes or Nous Research documentation.**
 
-A persistent assistant accumulates successful work, corrections, failed attempts and unfinished handoffs. A weekly review can turn that record into reusable improvements. The useful output is not a diary of completed tasks: it is a small set of lessons, checked against the procedures and executable surfaces that shape the next run.
+A persistent assistant piles up successful work, corrections, failed attempts and unfinished handoffs. A weekly review can turn that record into reusable improvements. The useful output is not a diary of finished tasks. It is a small set of lessons, checked against the procedures and executable surfaces that shape the next run.
 
 ## Start with this request
 
@@ -15,10 +15,11 @@ successes and avoidable user intervention. Be initiative-driven, but do
 not modify anything: no memory, skills, files, jobs, tasks or settings.
 
 Use primary messages and adjacent responses. Distinguish my decisions
-from your proposals and generated notifications. Collapse copies only when transport identity or lineage proves replay;
-identical text or timestamps are insufficient. Preserve independently
-sent identical human corrections. Apply the window to message timestamps,
-not session creation. A user-role record does not prove human authorship.
+from your proposals and generated notifications. Collapse copies only
+when transport identity or lineage proves replay; identical text or
+timestamps are not enough. Keep identical human corrections that were
+sent independently. Apply the window to message timestamps, not session
+creation. A user-role record does not prove human authorship.
 State unresolved provenance, the exact window, coverage and limitations.
 
 For each important lesson, provide:
@@ -31,15 +32,15 @@ Keep private incident evidence out of anything intended for sharing.
 Do not turn every observation into a new rule or task.
 ```
 
-Tool-created caches may still exist even during a read-only review. Distinguish these incidental artifacts from deliberate changes to the user's operating state; do not promise that literally no bytes will be written by the tooling.
+The tools may still create caches, even in a read-only review. Tell these side effects apart from deliberate changes to the user's operating state. Do not promise that the tooling writes no bytes at all.
 
 ## Review activity, not just session creation dates
 
-Fix the time window and timezone before selection. Include old sessions that contain new messages in that window. Always distinguish human authorship from record role; where the transport cannot establish it, report uncertainty. Separate substantive human messages from scheduled reports, task notifications and transport metadata.
+Fix the time window and the timezone before you select anything. Include old sessions that contain new messages in that window. Always tell human authorship apart from the record's role. Where the transport cannot establish authorship, report the uncertainty. Separate substantive human messages from scheduled reports, task notifications and transport metadata.
 
-Discovery results and bookends help locate a conversation. They do not prove a decision. Read the original message and the surrounding exchange before attributing acceptance, correction or completion to the user.
+Search results and the first and last messages of a session help you find a conversation. They do not prove a decision. Before you say the user accepted, corrected or finished something, read the original message and the exchange around it.
 
-Count coverage programmatically when making numerical claims. If the session backend does not expose the necessary activity range, disclose the limitation rather than presenting a partial search as a complete weekly census.
+When you make numerical claims, count the coverage with a program. If the session backend does not expose the activity range you need, say so. Do not present a partial search as a complete census of the week.
 
 ## Extract patterns without inventing consensus
 
@@ -53,7 +54,7 @@ Useful questions include:
 - Which successful method deserves reuse?
 - Which accepted user choice closed an obsolete subgoal?
 
-One severe failure can justify a lesson. A repeated pattern strengthens it. Record observation, inference and proposal separately. Do not reinterpret a user's stated emotion or objective merely to make the analysis more interesting.
+One severe failure can justify a lesson. A repeated pattern makes it stronger. Record the observation, the inference and the proposal separately. Do not reinterpret a user's stated emotion or goal just to make the analysis more interesting.
 
 ## Audit the owners before proposing edits
 
@@ -73,36 +74,36 @@ acceptance tests, rollback and remaining uncertainties. Do not apply it.
 Use bounded subagents only for independently verifiable lanes.
 ```
 
-The relevant surface might be a skill, profile boundary, task specification, controller prompt, helper implementation, project acceptance contract or source/deployment mismatch. A skill edit cannot repair every kind of defect.
+The surface at fault might be a skill, a profile boundary, a task specification, a controller prompt, a helper implementation, a project acceptance contract, or a mismatch between source and deployment. A skill edit cannot repair every kind of defect.
 
-Prefer existing owners. Avoid a new universal workflow, watcher or supervisor when a local correction is sufficient. Child reports are leads: the controller verifies consequential findings against current primary sources.
+Prefer the owners that already exist. Do not add a new universal workflow, watcher or supervisor when a local correction is enough. Treat reports from child agents as leads. The controller checks every consequential finding against current primary sources.
 
 ## Apply only after an implementation mandate
 
-An approval such as “implement the reviewed plan” can delegate reversible in-scope work. It does not authorize unrelated publication, purchases, real payments, credential exposure or weakened safety controls. Preview exact targets, scope, recovery and material failure modes; retain any action-specific gates required by the environment.
+An approval such as "implement the reviewed plan" can delegate reversible work inside the scope. It does not authorize unrelated publication, purchases, real payments, credential exposure or weaker safety controls. Preview the exact targets, scope, recovery and material failure modes. Keep any gates the environment requires for a specific action.
 
-Re-read targets before editing. Replace superseded current requirements instead of appending contradictory instructions. Reconcile affected source and deployed surfaces without rewriting historical evidence or resuming paused jobs automatically.
+Re-read the targets before you edit. Replace requirements that are no longer current. Do not append instructions that contradict them. Reconcile the affected source and deployed surfaces. Do not rewrite historical evidence, and do not resume paused jobs automatically.
 
 ## Verify the real outcome
 
-Use the narrowest appropriate proof:
+Use the narrowest proof that fits:
 
-- native readback and exact diff for configuration or contract changes;
+- native read-back and an exact diff for configuration or contract changes;
 - safe read-only API requests for access routes;
 - isolated synthetic scenarios for payment boundaries;
 - actual retrieval-to-answer cases for memory;
 - rendered artifacts and reader tasks for document usability;
 - a natural controller wake and final delivery for continuation.
 
-A source-string assertion proves that text exists. A fresh-context LLM canary proves behavior only in that scenario. Neither is production acceptance. Report unexecuted checks and blockers explicitly; never count prepared tests as passed tests.
+A check that a source string exists proves only that the text exists. A fresh-context LLM canary proves behavior only in its own scenario. Neither is production acceptance. Report the checks you did not run and the blockers explicitly. Never count prepared tests as passed tests.
 
-Source locators belong in a private evidence report by default. For authorized sharing, produce a separate generic summary with no private locators, account identifiers or internal topology. Do not publish or persist it automatically.
+By default, source locators belong in a private evidence report. When sharing is authorized, write a separate generic summary with no private locators, account identifiers or internal topology. Do not publish or save it automatically.
 
 ## Keep the useful lesson, not the whole week
 
-Put reusable procedures in the existing owning skill; project decisions in project state; genuinely cross-session personal facts in bounded memory. Identity changes require their own approval. Preserve private evidence privately and publish only generic examples.
+Put reusable procedures in the skill that already owns them. Put project decisions in project state. Put only facts that truly span sessions and concern the person in bounded memory. Identity changes need their own approval. Keep private evidence private, and publish only generic examples.
 
-The review succeeds when the next relevant task needs less repeated correction and returns a better verified result—not when the assistant has written more rules.
+The review succeeds when the next relevant task needs less repeated correction and returns a better verified result. Writing more rules is not success.
 
 ## Related material
 

@@ -1,6 +1,6 @@
 # Glossary
 
-The working terms these guides rely on, in plain words. Each entry links to the place that explains it in depth, where there is one.
+The working terms these guides rely on, in plain words. Each entry links to the place that explains it in depth, where there is one. The Russian version also lists the one Russian rendering used for each term.
 
 ## Acceptance
 
