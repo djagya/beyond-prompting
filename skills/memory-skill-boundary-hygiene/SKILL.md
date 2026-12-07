@@ -1,10 +1,11 @@
 ---
 name: memory-skill-boundary-hygiene
 description: Classify, relocate and shrink an agent's always-loaded memory (for example Hermes MEMORY.md and USER.md) so it holds only compact facts needed before any lookup. Use when memory nears its cap, accumulates procedures or project detail, or must be reconciled with notes, skills or identity files.
+license: MIT
 compatibility: Written against Hermes Agent built-in memory (character-capped stores, frozen at session start) on a recent build; the topology slot is a feature of the fork build used here. Limits and tool behaviour are version-sensitive — read them on your build.
 metadata:
   author: Danil
-  version: "0.2.0"
+  version: "0.3.0"
   category: memory
   tags: hermes, memory, skills, hygiene, context
 ---
@@ -60,6 +61,8 @@ An entry stays always-loaded only if **all four** hold:
 
 Shortness alone is not a reason to keep. One genuinely global router pointer may survive; a row of project business cards may not. A direct, global correction from the user usually passes — do not drop it merely because the identity file says something similar. A retained pointer is one line naming its destination.
 
+The retention test decides what new or rewritten text may stay; it is not permission to erase evidence nobody has resolved. Unknown, consent-sensitive, direct-correction and identity claims stay **byte-exact** (`PRESERVE_UNRESOLVED`) until a disposition with full authority, scope and load-path proof exists. Only coverage that keeps the claim's authority and scope makes a duplicate; a thematic analogue, or a place the claim might go later, does not.
+
 ## Watermarks
 
 Read the live limits first (`hermes config get memory.memory_char_limit` and `memory.user_char_limit`; this install deliberately sets them above upstream defaults — never assume a number).
@@ -70,13 +73,15 @@ Read the live limits first (`hermes config get memory.memory_char_limit` and `me
 
 ## Procedure
 
-1. **Snapshot.** Record each store's entries and character counts, and the limits. Keep this private.
-2. **Classify** every entry using [`references/classification.md`](references/classification.md): keep, compress in place, move to skill, move to notes, propose identity change, or drop (duplicate, false, revoked, stale progress).
-3. **Split compound entries** into atomic claims — every sentence, clause or list line — and give each its own disposition. Never delete a whole entry on the strength of one clause, and never cover several claims with one umbrella claim.
-4. **Write the destination first.** Create or update the skill / note / identity file; then **read it back** and confirm the claim is present and loadable on the trigger that needs it. A staged or pending skill proposal does not count — keep the source until it is approved and active. A skill destination must already contain the complete behaviour, unchanged since you inspected it.
+1. **Snapshot.** Record each store's entries and character counts, and the limits. Keep this private. When identity entries are involved, read the identity file at the path the runtime actually loads, not an assumed default.
+2. **Classify** every entry using [`references/classification.md`](references/classification.md): keep, compress in place, move to skill, move to notes, propose identity change, preserve unresolved, or drop (duplicate, false, revoked, stale progress).
+3. **Split compound entries** into atomic claims — every sentence, clause or list line — and give each its own disposition. Never delete a whole entry on the strength of one clause, and never cover several claims with one umbrella claim. In a mixed entry, retire only the claims that are fully accounted for and keep the unresolved remainder exact. One ambiguous claim must not stall unrelated, provable reductions.
+4. **Write the destination first.** Create or update the skill / note / identity file; then **read it back** and confirm the claim is present and loadable on the trigger that needs it. A staged or pending skill proposal does not count — keep the source until it is approved and active. A skill destination must already contain the complete behaviour, unchanged since you inspected it. Search skill bodies **and** their references, including wording and language variants; a search hit is a lead, not proof of equivalence.
 5. **Then change memory.** Each replace/remove targets exactly one complete entry (the built-in tool matches a unique substring — make it identify the whole entry). Replacement text contains exactly the retained claims, nothing new. Write declarative facts, not imperatives ("X uses Y", not "always do Z").
 6. **Re-read both stores.** Confirm sizes went down, every retained entry passed the retention test, every dropped duplicate's retained copy still exists, and no unintended entry changed.
 7. **Remember the freeze.** The running session still sees the old snapshot; changes take effect next session.
+
+A first exhaustive migration, or a rebuild of a reconciler that stopped reducing memory, is a different job from a routine pass: [`references/full-reconciliation.md`](references/full-reconciliation.md).
 
 ## Unattended (scheduled) hygiene
 
@@ -85,7 +90,7 @@ The pattern used here is a **guarded transaction** run by a plugin, not free-for
 - **Open** once: snapshot exact private pre-images of both stores and record counts and watermarks. Opening mutates nothing.
 - **Inspect destinations** read-only. A vault destination written in the same run is a compare-and-swap write that is read back before any memory change; a pre-existing destination is bound to the exact hash observed at inspection.
 - **Commit** once with the complete plan for both stores. The runtime checks exact claim coverage, destination receipts and the retention test, applies both stores under locks, and on a late failure compensates back to the pre-images without overwriting foreign bytes. Incomplete compensation is reported as `PARTIAL_MUTATION`, never as success.
-- Per-run caps (for example one new note, three updated notes, two staged skill proposals). No active-skill edits, no identity edits, no web, MCP or task tools.
+- Per-run caps (for example one new note, three updated notes, a bounded number of staged skill proposals). Caps bound writes, never review: inventory every claim, and defer the over-cap remainder by name. No active-skill edits, no identity edits, no web, MCP or task tools.
 - Terminal status is always visible: `MUTATED`, `BOUND_HIT`, `STAGED`, `ABORTED_DRIFT` (live state changed after the snapshot), `FAILED_VERIFY`, `PARTIAL_MUTATION`. Only a warning-free `NOOP` may be silent.
 - Size the per-operation receipt cap to the largest number of claims one entry can hold; a smaller cap makes those entries unmovable and pins the stores at their limits.
 - One open transaction at a time. Never commit a stale transaction after a newer run changed the stores; its pre-images are outdated.
@@ -119,3 +124,4 @@ Do not paste private memory content into shared reports.
 - A memory change is not visible to the current session.
 - An empty diff on one store does not prove the other store is unchanged.
 - A retrieval-memory miss is not evidence of absence.
+- Passing helper tests, a staged candidate or an earlier PASS count is not acceptance of new bytes; only a fresh real run that shrinks memory is.

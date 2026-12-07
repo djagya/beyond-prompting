@@ -1,9 +1,13 @@
 ---
 name: simplify-system
-description: Read-only architecture review of one behaviour that grew too many mechanisms, aiming at a single source of truth, one decision path and explicit state machines, with measured efficiency, a switch-guarded migration plan and owner decisions.
+description: Read-only architecture review of one behaviour that grew too many mechanisms, aiming at a single source of truth, one decision path and explicit state machines, with measured efficiency, a switch-guarded migration plan and owner decisions. Use when the owner asks to simplify, consolidate or harden a system, or says "too many rules" or "single source of truth"; not for cleaning up a diff.
+license: MIT
+compatibility: Any agent that can read code and run local profilers and probes; read-only sub-agents help but are optional. Touches no production host or paid API.
 metadata:
-  hermes:
-    tags: [architecture, simplification, single-source-of-truth, review, state-machine]
+  author: Danil
+  version: "0.2.0"
+  category: software-development
+  tags: architecture, simplification, single-source-of-truth, review, state-machine
 ---
 
 # Simplify a System
@@ -19,6 +23,8 @@ This is a review. Nothing is edited, committed, deployed or sent, and no product
 - Write the behaviour as one question, and list the incidents that motivate the review with their numbers: money lost, blind time, churn, pages.
 - Read the intent: the design or experiment notes that built each mechanism, the owner's standing rules (repository instructions, policy files, memory) and the release history. Quote every owner rule the system must keep. Those rules are constraints, not candidates for deletion.
 - Pin the code: the branch and head, plus every open branch that touches the system. Work still in flight has to fold into the plan.
+
+Done when the question, its incidents with numbers, the quoted owner rules and the pinned heads are written down.
 
 ## 1. Map, then verify
 
@@ -39,6 +45,8 @@ Then check every claim that a later fix depends on yourself:
 - Confirm the production path actually reaches that code: who calls it, with what arguments, and whether a flag or a builder makes it dead.
 - Write a small probe for any claim a fix depends on.
 
+Done when every claim a fix depends on is verified or marked unreached.
+
 ## 2. Find duplicated and conflicting truths
 
 Run this checklist against the map and cite file:line for each hit.
@@ -57,6 +65,9 @@ Run this checklist against the map and cite file:line for each hit.
 9. **Dead or unreachable branches** that tests still pass, because the test hands in arguments production never sends.
 10. **Repeated work.** The same decode, walk, scan or publish runs several times per event, especially on a hot thread.
 11. **The thrown-away measurement.** Ask what the system already observes exactly but then guesses at anyway: for example, logs in a simulation answer, a receipt, or a response field the code ignores. This is often the biggest simplification available. Measure; don't infer.
+12. **The silent decision.** A rule that drops, skips or holds without recording its reason, its input and its denominator. Count them. In the target design every rule writes a verdict, because a simpler system nobody can explain still gets patched by guesswork.
+
+Done when each of the 12 items has its hits with file:line, or "none".
 
 ## 3. Measure efficiency
 
@@ -64,6 +75,8 @@ Run this checklist against the map and cite file:line for each hit.
 - Time micro-operations at realistic and pessimistic sizes. Name every size you don't know, such as the production row count.
 - Count external cost per event and per day against its budget: RPC or API calls, metered units, database scans.
 - Label everything you didn't measure as an estimate.
+
+Done when the hot path has its calls per event and its share, and each size and cost is measured or labelled.
 
 ## 4. Design the simpler system
 
@@ -73,6 +86,8 @@ Run this checklist against the map and cite file:line for each hit.
 - **Self-healing.** When a value is disputed, re-read the evidence behind it, bounded and rate-limited, instead of waiting for a restart.
 - **Robustness.** Say what fails closed (money, sending, irreversible actions) and what fails open (holds based on inferred evidence). Keep hot-thread work bounded and push heavy work to a cold side.
 - **A deletion table** with three columns: deleted, merged into, kept. Restate the owner rules that stay unchanged, quoted.
+
+Done when every state and fact of the map has its row in that table.
 
 ## 5. Attack your own design
 
@@ -84,7 +99,7 @@ List what could get worse:
 - a shared endpoint starved by the new work;
 - changed test expectations that hide a regression.
 
-Give each a mitigation: a per-consumer switch, a shadow comparator, or a fallback to today's path on any error.
+Give each a mitigation: a per-consumer switch, a shadow comparator, or a fallback to today's path on any error. Done when every risk has one.
 
 ## 6. Migration plan
 
@@ -103,7 +118,7 @@ A typical order:
 4. The state machine live.
 5. Deletion of the old paths after two weeks green.
 
-Fold in each open branch so that steps don't conflict.
+Fold in each open branch so that steps don't conflict. Done when every row of the deletion table belongs to a step.
 
 ## 7. Report
 
@@ -114,7 +129,7 @@ Lead with what is blocked or undecided, then give the short answer. Then:
 - **Owner decisions:** short lettered options with a recommendation and the real effect of each, in money, risk or time, restated in plain words.
 - **Method:** the workers used, the probes, the profiles, and what was estimated rather than measured.
 
-Write the full report to a durable path inside the project, not only to a temporary scratch area, and return a summary.
+Write the full report and a short summary file to a durable path inside the project (not a temporary scratch area that gets wiped), and return the summary. Done when both files exist there.
 
 ## Sources this procedure draws on
 

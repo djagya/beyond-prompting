@@ -51,13 +51,17 @@ Schema version and timestamp; approved roots and protected surfaces; archive and
 
 ## Closing archive gaps
 
-1. leave gap files blocked; 2. inventory them; 3. scan for credentials, tokens, keys, credential-bearing URLs and sensitive logs; 4. sanitize only where provenance policy allows, otherwise retain locally; 5. build a separate supplement preserving source paths and hashes; 6. write its manifest and checksum; 7. upload and read back; 8. index its members; 9. rebuild the deletion manifest against both layers. Never convert "missing from archive" into "delete by root policy".
+1. leave gap files blocked; 2. inventory them; 3. scan for credentials, tokens, keys, credential-bearing URLs and sensitive logs; 4. sanitize only where provenance policy allows, otherwise retain locally; 5. build a separate supplement preserving source paths and hashes; 6. write its manifest and checksum; 7. upload and read back; 8. index its members; 9. rebuild the deletion manifest against both layers. Never convert "missing from archive" into "delete by root policy". Do not rebuild or replace an immutable primary archive because late gaps were found; add a versioned supplement unless archive policy requires a new canonical revision.
 
 ## Execution modes
 
-**Quarantine (high risk):** move verified files into a quarantine tree on the **same filesystem** (check `st_dev` of source and quarantine parent; treat a cross-device error as a no-mutation signal), journal and fsync each move, verify quarantine inventory against the manifest, then delete quarantined files individually and remove empty directories.
+**Quarantine (high risk):** move verified files into a quarantine tree on the **same filesystem** (check `st_dev` of source and quarantine parent; never infer it from a shared path prefix), journal and fsync each move, verify quarantine inventory against the manifest, then delete quarantined files individually and remove empty directories.
+
+A rename can still fail with `EXDEV` when both paths report the same `st_dev` (bind mounts do this). `EXDEV` is not proof that nothing moved: stop and reconcile earlier moves from the journal. Prefer a same-filesystem retry. Only for `EXDEV`, after remote read-back, restore tests and every preflight gate have passed, a revised plan may copy each file to a new non-symlink quarantine path inside the approved roots (no overwrite), fsync the copy, compare its size and SHA-256 with the manifest and the freshly rechecked source, journal the verified copy, and only then unlink that source. On any drift or error, stop and keep the recovery copies and the rollback for changed references. Permission or policy denials never permit this fallback.
 
 **Direct unlink (durable recovery proven, producers quiesced):** after global preflight, recheck each file's size and hash immediately before unlinking; on drift, stop and report partial execution from the journal. Never claim atomicity.
+
+When a git repository is the archive authority, record unrelated dirty paths but do not treat repository-wide dirtiness as candidate drift: recheck each candidate's size, hash and tracked status.
 
 ## Receipt
 
@@ -69,4 +73,4 @@ Deleted paths absent; protected paths present with matching hashes; archives sti
 
 ## Provider-backed remote volumes
 
-For cleanup on a remote model or data volume, the host's `df` is not the provider's quota. Before and after cleanup, read the provider-visible quota, run a real create/write/fsync/remove probe on the target volume, inventory every active runtime dependency (production, fallback, canary, repair, rollback) and keep those, and act only on the runtime identity the provider actually returned — never a configured or stale one. Stop any diagnostic runtime you started and keep its receipts.
+For cleanup on a remote model or data volume, the host's `df` is not the provider's quota. Before and after cleanup, read the provider-visible quota, run a real create/write/fsync/remove probe on the target volume, inventory every active runtime dependency (production, fallback, canary, repair, rollback) and keep those, and act only on the runtime identity the provider actually returned — never a configured or stale one. Stop any diagnostic runtime you started and keep its receipts. If a reusable remote diagnostic is missing, add it to the repository that owns the volume, with tests; a one-off campaign script is not the authority for destructive maintenance.

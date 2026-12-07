@@ -25,6 +25,19 @@ The pattern used here, for surfaces both the operator (in git) and the agent (at
 - **Deletions need a command.** Apply is additive, so a git-only deletion never reaches runtime and the next export resurrects it. A retire command removes the path from git and runtime together, and the publish fails on an export that re-creates a retired path.
 - **Dirty trees stall the publish.** Uncommitted work in the deployment checkout blocks the publish's rebase; recover by restoring only the synced tree, never a repo-wide reset, and refuse to commit conflict markers.
 
+## Agent-owned script repair cycle
+
+When the agent is explicitly granted repair of its own cron scripts (and only those):
+
+1. Identify the job basename, live path, canonical path and state or lock files. Read the implementation before running it.
+2. Read the current canonical bytes and compare them with the live bytes; stop and reconcile drift.
+3. Prepare the candidate and its rollback outside disposable scratch; test recovery, exhaustion and state integrity with read-only provider access. Lint the candidate before committing it (for example `ruff check --select F`, `bash -n`) when CI lints that folder: a red main blocks the next deploy.
+4. Persist the exact tested bytes with a compare-and-swap write bound to the current canonical revision (for example a forge contents API call with the current blob sha), then read the remote bytes back and compare. Reconcile an ambiguous write before retrying.
+5. Install the same bytes at the existing live entrypoint, keeping mode and state. A direct script run proves the script's behaviour, not the scheduler's status reset or alert delivery.
+6. Keep the previous canonical revision as rollback. Schedule, state, delivery targets and permissions stay unchanged unless separately commissioned.
+
+Changes to hooks, services, trust boundaries, canonical owners or recovery mechanisms update the human-written architecture notes in the same change.
+
 ## Repository-boundary probe
 
 From the runtime context:
