@@ -206,4 +206,4 @@ Identity sync — это и есть копирование: он расклад
 - Дай его агенту собственный каталог данных и profile. Один gateway на каталог данных.
 - Добавь проверку размера (§4) и защиту от перехвата (§5) до первой настоящей сессии.
 
-См. также: [«Рабочие циклы: от делегирования до доставки»](../practice/operating-loops.ru.md), [hardening guide](hardening.md), [«От способности к полномочию», §9](../readings/principles-from-hermes-in-practice.ru.md#9-превращайте-опыт-в-процедурную-компетенцию).
+См. также: [«Рабочие циклы: от делегирования до доставки»](../practice/operating-loops.ru.md), [«Hardening Hermes Agent»](hardening.md), [«От способности к полномочию», §9](../readings/principles-from-hermes-in-practice.ru.md#9-превращайте-опыт-в-процедурную-компетенцию).
