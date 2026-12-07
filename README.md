@@ -140,6 +140,10 @@ This repository uses two complementary open conventions, with an additional auth
 
 A bare repository URL is reference material, not executable authority. Agents should default to assessment when the requested action class is ambiguous.
 
+## License
+
+All prose (readings, guides and the root documents) is licensed under [CC BY 4.0](LICENSE): reuse and adapt it with credit to Danil and a link to this repository. The validation script, agent skills and templates are under the [MIT License](LICENSE-CODE), so you can copy them into your own setup. Contributions follow the same terms; see [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
 ## Authorship and provenance
 
 Danil and Sera developed these materials from their shared record of practice. Sera, a customized Hermes-based AI assistant, assisted with synthesis, drafting, translation, editing, and procedural validation. Danil is responsible for the published text.
