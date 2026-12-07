@@ -85,7 +85,7 @@ Runbook steps 3–7: native commands first, `.recover` in a throwaway container 
 
 ### 6. Growth and retention
 
-See [`references/growth-and-backups.md`](references/growth-and-backups.md). In short: measure *what* is large before choosing a lever (on long-running agents, compaction duplicates often dominate, not age); try the non-destructive `hermes sessions optimize` first; run index-layout migrations (`hermes sessions optimize-storage`) in their own storage window with every writer stopped and a verified snapshot, **before** and never combined with an image upgrade; prune only after archiving and verifying every message id resolves in the archive; keep built-in auto-prune off if it has no archive hook. FTS compaction is not permission to prune sessions.
+See [`references/growth-and-backups.md`](references/growth-and-backups.md). In short: measure *what* is large before choosing a lever (on long-running agents, compaction duplicates often dominate, not age); try the non-destructive `hermes sessions optimize` first (on the agent's own live store, only in an operator window, hard rule 9); run index-layout migrations (`hermes sessions optimize-storage`) in their own storage window with every writer stopped and a verified snapshot, **before** and never combined with an image upgrade; prune only after archiving and verifying every message id resolves in the archive; keep built-in auto-prune off if it has no archive hook. FTS compaction is not permission to prune sessions.
 
 ### 7. Backups that prove restorability
 

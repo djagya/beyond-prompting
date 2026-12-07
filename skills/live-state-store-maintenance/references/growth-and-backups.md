@@ -20,7 +20,7 @@ Report the split: canonical rows, duplicate copies, provider/blob columns, FTS i
 
 ## Levers, least destructive first
 
-1. `hermes sessions optimize` — merges FTS segments and vacuums; no session data changes.
+1. `hermes sessions optimize` — merges FTS segments and vacuums; no session data changes. On the agent's own live store, run it only in an operator window with every writer stopped.
 2. `hermes sessions optimize-storage` — migrates the FTS layout to a compact form. Run it in its own storage window: verified snapshot → stop every writer → baseline integrity/counts → migrate → integrity, counts and search proof → start. Close that window before an image upgrade; never combine the two in one rollback domain. Compaction is not permission to prune rows.
 3. Archive-then-prune (below).
 4. Remove redundant archived compaction copies in place, offline, in one exclusive transaction: write every removed row to a checksummed archive and verify it before the delete; keep one canonical copy per call; before COMMIT, prove each session's surviving rows are byte-identical to before and that the full-text index still matches its content table; otherwise roll back. Ship a restore that puts rows back under their original ids. On one long-running install this removed about a third of the store with no session lost. It rewrites history rows, so it needs the owner's approval and a verified snapshot (practice, not an official Hermes procedure).
