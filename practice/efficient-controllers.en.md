@@ -1,6 +1,6 @@
 # Efficient Controllers: Events, State and Prompt Cache
 
-A design method for reducing unnecessary model work without reducing a controller's responsibility for a delegated outcome.
+A design method for reducing unnecessary model work without reducing a [controller's](glossary.en.md#controller) responsibility for a delegated outcome.
 
 **Independent operational synthesis, not official Hermes documentation or a verified deployment recipe.** The architecture and acceptance scenarios below are a proposed engineering contract. They do not establish measured savings or authorize changing a running system.
 

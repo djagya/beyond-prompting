@@ -2,7 +2,7 @@
 
 **Operational synthesis from repeated practice, not a universal platform guarantee.**
 
-These contracts complement [weekly learning extraction](weekly-learning-extraction.en.md). Adopt them in the current owner of the workflow rather than adding another controller or a permanent instruction layer.
+These contracts complement [weekly learning extraction](weekly-learning-extraction.en.md). Adopt them in the current owner of the workflow rather than adding another [controller](glossary.en.md#controller) or a permanent instruction layer.
 
 ## 1. Give one owner a coherent result
 

@@ -73,8 +73,8 @@ def inspect(root):
                     raise ValueError("Missing description")
             except (KeyError, ValueError, yaml.YAMLError):
                 errors.append({"file": rel, "kind": "skill_frontmatter"})
-    for en in sorted(root.glob("*/*.en.md")):
-        ru = en.with_name(en.name[: -len(".en.md")] + ".ru.md")
+    twins = [(en, en.with_name(en.name[: -len(".en.md")] + ".ru.md")) for en in sorted(root.glob("*/*.en.md"))]
+    for en, ru in twins + [(root / "README.md", root / "README.ru.md")]:
         rel = str(en.relative_to(root))
         if not ru.exists():
             errors.append({"file": rel, "kind": "missing_translation", "target": ru.name})

@@ -2,7 +2,7 @@
 
 **Reference material, not an installation script or authorization to change your system.**
 
-Begin with one controller in a task-focused context. Do not assume prior knowledge of the author, private profiles, accounts or paths. Retain the host's instruction hierarchy and the owner's current decisions.
+Begin with one [controller](glossary.en.md#controller) in a task-focused context. Do not assume prior knowledge of the author, private profiles, accounts or paths. Retain the host's instruction hierarchy and the owner's current decisions.
 
 ## Copy this request
 
