@@ -4,11 +4,14 @@ This is an independent reference collection, not a tested universal deployment b
 
 ## Repository checks
 
-From a local checkout, with Python and PyYAML already available:
+From a local checkout, with [uv](https://docs.astral.sh/uv/) (it reads the script's inline dependency list and runs it in a throwaway environment):
 
 ```bash
-python scripts/validate.py
+uv run scripts/validate.py
+git diff --check
 ```
+
+Without uv, use Python 3.9+ with PyYAML installed: `python scripts/validate.py`. CI runs both checks on every pull request and every push to `main`.
 
 The validator performs no network calls or target writes. It enumerates documentation, verifies relative links, checks skill frontmatter and self-contained skill references, and scans public text for selected private-identifier patterns. `git diff --check` checks whitespace separately. These checks do not prove semantic correctness, secret absence, safe runtime behavior or production acceptance. Do not install dependencies silently to run a read-only check.
 

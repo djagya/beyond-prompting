@@ -66,7 +66,7 @@ Require fresh action-specific confirmation before irreversible outward communica
 ## Editing this repository
 
 - Preserve Danil's authorship and the existing AI-assistance disclosure.
-- Keep public examples generic. Do not add private paths, hostnames, addresses, account identifiers, chat IDs, session IDs, client names, tracker keys, internal topology, or credentials.
+- Keep public examples generic. Do not add private paths, hostnames, addresses, account identifiers, chat IDs, session IDs, client names, tracker keys, internal topology, or credentials, in files or in commit messages (including tool-added trailers such as a session link).
 - Cite current official Hermes documentation for version-sensitive behavior and commands.
 - Label operational synthesis as practice; do not present it as an official Hermes guarantee.
 - If official Hermes documentation conflicts with this repository, check the behaviour of the build the text describes: update the repository when it is wrong; when the docs lag the code or the fork build deviates, keep the behaviour and mark the version or fork boundary.
@@ -74,7 +74,7 @@ Require fresh action-specific confirmation before irreversible outward communica
 - Every `guides/*.en.md` and `readings/*.en.md` has a `.ru.md` twin with the same heading structure; change both in the same commit. `hermes-hardening.md`, skills and templates are English-only.
 - Do not restate live values (current release, digest, version numbers as "current") in prose; describe how to read them on the target.
 - Do not copy private incident transcripts into public files. Extract the general control and remove identifying evidence.
-- Do not add a license or change ownership without Danil's explicit decision.
+- Prose is licensed [CC BY 4.0](LICENSE); `scripts/`, `skills/` and `templates/` are [MIT](LICENSE-CODE). Do not change licensing or ownership without Danil's explicit decision.
 
 ## Validation before claiming completion
 

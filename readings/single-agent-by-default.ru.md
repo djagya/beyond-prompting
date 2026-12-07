@@ -41,7 +41,7 @@
 
 ### Сильные модели сужают область, где рой нужен по умолчанию
 
-Работа *Single-agent or Multi-agent Systems? Why Not Both?* сравнивает SAS и MAS в генерации кода, программной инженерии, математическом рассуждении, планировании путешествий, финансовом анализе, поиске по документам и научном проектировании.[2]
+Работа *Single-agent or Multi-agent Systems? Why Not Both?* сравнивает SAS и MAS в генерации кода, программной инженерии, математическом рассуждении, планировании путешествий, финансовом анализе, поиске по документам и научном экспериментировании.[2]
 
 Авторы обнаружили, что по мере усиления базовых моделей преимущество многоагентных систем часто сокращается, а стоимость координации остаётся высокой. В исследованных системах MAS существенно увеличивали расход токенов. Диапазоны в тексте §3.2 не совпадают со всеми строками Table 3, поэтому здесь они не используются как единое резюме таблицы. Авторы выделили три повторяющихся места отказа:
 
@@ -224,7 +224,7 @@ Hermes предоставляет три разные поверхности и�
 
 [2] [Gao et al. — Single-agent or Multi-agent Systems? Why Not Both? (arXiv:2505.18286)](https://arxiv.org/abs/2505.18286)
 
-[3] [Anthropic — How we built our multi-agent research system](https://www.anthropic.com/engineering/built-multi-agent-research-system)
+[3] [Anthropic — How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
 
 [4] [Hermes Agent — Subagent Delegation](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation)
 
