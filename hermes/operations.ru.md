@@ -188,7 +188,7 @@ Policy и контроли — в [hardening](hardening.md); здесь рабо
 
 ## 10. Проектирование состояний сбоя
 
-Состояния сбоя каждого самоуправляемого компонента (browser slots, фоновые циклы, sync jobs) проектируй так, как описано в [рабочих циклах, §7](../practice/operating-loops.ru.md#7-делай-отказы-понятными-а-gates--фальсифицируемыми), а текст его ошибок пиши по [§2](../practice/operating-loops.ru.md#2-проверь-критическую-возможность-до-dispatch).
+Состояния сбоя каждого самоуправляемого компонента (browser slots, фоновые циклы, sync jobs) проектируй так, как описано в [рабочих циклах, §7](../practice/operating-loops.ru.md#7-делай-отказы-понятными-а-гейты--фальсифицируемыми), а текст его ошибок пиши по [§2](../practice/operating-loops.ru.md#2-проверь-критическую-возможность-до-передачи-задачи).
 
 Правила для cron и циклов (расписание, toolsets, approvals) — в [runtime-automation-governance](../skills/runtime-automation-governance/SKILL.md).
 
