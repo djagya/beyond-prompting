@@ -59,15 +59,15 @@ Scope: **Portable** works with any agent; **Hermes** is specific to Hermes Agent
 
 ## Using the skills
 
-Each skill is a folder with a `SKILL.md` file in the open [Agent Skills](https://agentskills.io/specification) format. You can read a skill as a document without installing it. Installing one is a persistent change to your agent: read it first, and install it only when you mean to. An agent needs an explicit mandate to install one.
+Each skill is a folder with a `SKILL.md` file in the open [Agent Skills](https://agentskills.io/specification) format. You can read a skill as a document without installing it. Installing one is a persistent change to your agent: read it first, and install it only when you mean to. An agent needs an explicit mandate to install one. Check that your agent's installer supports the syntax below on your version, and never bypass its scan or confirmation.
 
 ### Hermes
 
 ```bash
-hermes skills install djagya/beyond-prompting/skills/<name>
+hermes skills install djagya/beyond-prompting/skills/hermes-hardening
 ```
 
-For the hardening skill: installation is optional and is a persistent change requiring an installation mandate. Read and inspect the skill first. Verify the target Hermes version supports the installer syntax; do not bypass a scan or confirmation. Then start with a read-only assessment:
+Replace `hermes-hardening` with any skill name from the catalogue. Start the hardening skill with a read-only assessment:
 
 ```text
 /hermes-hardening Assess this Hermes deployment. Do not change state.

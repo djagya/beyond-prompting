@@ -48,7 +48,7 @@ Implementation-phase completion is not release acceptance. When CI belongs to th
 
 A user correction may affect configuration, task bodies, profile descriptions, controller prompts, skills and project current-state records. Identify the affected active surfaces, replace the superseded requirement and verify agreement. Source, deployed copy and loaded process are separate evidence layers.
 
-Do not rewrite historical evidence into current instructions. Classify paused and retired artifacts separately; correction does not authorize reactivation. Keep one canonical current value per owner. Update private identity only through its own approval path.
+Do not rewrite historical evidence into current instructions, and do not let a historical summary compete with a later user correction. Classify paused and retired artifacts separately; correction does not authorize reactivation. Keep one canonical current value per owner. Update private identity only through its own approval path.
 
 When an operator or coding agent changes something the runtime agent tracks, tell it with a labelled note through a channel it authenticates (for example `Operator note:` sent in an authenticated API session, with a one-shot run as the fallback) instead of editing its records. Ask it to verify each item before closing its own tasks and to reply with what it closed and what it kept.
 

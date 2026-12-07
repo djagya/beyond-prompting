@@ -25,14 +25,25 @@ PATTERNS = (
 
 
 def headings(path):
-    """Count Markdown headings outside fenced code blocks."""
-    count, fenced = 0, False
+    """Markdown heading texts outside fenced code blocks."""
+    found, fenced = [], False
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("```"):
             fenced = not fenced
         elif not fenced and re.match(r"#{1,6} ", line):
-            count += 1
-    return count
+            found.append(line.lstrip("#").strip())
+    return found
+
+
+def anchors(path):
+    """GitHub heading anchors: lowercase, punctuation dropped, spaces to hyphens, repeats numbered."""
+    seen, result = {}, set()
+    for text in headings(path):
+        slug = re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
+        n = seen.get(slug, 0)
+        seen[slug] = n + 1
+        result.add(slug if n == 0 else f"{slug}-{n}")
+    return result
 
 
 def inspect(root):
@@ -44,11 +55,14 @@ def inspect(root):
         if text.count("```") % 2:
             errors.append({"file": rel, "kind": "unbalanced_code_fence"})
         for target in re.findall(r"\]\(([^\s)]+)\)", text):
-            if target.startswith(("https://", "http://", "mailto:", "#")):
+            if target.startswith(("https://", "http://", "mailto:")):
                 continue
-            resolved = (path.parent / target.split("#")[0]).resolve()
+            file_part, _, fragment = target.partition("#")
+            resolved = (path.parent / file_part).resolve() if file_part else path
             if not resolved.is_relative_to(root.resolve()) or not resolved.exists():
                 errors.append({"file": rel, "kind": "relative_link", "target": target})
+            elif fragment and resolved.suffix == ".md" and fragment not in anchors(resolved):
+                errors.append({"file": rel, "kind": "missing_anchor", "target": target})
             if path.name == "SKILL.md" and not resolved.is_relative_to(path.parent.resolve()):
                 errors.append({"file": rel, "kind": "skill_bundle_dependency", "target": target})
         for pattern in PATTERNS:
@@ -79,7 +93,7 @@ def inspect(root):
         if not ru.exists():
             errors.append({"file": rel, "kind": "missing_translation", "target": ru.name})
             continue
-        en_count, ru_count = headings(en), headings(ru)
+        en_count, ru_count = len(headings(en)), len(headings(ru))
         if en_count != ru_count:
             errors.append({"file": rel, "kind": "translation_heading_mismatch", "en": en_count, "ru": ru_count})
     return {"markdown_files": len(docs), "skill_count": sum(p.name == "SKILL.md" for p in docs),

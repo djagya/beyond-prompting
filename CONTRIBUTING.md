@@ -22,7 +22,7 @@ The full rules for humans and agents are in [AGENTS.md](AGENTS.md). In short:
 ## Before you open a pull request
 
 ```bash
-uv run scripts/validate.py   # links, skill frontmatter, EN/RU headings, private-identifier patterns
+uv run scripts/validate.py   # links and anchors, skill frontmatter, EN/RU headings, private-identifier patterns
 git diff --check             # whitespace in uncommitted changes
 ```
 
