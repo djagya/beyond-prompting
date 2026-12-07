@@ -15,8 +15,9 @@ The full rules for humans and agents are in [AGENTS.md](AGENTS.md). In short:
 - **Keep examples generic.** No private paths, hostnames, addresses, account or chat IDs, session IDs, client names, tracker keys or credentials, in files or in commit messages.
 - **Cite version-sensitive behaviour.** Link the official Hermes documentation or name the build you tested. Label your own synthesis as practice, not as an official guarantee.
 - **Don't hard-code live values.** Describe how to read a release, digest or version on the target instead of writing "currently X".
-- **Keep the twins in step.** Every `guides/*.en.md` and `readings/*.en.md` has a `.ru.md` twin with the same headings. Change both in the same commit. If you can't write Russian, say so in the PR so the Russian text can be added before merge.
-- **Put each thing in its place.** Rationale for humans goes in `guides/` or `readings/`, reusable agent procedures in `skills/`, fill-in starter files in `templates/`.
+- **Keep the twins in step.** Every `*.en.md` file in `readings/`, `practice/` and `hermes/` has a `.ru.md` twin with the same headings, and `README.md` has `README.ru.md`. Change both in the same commit. If you can't write Russian, say so in the PR so the Russian text can be added before merge.
+- **Put each thing in its place.** Essays go in `readings/`, portable guides in `practice/`, Hermes-specific guides in `hermes/`, reusable agent procedures in `skills/`, fill-in starter files in `templates/`. State each rule in one place and link to it.
+- **Note notable changes** in [CHANGELOG.md](CHANGELOG.md).
 
 ## Before you open a pull request
 
