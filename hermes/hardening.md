@@ -484,7 +484,7 @@ For command-based (stdio) servers, verify after every image or dependency update
 - keep `AGENTS.md` concise and project-specific;
 - put reusable procedures in `SKILL.md`, not in a giant project prompt;
 - review shell hooks explicitly; keep `hooks_auto_accept: false` and never use `--accept-hooks` or `HERMES_ACCEPT_HOOKS` as a casual default;
-- shield the agent's working directory. Project context files load first-match-wins (`.hermes.md`, then `AGENTS.override.md`, `AGENTS.md`, `CLAUDE.md`, Cursor rules). Discovery starts at the working directory and reaches up to the git root, so a context file in a parent folder can load too. If the agent works inside a repository whose `AGENTS.md` or editor rules were written for another tool, those become its instructions. A **non-empty** `.hermes.md` at that root takes precedence. An empty one falls through. See [Identity, Memory and Context](identity-memory-context.en.md);
+- shield the agent's working directory. Project context files load first-match-wins (`.hermes.md` or `HERMES.md`, then `AGENTS.override.md`, `AGENTS.md`, `CLAUDE.md`, Cursor rules). Discovery starts at the working directory and reaches up to the git root, so a context file in a parent folder can load too. If the agent works inside a repository whose `AGENTS.md` or editor rules were written for another tool, those become its instructions. A **non-empty** `.hermes.md` at that root takes precedence. An empty one falls through. See [Identity, Memory and Context](identity-memory-context.en.md);
 - decide the agent-write gates per profile:
 
 ```bash
