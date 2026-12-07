@@ -94,7 +94,7 @@ The service will rebuild FTS from canonical rows. Do not restart, upgrade or run
 
 ## Large but healthy WAL
 
-Not a repair case. Checkpoint online from a second connection **using the engine the writer runs**: `PRAGMA wal_checkpoint(TRUNCATE);`. If it returns busy, report; do not kill the writer to force it.
+Not a repair case, and only for other services' stores: the agent's own live session store is checkpointed in an operator window with every writer stopped (hard rule 9). Checkpoint online from a second connection **using the engine the writer runs**: `PRAGMA wal_checkpoint(TRUNCATE);`. If it returns busy, report; do not kill the writer to force it.
 
 ## Sealed image: temporary engine override
 

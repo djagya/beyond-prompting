@@ -113,5 +113,5 @@ Scope and authority; per-tier counts and bytes; manifest hash; blocked items wit
 - A clean `git status` in the parent repo says nothing about a worktree's unpushed commits.
 - Failed attempts, mismatch reports and interrupted journals are evidence, not trash.
 - Identical bytes are not redundancy. Before deduplicating, retarget every consumer (Markdown links, JSON or YAML output locators, publication manifests) and keep copies that hold separate evidence or history roles.
-- Logs and `.pyc` files get no weaker gate: archive them in a supplement or keep them.
+- When closing archive gaps, logs and `.pyc` files get no weaker gate: archive them in a supplement or keep them.
 - Logical bytes deleted are not necessarily disk space freed.
