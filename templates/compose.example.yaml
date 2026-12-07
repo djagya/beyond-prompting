@@ -21,7 +21,7 @@
 #
 # Start and redeploy through your deploy script, not `docker compose up hermes`
 # by hand: the script applies identity, re-links supervised services and
-# asserts the config policy. A recreate empties /run/service.
+# asserts the config policy. A recreate empties /run/hermes-service.
 
 name: hermes-stack
 
@@ -222,7 +222,7 @@ services:
   #     own agent process against the same data directory;
   #   - bind 127.0.0.1, require a strong password, expose via private ingress;
   #   - no `depends_on: hermes` — `compose up webui` would then recreate the
-  #     gateway as a side effect (and empty /run/service);
+  #     gateway as a side effect (and empty /run/hermes-service);
   #   - pin it by digest like the gateway; if it needs the agent's source,
   #     mount a versioned read-only copy seeded from the pinned image;
   #   - give it its own memory/CPU limits.
