@@ -39,8 +39,8 @@ Never record secret values. Evidence should identify the command, source, timest
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
 | HRD-020 | Secret redaction is enabled. | `hermes config get security.redact_secrets`. |
-| HRD-021 | Credentials are per-purpose, scoped, revocable, and not stored in public/config prose. | Provider-side scope metadata; repository/history scan. |
-| HRD-022 | The agent-accessible secret store excludes unrelated personal/client/admin secrets. | Secret inventory names/counts only. |
+| HRD-021 | Credentials are per-purpose, scoped, revocable, and not stored in public/config prose. | Provider-side scope metadata; repository/history scan. A narrow-looking remote root or folder listing does not prove scoped access: check the provider console and test an out-of-scope denial. |
+| HRD-022 | The agent-accessible secret store excludes unrelated personal/client/admin secrets. | Secret inventory names/counts only. A store dedicated to the agent still fails if it mixes agent credentials with personal, financial or admin items. |
 | HRD-023 | PII redaction/retention are decided for shared gateways. | Config and documented decision. |
 | HRD-024 | Offboarding removes credentials, pairing, service identities, and retained data. | Tested checklist or completed offboarding evidence. |
 | HRD-025 | Assessment does not persist hostile or unreviewed content into long-term memory. | `memory.write_approval` decision (with its unattended-job consequence) or `memory` toolset omitted, plus before/after evidence. |
@@ -52,7 +52,7 @@ Never record secret values. Evidence should identify the command, source, timest
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
 | HRD-030 | Effective tools are minimized per profile and platform. | `hermes tools --summary`; effective tool list. |
-| HRD-031 | Interactive approval mode is `smart` or `manual`. | `hermes config get approvals.mode`. |
+| HRD-031 | Interactive approval mode is `smart` or `manual`. | `hermes config get approvals.mode`. Do not make `manual` global without first separating low-trust ingestion from privileged work; unusable security gets bypassed. |
 | HRD-032 | Cron, one-shot and supported unattended API/webhook sessions fail closed. | `approvals.cron_mode=deny`, or an owner-recorded `approve` in a named home with the hardline floor and deny rules verified; `approvals.single_query_mode` and `approvals.unattended_mode` read back as `deny` (their default); effective `terminal.backend` per profile (container/sandbox backends skip dangerous-command checks); non-mutating `hermes approvals test` verdicts. Never execute a dangerous command to test denial. |
 | HRD-033 | YOLO is absent from services, aliases, and privileged automation. | Service unit/launcher inspection. |
 | HRD-034 | Permanent command allowlist is reviewed and narrow. | `command_allowlist` inspection; entries are approval classes, so record what each pre-approves in every session (the class `script execution via -e/-c flag` covers every interpreter one-liner); owner decision recorded for any class kept; approval-history review. |
@@ -107,12 +107,13 @@ Never record secret values. Evidence should identify the command, source, timest
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
 | HRD-070 | Config and install diagnostics pass or findings are dispositioned. | Locally filtered `hermes config check` / `hermes doctor` evidence; no raw identifiers or credential fingerprints retained. |
-| HRD-071 | Unauthorized-user, prompt-injection, secret-canary, private-URL, excluded-tool, and write-denial tests pass. | Dated canary report. |
+| HRD-071 | Unauthorized-user, prompt-injection, secret-canary, private-URL, excluded-tool, and write-denial tests pass. | Dated canary report with synthetic secrets only. Cover exfiltration through direct HTTP, redirects, Markdown images, the browser, shell pipes, encoded URLs, DNS, webhooks and tool-to-tool chains; approval replay, parameter substitution, recursive delegation, memory poisoning and runaway retries or cost; and fail-closed behaviour while a scanner, policy service, log sink or isolation backend is down. |
 | HRD-072 | Real critical paths are exercised after update/restart. | Gateway, file, MCP, cron, and custom integration canaries; health-endpoint green is not accepted as evidence. |
 | HRD-075 | Rollback is restorable. | Pre-upgrade data snapshot (config and state database) plus locally retained previous image; previous release re-deployable as a whole (pin and config together); policy leaves stamped into every home before a new image's first boot; renamed/retired keys reviewed. |
 | HRD-076 | Machine-checkable state is swept by one script, not pasted snippets. | `PASS`/`WARN`/`FAIL` rows with non-zero exit on `FAIL`; expected failures allowlisted as `WARN`; rows for policy per home, bound ports, MCP commands, config load, messaging tokens, secret budget, backup freshness, prompt-file and memory caps, ownership and paused jobs. |
 | HRD-073 | Canonical source, deployed runtime, mutable state, and evidence are distinct and reconciled. | Source/deploy map and drift check. |
 | HRD-074 | Residual risk is stated without claiming model-level controls are containment. | Final assurance statement. |
+| HRD-077 | An incident runbook exists and names its steps: stop the agent, revoke tokens, rotate credentials, preserve logs, restore a clean runtime, notify the owner. | Runbook location plus the date it was last walked through. |
 
 ## Stop conditions
 

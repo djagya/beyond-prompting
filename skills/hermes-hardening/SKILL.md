@@ -1,10 +1,11 @@
 ---
 name: hermes-hardening
-description: Audit and harden Hermes deployments with verified controls.
+description: Audit and harden a Hermes Agent deployment with evidence-backed controls, in explicit ASSESS, PLAN, APPLY and VERIFY modes. Use when asked to audit, secure, harden or review a Hermes deployment, set one up for someone else, separate low-trust and privileged roles, or verify an existing baseline.
+license: MIT
 compatibility: Requires Hermes Agent, the target's own CLI and filesystem evidence; official Hermes documentation is a secondary reference.
 metadata:
   author: Danil and Sera
-  version: "0.2.0"
+  version: "0.3.0"
   category: security
   tags: hermes, security, hardening, deployment, audit
 ---
@@ -361,6 +362,10 @@ Also check, per profile:
 
 ## Guardrails and common failure modes
 
+### Prompting does not stop injection
+
+Assume the model can be steered by content it reads. No prompt, delimiter or classifier removes that. Build deterministic boundaries so a steered model cannot reach high-value data or high-impact actions, and test that a confident model request is denied by such a boundary.
+
 ### Profiles are not sandboxes
 
 A profile separates Hermes state. The local terminal backend still has the OS user's filesystem and normal external CLI credentials unless stronger isolation is configured.
@@ -371,7 +376,11 @@ Secret redaction protects context/logging paths. It cannot stop a process from s
 
 ### Approval prompts are not complete mediation
 
-Approvals focus on dangerous terminal commands. External tools, MCPs, APIs, file writes, browser actions, and provider-side permissions need their own controls.
+Approvals focus on dangerous terminal commands. External tools, MCPs, APIs, file writes, browser actions, and provider-side permissions need their own controls. An approval layer you build yourself binds each approval to normalized parameters, actor, expiry and a nonce, so it cannot be replayed or have its parameters swapped after approval. A model-based risk classifier is not authorization.
+
+### Loopback is not authentication
+
+A service bound to localhost can still be reached through a browser on the same machine or a DNS-rebinding page. Give local APIs, dashboards and debugging ports their own authentication.
 
 ### Deny rules are not adversarial containment
 
