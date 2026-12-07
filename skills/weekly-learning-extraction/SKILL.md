@@ -1,9 +1,13 @@
 ---
 name: weekly-learning-extraction
-description: Extract evidence-grounded lessons from a week of sessions, audit their owners, and propose minimal improvements without silent mutation.
+description: Extract evidence-grounded lessons from a week of agent sessions, audit the skills and surfaces that own them, and propose minimal improvements without silent mutation. Use for a weekly retrospective, or when asked what the agent keeps getting wrong or right.
+license: MIT
+compatibility: Any agent with read access to its own session history or a bounded export of it; without history it reports readiness instead of lessons. Sub-agents and persistent memory are optional.
 metadata:
-  hermes:
-    tags: [sessions, retrospective, learning, evidence]
+  author: Danil
+  version: "0.1.0"
+  category: process
+  tags: sessions, retrospective, learning, evidence
 ---
 
 # Weekly Learning Extraction
