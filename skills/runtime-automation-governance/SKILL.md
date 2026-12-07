@@ -1,10 +1,11 @@
 ---
 name: runtime-automation-governance
 description: Govern unattended agent automation (cron jobs, script adapters, hooks, plugins, supervised services) by verifying effective capability, scheduling semantics, ownership and alert paths. Use before creating, changing or auditing a scheduled job or background loop.
+license: MIT
 compatibility: Written against recent Hermes Agent cron, hooks and plugins in a Docker install with an s6-style supervisor; items specific to the fork build used here are marked. Scheduler details move between releases — verify on your build (scheduler source and CLI help) before relying on a default.
 metadata:
   author: Danil
-  version: "0.2.0"
+  version: "0.3.0"
   category: operations
   tags: hermes, cron, automation, scheduler, hooks, plugins, governance
 ---
@@ -101,9 +102,11 @@ Run the pitfall table in [`references/cron-pitfalls.md`](references/cron-pitfall
 - a job that pins its own model does not inherit the global fallback chain; give it its own fallback (`--fallback PROVIDER:MODEL`), or one provider outage silently stops that job;
 - pin `cron.model` so the cron fleet does not follow a later chat-model switch;
 - completed one-shots are kept for seven days, then swept from the job store; registries and audits built from the store must treat that removal as normal lifecycle;
+- a watch or monitor job gets, at creation, a check that prints only when something changed and an end (a run cap or a dated end); a dated or one-shot job names the scripts to retire when it ends;
+- verify the scheduler's timezone before promising a fixed UTC time; without a per-job timezone, a zone with daylight saving needs two local-hour ticks, a UTC gate and a daily dedupe (see the reference);
 - before adding a poller daemon, use native cron **monitor mode** (a `monitor_script` whose exact output is hashed each tick: unchanged output suppresses the agent run and delivery; a source failure is an error, never a change) or the script gate (`{"wakeAgent": false}` on the script's last stdout line), or a `no_agent` script-only job. A frequent tick need not be a frequent model turn.
 
-If you keep an automation registry generated from the job store, give it a `render` (atomic, validates every referenced `script` / `monitor_script` path) and a silent, non-mutating `check`; exclude volatile run fields from its fingerprint; render it in the same transaction as any job mutation, and treat a periodic sync job only as a backstop for missed renders.
+If you keep an automation registry generated from the job store, give it a `render` (atomic, validates every referenced `script` / `monitor_script` path) and a silent, non-mutating `check`; exclude volatile run fields from its fingerprint; render it in the same transaction as any job mutation, and treat a periodic sync job only as a backstop for missed renders. Its regression tests cover `render → mutation → failing check → render → clean check` for an added job and for a swept one-shot, a missing entrypoint that fails without rewriting, and duplicate ids. A registry is documentation, not verification: reconcile it with the live job store before calling it current.
 
 ### 5. Treat cron approvals as policy, not as a queue
 
@@ -122,7 +125,9 @@ Prefer `hermes cron create|edit|pause|resume|remove` or the agent's `cronjob` to
 3. read the store back with the scheduler's own loader and confirm the field, the job count and every other job are unchanged;
 4. re-run step 3's effective-capability check.
 
-Never hand-edit other fields this way; never restore the job store from a laptop or git copy — job stores are runtime state, and a git copy is only a seed.
+When diffing a read-back, expect the scheduler to advance its own bookkeeping fields (`next_run_at`, `last_run_at`, repeat counters, status) concurrently; verify prompt, schedule, enablement, provider and tools separately, and treat any other change as drift. Never hand-edit other fields this way; never restore the job store from a laptop or git copy — job stores are runtime state, and a git copy is only a seed.
+
+A first manual run of a long job goes in the background with a completion notice, not in a foreground call that can time out. On the build used here `hermes cron run` executes synchronously in the CLI even where its help says "next tick". If a run is interrupted or times out, reconcile its execution record, whether its process still lives, and its remote effects before any retry; a row still marked `running` does not prove the process survived.
 
 ### 7. Give every background loop a circuit breaker
 
@@ -130,6 +135,7 @@ Never hand-edit other fields this way; never restore the job store from a laptop
 - An *expected* condition (nothing to do, upstream busy, known skip) prints `WARN` and exits 0. Reserve non-zero exits for real failures so a habitual red does not train people to ignore exit codes.
 - A restarting watchdog must honour a deliberate stop and alert rather than heal silently. One supervisor per process. Do not add an auto-restart watchdog for the gateway itself: a forced restart can kill it mid-write (a state-store corruption trigger), silent revivals hide a recurring fault, and it can revive a deliberately stopped container mid-repair. The install described here has none; the container restart policy covers hard exits and a wanted-down gateway is detected and recovered by a human. A supervisor "down" request is not a maintenance lock: before a serialized state mutation, inspect every restart source (scheduler watchdogs included), hold them, wait for a real graceful exit and re-prove the writer is stopped immediately before applying.
 - A stored job definition does not prove the scheduler comes back after a reboot; check the actual supervisor (container restart policy, s6 service, systemd unit) that starts it.
+- A pre-run script error is not by itself a reason to abandon a commissioned job: if the brief is still complete and safe and the contract allows it, run the remaining stage and disclose the gap. Repeated ack-only or no-change agent turns are a sign to fix the wake mechanism (monitor mode), not useful work.
 - A script-only (`no_agent`) job never calls a model provider. An alert that blames the provider for one is a classification defect; read the saved script output before touching provider routing.
 
 ### 8. Prove the alert path end to end
@@ -153,3 +159,5 @@ Trigger a synthetic, harmless failure (a test job or a dry-run flag) and confirm
 - A bind mount is not version control; host persistence is not backup.
 - A managed config seed is not a lock; only a deploy-time assertion catches a flipped policy key.
 - A prompt instruction is not a permission boundary.
+- A monitor hash committed before the model runs is an observation, not a delivery acknowledgement.
+- When a guard denies a cleanup or command, stop and report; do not rename, switch tools or retry to get around it.
