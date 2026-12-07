@@ -26,6 +26,8 @@ uv run scripts/validate.py   # links and anchors, skill frontmatter, EN/RU headi
 git diff --check             # whitespace in uncommitted changes
 ```
 
+`uv` ([install](https://docs.astral.sh/uv/getting-started/installation/)) reads the script header and fetches PyYAML. Without `uv`, install PyYAML yourself and run `python3 scripts/validate.py`.
+
 CI runs the validator and checks whitespace across the whole tree. These checks prove structure only, not that the content is right, so also read every changed file in its final form.
 
 ## License of contributions

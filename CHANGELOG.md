@@ -4,6 +4,7 @@ Notable changes to this collection, newest first. Each entry says what changed a
 
 ## 2026-12-07
 
+- **Plain language.** The practice guides were rewritten in short, plain sentences, with no rule, condition or link dropped. Repeated disclaimers inside pages were cut. Russian files across the collection now use one rendering per term (for example «контроллер», «исполнитель», «развёртывание», «гейт», «приёмка»). Some Russian headings changed with it, so a few Russian section anchors are new; English headings and anchors are unchanged.
 - **Restructure.** Guides are split into portable practice ([`practice/`](practice/)) and a Hermes section ([`hermes/`](hermes/)). The README is now a front door with one catalogue and has a Russian twin. A [glossary](practice/glossary.en.md) defines the working terms. Rules that were repeated in several files now have one home each. The setup-patterns hub was folded into Operating Loops and removed. Validation history moved from prose into this changelog.
 - **Licenses.** Prose is under CC BY 4.0 ([LICENSE](LICENSE)); scripts, skills and templates are under MIT ([LICENSE-CODE](LICENSE-CODE)).
 - **Contributor docs and CI.** Added [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). CI runs the validator and a whitespace check on every pull request and push to `main`. The validator also checks `#anchors` in relative links.
