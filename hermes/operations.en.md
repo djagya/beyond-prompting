@@ -188,12 +188,7 @@ If you run your own fork image:
 
 ## 10. Failure-state design
 
-For every self-managing component (browser slots, background loops, sync jobs):
-
-- Split failures into **auto-recover** (infrastructure-class: a lost supervisor, a restart, a hang — recover after a short grace window) and **needs-human** (auth, policy, conflicting edits).
-- **Page anything stuck longer than ~30 minutes**, whatever the class.
-- **Persist failure history** outside the container. Logs die with a recreate; the next investigation needs the timestamps.
-- Error text is agent UX: a 403 labelled "permission-blocked" made an agent retry for hours. Say what to do next and when to stop.
+Design the failure states of every self-managing component (browser slots, background loops, sync jobs) as [Operating Loops §7](../practice/operating-loops.en.md#7-make-failures-legible-and-gates-falsifiable) describes, and write its error text as [§2](../practice/operating-loops.en.md#2-check-the-critical-capability-before-dispatch) describes.
 
 Cron and loop rules (scheduling, toolsets, approvals) are in [runtime-automation-governance](../skills/runtime-automation-governance/SKILL.md).
 

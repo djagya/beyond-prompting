@@ -29,7 +29,7 @@ Match the task to actual network, storage, tool, authentication, runtime and out
 
 If a worker lacks authenticated access, retain that action at the authorized controller and pass a bounded non-secret result. Never transfer credentials or widen permissions for convenience. Before declaring a blocker, inspect existing approved API/helpers, account access and prior successful routes. Preserve security boundaries; one failed browser or RPC path is not proof that the outcome is impossible. Equally, a signed-out browser does not prove that an API route is unavailable, and a configured credential does not prove working access.
 
-Error text is agent UX: an agent acts on the words it is given. A gate refusal mislabelled as a permission popup produced many hours of retries and a hop to new session names to dodge it. Make each message name the real cause and the next action; in the consuming skill, escalate after two identical failures and keep one session name per task.
+Error text is agent UX: an agent acts on the words it is given. A gate refusal mislabelled as a permission popup produced many hours of retries and a hop to new session names to dodge it. Make each message name the real cause, the next action and when to stop; in the consuming skill, escalate after two identical failures and keep one session name per task.
 
 ## 3. Continue until the authorized boundary
 
@@ -68,7 +68,7 @@ Avoid unsafe repetition to obtain fresher evidence. Reuse valid evidence for an 
 
 ## 7. Make failures legible and gates falsifiable
 
-Classify each failure state as **auto-recover** (transient infrastructure: retry after a grace window) or **needs-human** (policy, credentials, corrupt state). Page whatever stays stuck beyond a bound (for example 30 minutes) and persist failure history outside the component that fails; container logs vanish with the container.
+For every self-managing component (browser slots, background loops, sync jobs), classify each failure state as **auto-recover** (transient infrastructure such as a lost supervisor, a restart or a hang: recover after a short grace window) or **needs-human** (auth, policy, credentials, conflicting edits, corrupt state). Page whatever stays stuck beyond a bound (about 30 minutes), whatever its class. Persist failure history outside the component that fails: container logs vanish with a recreate, and the next investigation needs the timestamps.
 
 An expected, allowlisted failure prints `WARN` and exits 0; a red signal that is usually ignored trains everyone to ignore exit codes. Background loops need a circuit breaker: after N consecutive failures they page instead of failing silently.
 
