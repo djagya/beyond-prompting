@@ -2,7 +2,7 @@
 
 A concrete bring-up path for one person's Hermes Agent on a home server or small VPS, using a digest-pinned Docker image. It is the setup behind this collection, with the private parts removed. It is written for an operator who has not done this before and for the coding agent helping them.
 
-What follows is what that deployment runs and enforces in its scripts. It runs a fork build of Hermes; where a behaviour is specific to that build, the text says "on the fork build used here". On stock upstream, check each section once against the [official docs](https://hermes-agent.nousresearch.com/docs/) for your version. This guide assumes you have read the [hardening guide](hermes-hardening.md) or will read it next.
+What follows is what that deployment runs and enforces in its scripts. It runs a fork build of Hermes; where a behaviour is specific to that build, the text says "on the fork build used here". On stock upstream, check each section once against the [official docs](https://hermes-agent.nousresearch.com/docs/) for your version. This guide assumes you have read the [hardening guide](hardening.md) or will read it next.
 
 ## 1. What you are building
 
@@ -94,7 +94,7 @@ Run browsers in separate containers, not in the gateway's cgroup, on a network t
 2. **Expose admin UIs through authenticated private ingress.** Tailscale Serve is one example: HTTPS, reachable only from your private network, with identity attached. Add the app's own password as a second layer.
 3. **SSH only over the private network**, keys only, no root login. sshd is first-match-wins: a cloud-init drop-in with `PasswordAuthentication yes` beats a later file, so name yours `00-…`. A socket-activated sshd keeps its old config until `ssh.service` restarts.
 4. **The API server** stays off unless a client needs it (for example an operator tool or a companion service on the compose network). Then it listens on `0.0.0.0` inside the container (so the compose network and the published port reach it), requires a key, and the host publishes it on loopback only. Residual risk: any container on that compose network holding the key can drive the agent.
-5. Verify from **outside**: run a port scan of the host's public and LAN addresses from another machine. A bind address in compose is not evidence ([hardening §10](hermes-hardening.md#10-secure-gateway-access-and-exposed-services)).
+5. Verify from **outside**: run a port scan of the host's public and LAN addresses from another machine. A bind address in compose is not evidence ([hardening §10](hardening.md#10-secure-gateway-access-and-exposed-services)).
 
 ## 6. Secrets layout
 
@@ -131,7 +131,7 @@ docker compose run --rm hermes \
 
 ## 8. Initial config baseline
 
-Apply the approval baseline from [hardening §8](hermes-hardening.md#8-configure-approvals-as-guardrails-not-theatre), then the **install-policy trio** and the leaves this deployment pins next to it:
+Apply the approval baseline from [hardening §8](hardening.md#8-configure-approvals-as-guardrails-not-theatre), then the **install-policy trio** and the leaves this deployment pins next to it:
 
 ```bash
 # hermes = your CLI wrapper (runs as the runtime user)
@@ -201,7 +201,7 @@ Probe behaviour, not status. A green `/health` has coexisted with a dead MCP ser
 - [ ] **Backup restore**: the first snapshot restores to scratch and its database passes `quick_check`.
 - [ ] **Alert path**: one deliberate failure reaches you end to end. An alert channel that has never fired is unproven.
 
-Record results in the ops repo. The broader acceptance list is [hardening §16](hermes-hardening.md#16-acceptance-tests).
+Record results in the ops repo. The broader acceptance list is [hardening §16](hardening.md#16-acceptance-tests).
 
 ## 12. Failure → symptom → fix
 

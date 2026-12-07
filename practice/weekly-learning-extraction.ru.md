@@ -108,6 +108,6 @@
 ## Дальше
 
 - [Процедура для агента](../skills/weekly-learning-extraction/SKILL.md)
-- [Приёмы сетапа](setup-patterns.ru.md)
+- [Рабочие циклы](operating-loops.ru.md)
 - [Один агент по умолчанию](../readings/single-agent-by-default.ru.md)
 - [Официальная документация Hermes](https://hermes-agent.nousresearch.com/docs/)

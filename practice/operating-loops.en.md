@@ -2,7 +2,7 @@
 
 **Operational synthesis from repeated practice, not a universal platform guarantee.**
 
-These contracts complement [setup patterns](setup-patterns.en.md) and [weekly learning extraction](weekly-learning-extraction.en.md). Adopt them in the current owner of the workflow rather than adding another controller or a permanent instruction layer.
+These contracts complement [weekly learning extraction](weekly-learning-extraction.en.md). Adopt them in the current owner of the workflow rather than adding another [controller](glossary.en.md#controller) or a permanent instruction layer.
 
 ## 1. Give one owner a coherent result
 
@@ -27,9 +27,9 @@ State invariants and known edge cases without prescribing every keystroke to a s
 
 Match the task to actual network, storage, tool, authentication, runtime and output limits—not to a role label. Exercise a safe critical-path probe before commissioning a large collection or integration.
 
-If a worker lacks authenticated access, retain that action at the authorized controller and pass a bounded non-secret result. Never transfer credentials or widen permissions for convenience. Before declaring a blocker, inspect existing approved API/helpers, account access and prior successful routes. Preserve security boundaries; one failed browser or RPC path is not proof that the outcome is impossible.
+If a worker lacks authenticated access, retain that action at the authorized controller and pass a bounded non-secret result. Never transfer credentials or widen permissions for convenience; keep each credential bound to its origin and passed through the native secret mechanism. Before declaring a blocker, inspect existing approved API/helpers, account access and prior successful routes. Preserve security boundaries; one failed browser or RPC path is not proof that the outcome is impossible. Equally, a signed-out browser does not prove that an API route is unavailable, and a configured credential does not prove working access.
 
-Error text is agent UX: an agent acts on the words it is given. A gate refusal mislabelled as a permission popup produced many hours of retries and a hop to new session names to dodge it. Make each message name the real cause and the next action; in the consuming skill, escalate after two identical failures and keep one session name per task.
+Error text is agent UX: an agent acts on the words it is given. A gate refusal mislabelled as a permission popup produced many hours of retries and a hop to new session names to dodge it. Make each message name the real cause, the next action and when to stop; in the consuming skill, escalate after two identical failures and keep one session name per task.
 
 ## 3. Continue until the authorized boundary
 
@@ -40,7 +40,7 @@ A process owner continues ready in-scope transitions rather than stopping after 
 - commissioned external work is pending;
 - the bounded runtime budget is exhausted with a durable checkpoint.
 
-Checkpoints name current state, exact candidate, next owner/action and authority boundary. Write a checkpoint only to a destination the mandate authorizes; for read-only work, return findings and source locators in the reply instead of writing into the target. Never place private evidence in a public checkout. For partial or truncated evidence, record the denominator, what was covered and how to recover the remainder. Notifications are wake signals, not current truth: inspect the authoritative target once, discard superseded events and do not replay completed mutations. Do not busy-poll CI or child workers.
+Checkpoints name current state, exact candidate, next owner/action and authority boundary. Write a checkpoint only to a destination the mandate authorizes; for read-only work, return findings and source locators in the reply instead of writing into the target. Never place private evidence in a public checkout. For partial or truncated evidence, record the denominator, what was covered and how to recover the remainder. Notifications are wake signals, not current truth: inspect the authoritative target once, discard superseded events and do not replay completed mutations. Use the system's native job, service and recovery mechanisms before adding another watcher. Do not busy-poll CI or child workers.
 
 Implementation-phase completion is not release acceptance. When CI belongs to the controller, hand off the durable candidate and self-verification; when the worker's own completion contract requires CI, preserve that gate until exact-candidate evidence arrives. A test receipt for another revision does not clear the release barrier.
 
@@ -48,15 +48,15 @@ Implementation-phase completion is not release acceptance. When CI belongs to th
 
 A user correction may affect configuration, task bodies, profile descriptions, controller prompts, skills and project current-state records. Identify the affected active surfaces, replace the superseded requirement and verify agreement. Source, deployed copy and loaded process are separate evidence layers.
 
-Do not rewrite historical evidence into current instructions. Classify paused and retired artifacts separately; correction does not authorize reactivation. Keep one canonical current value per owner. Update private identity only through its own approval path.
+Do not rewrite historical evidence into current instructions, and do not let a historical summary compete with a later user correction. Classify paused and retired artifacts separately; correction does not authorize reactivation. Keep one canonical current value per owner. Update private identity only through its own approval path.
 
 When an operator or coding agent changes something the runtime agent tracks, tell it with a labelled note through a channel it authenticates (for example `Operator note:` sent in an authenticated API session, with a one-shot run as the fallback) instead of editing its records. Ask it to verify each item before closing its own tasks and to reply with what it closed and what it kept.
 
 ## 5. Accept the user's job in the requested form
 
-A document request is not permission to modify the website. A visual timeline is not satisfied by a wall of prose. A layout must show spatial fit, not merely wiring. A dashboard's zero failures is meaningless if the producing pipeline is idle.
+A document request is not permission to modify the website. A visual timeline is not satisfied by a wall of prose. A layout must show spatial fit, not merely wiring. A dashboard's zero failures is meaningless if the producing pipeline is idle. Access routes need an actual safe probe, and answers about time need dated evidence.
 
-Define acceptance across three independent questions: are the facts correct, can the user perform the intended task, and does the form preserve the requested intent? For metrics, expose unavailable measurements and denominators; do not turn missing observations into zeros.
+Define acceptance across three independent questions: are the facts correct, can the user perform the intended task, and does the form preserve the requested intent? For metrics, expose unavailable measurements and denominators; do not turn missing observations into zeros. Record which checks were not run.
 
 ## 6. Keep evidence and delivery connected
 
@@ -68,7 +68,7 @@ Avoid unsafe repetition to obtain fresher evidence. Reuse valid evidence for an 
 
 ## 7. Make failures legible and gates falsifiable
 
-Classify each failure state as **auto-recover** (transient infrastructure: retry after a grace window) or **needs-human** (policy, credentials, corrupt state). Page whatever stays stuck beyond a bound (for example 30 minutes) and persist failure history outside the component that fails; container logs vanish with the container.
+For every self-managing component (browser slots, background loops, sync jobs), classify each failure state as **auto-recover** (transient infrastructure such as a lost supervisor, a restart or a hang: recover after a short grace window) or **needs-human** (auth, policy, credentials, conflicting edits, corrupt state). Page whatever stays stuck beyond a bound (about 30 minutes), whatever its class. Persist failure history outside the component that fails: container logs vanish with a recreate, and the next investigation needs the timestamps.
 
 An expected, allowlisted failure prints `WARN` and exits 0; a red signal that is usually ignored trains everyone to ignore exit codes. Background loops need a circuit breaker: after N consecutive failures they page instead of failing silently.
 

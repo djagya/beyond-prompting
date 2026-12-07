@@ -2,7 +2,7 @@
 
 **Operational practice from one always-on Docker deployment, not an official Hermes guarantee.** It describes what that deployment runs and checks; where a behaviour belongs to the fork build it runs, the text says "on the fork build used here". On stock upstream, verify each check once on your version.
 
-You already have Hermes running in Docker (see [setup reference](setup-reference.en.md)). This guide covers keeping it healthy for months: what to check, what the alarming symptoms mean, how to upgrade and roll back, and how to keep state, backups and disk under control. Security controls (exposure, secrets, approvals, tool surface) live in [Hardening Hermes Agent](hermes-hardening.md); this guide links there instead of repeating them.
+You already have Hermes running in Docker (see [setup reference](setup-reference.en.md)). This guide covers keeping it healthy for months: what to check, what the alarming symptoms mean, how to upgrade and roll back, and how to keep state, backups and disk under control. Security controls (exposure, secrets, approvals, tool surface) live in [Hardening Hermes Agent](hardening.md); this guide links there instead of repeating them.
 
 Placeholders: `<container>` is the Hermes container name, `<profile>` a profile (`default` for the main one), `<data-dir>` the host directory mounted as `$HERMES_HOME`, `<image>@sha256:<digest>` the pinned image. `hermes …` means the CLI run through your wrapper as the runtime user (`docker exec -u hermes <container> …`), never as root.
 
@@ -41,7 +41,7 @@ exit $(( fails > 0 ))
 | --- | --- |
 | **Daily** (2 min) | Containers Up and not restart-looping (`RunningFor` not resetting); gateway slot up and `/health` answering; no fresh errors in the agent log; provider auth/quota errors; messaging platform connected; background loops (identity publish, notes sync, backup) ran and logged no FATAL; disk below ~80%; supply-chain job not red |
 | **Weekly** (10 min) | Identity drift: runtime received the latest identity commit, publish still landing the agent's edits, working tree on the host clean and in sync with the remote; skills list loads without duplicates, agent-authored skills reach git, frontmatter `name:` matches the directory; `hermes cron list` — paused or erroring jobs and stale last errors (autonomous behaviour stopping is the quietest drift); both `.env` files present with the keys the stack needs; named profiles still carry the pinned safety leaves; root-owned files in `<data-dir>`; `user: "0:0"` and the sandbox security options still in compose; reclaimable images; sidecar pin-drift digest; ignore expiries |
-| **Monthly** (20 min) | The full sweep script: memory files vs their char limits; `SOUL.md` / `ARCHITECTURE.md` size vs the context-file cap and the prompt budget; install-policy trio read back from the live config (see [hardening](hermes-hardening.md)); web backends resolve; every MCP command resolves; config loaded without fallback; messaging secrets resolved this boot; secret-manager budget; OOM kills in the last 24 h; overlay binaries shadowing image binaries; live hotfix receipts; jobs that must stay paused are paused; ports still bound to loopback; backup freshness and last verified database copy; cgroup PIDs/memory headroom; scratch over budget; more than live + N-1 images; runtime ownership; dirty tree. By hand: admin UIs reachable from another private-network device, OS and Docker updates pending, fork branch protection still in place |
+| **Monthly** (20 min) | The full sweep script: memory files vs their char limits; `SOUL.md` / `ARCHITECTURE.md` size vs the context-file cap and the prompt budget; install-policy trio read back from the live config (see [hardening](hardening.md)); web backends resolve; every MCP command resolves; config loaded without fallback; messaging secrets resolved this boot; secret-manager budget; OOM kills in the last 24 h; overlay binaries shadowing image binaries; live hotfix receipts; jobs that must stay paused are paused; ports still bound to loopback; backup freshness and last verified database copy; cgroup PIDs/memory headroom; scratch over budget; more than live + N-1 images; runtime ownership; dirty tree. By hand: admin UIs reachable from another private-network device, OS and Docker updates pending, fork branch protection still in place |
 | **Quarterly** | Restore drill into an isolated target (§6); review approval allowlists and ignore lists |
 
 Run the sweep with all rows. A `--quick` mode that skips rows is a different check; do not record its exit 0 as the monthly sweep.
@@ -143,12 +143,12 @@ The session store (SQLite with WAL and full-text indexes) is the most fragile st
 - **Stage a verified copy.** Copy each database with SQLite's backup API inside the image (a one-shot helper container from the same digest, with an explicit entrypoint so it does not start a second gateway), stage it outside the data bind mount, run `PRAGMA quick_check` on the staged copy, and only then mark it good. Never tag an unverified copy as the good one; a tagged copy once turned out corrupt.
 - **Canary row in the sweep:** last backup age, last verified database copy, and no FATAL in the backup log. A run that hit unreadable files is a WARN, not a pass.
 - **Exclude lists need a test.** Logs, package caches, snapshots, scratch, worktrees and installed dependencies are excluded; credentials, memory, sessions, tokens and the verified database copy are included. A test asserts both lists so a refactor cannot silently drop a path.
-- **Keep the backup repository's password and keys on the host**, not mounted into the agent container, so the agent cannot prune its own backups (controls: [hardening](hermes-hardening.md)). The nightly job prints a prune dry-run only; a real prune is an operator act.
+- **Keep the backup repository's password and keys on the host**, not mounted into the agent container, so the agent cannot prune its own backups (controls: [hardening](hardening.md)). The nightly job prints a prune dry-run only; a real prune is an operator act.
 - **Weekly structural check** of the repository, and a **quarterly drill:** restore a known file and the database into an isolated target (never the live home), open it, and run the acceptance checks. If you cannot, the backup is theatre.
 
 ## 7. Supply chain and fork release discipline
 
-Policy and controls are in [hardening](hermes-hardening.md); the operating loop:
+Policy and controls are in [hardening](hardening.md); the operating loop:
 
 - A **digest pin is a review checkpoint, not a vulnerability feed.** Commit an SBOM (for example Syft or Trivy CycloneDX) per pin, in the same commit as the pin, and rescan the committed SBOMs daily against the current advisory database without pulling images. Advisories for a fresh image often land hours after publish. The deploy refuses a pin that has no SBOM file.
 - **Pins move only through one path:** a bump script → human review of the diff → SBOM → one commit → deploy. No automatic image-update PRs; they would fight the release manifest.
@@ -188,12 +188,7 @@ If you run your own fork image:
 
 ## 10. Failure-state design
 
-For every self-managing component (browser slots, background loops, sync jobs):
-
-- Split failures into **auto-recover** (infrastructure-class: a lost supervisor, a restart, a hang — recover after a short grace window) and **needs-human** (auth, policy, conflicting edits).
-- **Page anything stuck longer than ~30 minutes**, whatever the class.
-- **Persist failure history** outside the container. Logs die with a recreate; the next investigation needs the timestamps.
-- Error text is agent UX: a 403 labelled "permission-blocked" made an agent retry for hours. Say what to do next and when to stop.
+Design the failure states of every self-managing component (browser slots, background loops, sync jobs) as [Operating Loops §7](../practice/operating-loops.en.md#7-make-failures-legible-and-gates-falsifiable) describes, and write its error text as [§2](../practice/operating-loops.en.md#2-check-the-critical-capability-before-dispatch) describes.
 
 Cron and loop rules (scheduling, toolsets, approvals) are in [runtime-automation-governance](../skills/runtime-automation-governance/SKILL.md).
 
@@ -206,4 +201,4 @@ Close every maintenance window, upgrade or incident with the same four steps:
 3. **Write a dated, immutable retrospective** — input, not canon — and fold its durable items into their homes in the same change.
 4. **Sweep for stale docs** that contradict what you just learned.
 
-For the weekly version of this loop over real sessions, see [Weekly Learning Extraction](weekly-learning-extraction.en.md). If a coding agent operates the deployment for you, its rules are in the [coding-agent operator guide](coding-agent-operator.en.md).
+For the weekly version of this loop over real sessions, see [Weekly Learning Extraction](../practice/weekly-learning-extraction.en.md). If a coding agent operates the deployment for you, its rules are in the [coding-agent operator guide](coding-agent-operator.en.md).

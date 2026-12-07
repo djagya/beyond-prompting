@@ -1,6 +1,6 @@
 # Efficient Controllers: Events, State and Prompt Cache
 
-A design method for reducing unnecessary model work without reducing a controller's responsibility for a delegated outcome.
+A design method for reducing unnecessary model work without reducing a [controller's](glossary.en.md#controller) responsibility for a delegated outcome.
 
 **Independent operational synthesis, not official Hermes documentation or a verified deployment recipe.** The architecture and acceptance scenarios below are a proposed engineering contract. They do not establish measured savings or authorize changing a running system.
 
@@ -167,4 +167,4 @@ Quiesce or fence the active owner, retain pending external-effect handles, recon
 
 Keep canonical source, deployed runtime, mutable state and proof artifacts distinct. Do not present a local candidate as a live deployment or a simulation as runtime acceptance.
 
-This method is developed within the same practice described in [Operating Loops](operating-loops.en.md), [Setup Patterns](setup-patterns.en.md) and [Runtime Automation Governance](../skills/runtime-automation-governance/SKILL.md). It adds no authority beyond the owner's explicit mandate.
+This method is developed within the same practice described in [Operating Loops](operating-loops.en.md) and [Runtime Automation Governance](../skills/runtime-automation-governance/SKILL.md). It adds no authority beyond the owner's explicit mandate.

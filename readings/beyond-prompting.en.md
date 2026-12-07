@@ -115,6 +115,8 @@ Use different stores for different kinds of continuity:
 - **session history:** chronology and raw evidence;
 - **runtime state:** cursors, locks, manifests, and receipts.
 
+For a Hermes agent, [Identity, Memory and Context](../hermes/identity-memory-context.en.md#2-where-things-belong) maps each kind of fact to its store, with caps and size guards.
+
 A skill should emerge from real work:
 
 ```text

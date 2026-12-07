@@ -598,7 +598,7 @@ Practices:
 - separate canonical source, deployed copy, mutable state, and evidence;
 - make writes atomic where possible;
 - use idempotency keys for external actions;
-- never automatically repeat an action whose outcome is ambiguous;
+- never automatically repeat an action whose outcome is ambiguous ([Operating Loops §6](../practice/operating-loops.en.md#6-keep-evidence-and-delivery-connected));
 - give deletion authority to a separate, deliberate path;
 - periodically restore into an isolated target and exercise the real acceptance checks.
 

@@ -184,7 +184,7 @@ discover
 
 Useful mechanisms include idempotency keys, stable external identifiers, compare-and-swap, snapshots of prior state, immutable receipts, and independent read-back. AWS’s Builders’ Library explains how idempotent API contracts make retries safe when a network failure leaves the caller uncertain about whether an effect occurred.[4]
 
-These mechanisms make repeated execution safer while keeping uncertainty visible.
+These mechanisms make repeated execution safer while keeping uncertainty visible. The operational rule for a timed-out action is in [Operating Loops §6](../practice/operating-loops.en.md#6-keep-evidence-and-delivery-connected).
 
 ## 7. Gate destructive cleanup on recoverability and authority
 
@@ -239,29 +239,11 @@ For mutable sources, attach the checked version or retrieval date, authority and
 
 A long-running assistant should improve through skills, not through uncontrolled prompt accumulation.
 
-Use the appropriate store:
+Use a separate store for each kind of continuity; the five stores are listed in [Beyond Prompting §7](beyond-prompting.en.md#7-turn-repeated-experience-into-skills).
 
-- memory for compact durable facts;
-- skills for reusable procedures;
-- documents for rich domain knowledge;
-- session history for chronology and raw evidence;
-- runtime state for locks, cursors, manifests, and receipts.
+The always-loaded stores are the scarcest and the least forgiving. Identity, topology, and memory files each have a character cap, and overflow fails quietly: an identity file past its cap loses its middle, and a memory store past its limit keeps loading but refuses every new fact, with nothing louder than a log line; memory is also frozen at session start. Layer accordingly: identity and voice in the persona file, channel and ownership invariants in a compact topology file, only pre-lookup facts in memory, procedures in skills, and rich material in notes. A fact promoted into an always-loaded store displaces another one, so promotion should pass an explicit retention test and every store should be measured against its cap mechanically: identity and topology files before each deploy, which refuses on overflow, and memory in a regular health sweep. The practical layering, size guards, and sync rules are in [Identity, Memory and Context](../hermes/identity-memory-context.en.md).
 
-The always-loaded stores are the scarcest and the least forgiving. Identity, topology, and memory files each have a character cap, and overflow fails quietly: an identity file past its cap loses its middle, and a memory store past its limit keeps loading but refuses every new fact, with nothing louder than a log line; memory is also frozen at session start. Layer accordingly: identity and voice in the persona file, channel and ownership invariants in a compact topology file, only pre-lookup facts in memory, procedures in skills, and rich material in notes. A fact promoted into an always-loaded store displaces another one, so promotion should pass an explicit retention test and every store should be measured against its cap mechanically: identity and topology files before each deploy, which refuses on overflow, and memory in a regular health sweep. The practical layering, size guards, and sync rules are in [Identity, Memory and Context](../guides/identity-memory-context.en.md).
-
-A strong skill-development loop is:
-
-```text
-real task
-→ observed failure modes
-→ successful procedure
-→ reusable skill
-→ fresh-context test
-→ later correction
-→ skill update
-```
-
-The skill should preserve the method’s essence rather than every historical incident. Its description must explain when to load it. Its verification should reflect the real outcome. If later work exposes a missing step or false assumption, patch the skill instead of merely remembering the embarrassment.
+A skill grows through the loop in [Beyond Prompting §7](beyond-prompting.en.md#7-turn-repeated-experience-into-skills), from a real task to a tested and later corrected procedure. The skill should preserve the method’s essence rather than every historical incident. Its description must explain when to load it. Its verification should reflect the real outcome. If later work exposes a missing step or false assumption, patch the skill instead of merely remembering the embarrassment.
 
 Hermes documents skills as progressively disclosed procedural packages.[8] Anthropic’s authoring guidance similarly emphasizes concise triggering descriptions, supporting resources loaded on demand, appropriate degrees of freedom, and iterative testing.[9]
 

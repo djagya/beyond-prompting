@@ -1,0 +1,45 @@
+# Changelog
+
+Notable changes to this collection, newest first. Each entry says what changed and what was checked. Git history has the full detail.
+
+## 2026-12-07
+
+- **Restructure.** Guides are split into portable practice ([`practice/`](practice/)) and a Hermes section ([`hermes/`](hermes/)). The README is now a front door with one catalogue and has a Russian twin. A [glossary](practice/glossary.en.md) defines the working terms. Rules that were repeated in several files now have one home each. The setup-patterns hub was folded into Operating Loops and removed. Validation history moved from prose into this changelog.
+- **Licenses.** Prose is under CC BY 4.0 ([LICENSE](LICENSE)); scripts, skills and templates are under MIT ([LICENSE-CODE](LICENSE-CODE)).
+- **Contributor docs and CI.** Added [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). CI runs the validator and a whitespace check on every pull request and push to `main`. The validator also checks `#anchors` in relative links.
+- **Russian fixes.** Wording in the Russian twins was corrected against the English text.
+- **Skill sync.** All nine skills were synced with the versions the reference deployment and Claude Code run, and share one frontmatter shape.
+
+Moved paths (GitHub does not redirect old links):
+
+| Old path | New path |
+|---|---|
+| `guides/agent-start.*`, `operating-loops.*`, `efficient-controllers.*`, `reviewing-other-repos.*`, `weekly-learning-extraction.*` | `practice/<same name>` |
+| `guides/hermes-hardening.md` | `hermes/hardening.md` |
+| `guides/hermes-fork.*` | `hermes/fork.*` |
+| `guides/setup-reference.*`, `operations.*`, `identity-memory-context.*`, `coding-agent-operator.*`, `local-speech-to-text.*` | `hermes/<same name>` |
+| `guides/setup-patterns.*` | folded into `practice/operating-loops.*` |
+| `guides/validation.md` | `VALIDATION.md` |
+
+## 2026-11-20
+
+Re-check against the fork's release branch and current upstream `main`. Retired settings, changed defaults, the web UI's retirement, the upgrade runbook mechanics and the fork comparison were updated. The plain-language fork guide was added, and portable lessons were added on alerts, heartbeats, recurring findings, speech-to-text fallback, code run as root and payment evidence. No live runtime test was run.
+
+## 2026-10 (later)
+
+- Added the efficient controllers guide (2026-10-17), the local speech-to-text guide (2026-10-18), the guide and skill for reviewing other people's repositories (2026-10-24) and the simplify-system skill (2026-10-29).
+
+## 2026-10-02
+
+- **Second review pass.** Re-checked backend approval scope, image-owned updates, `browser.restrict_evaluate` / `browser_exec` and lifecycle-canary isolation against cached official Security, Docker and Browser pages and local CLI help. No live retrieval or runtime test.
+- **Field lessons.** Folded operational lessons from a private deployment's maintenance docs, retrospectives and operator sessions into the hardening guide and the new setup, operations, identity and coding-agent guides and skills. Incidents were generalized and private identifiers removed.
+- **Sync to the reference deployment.** Re-aligned those texts with the reference deployment's canonical docs, configuration, deploy scripts and health checks, and dropped the earlier "documented vs observed" framing. The hardening baseline was compared key by key with that deployment's tracked configuration and its deploy-time policy assertion. Where the cached official documentation disagreed (for example the multiplexed gateway, or a managed config seed that is not a lock on the fork build), the reference behaviour is stated. No live runtime test.
+
+## 2026-10-01
+
+- **Maintenance pass.** Read all tracked files. The main research theses were kept. The Gao token-cost statement was made qualitative because its prose ranges do not describe every row of its own Table 3. Selected official documentation and native CLI help were checked; local fork help is not upstream installation proof.
+- Added weekly learning extraction, setup patterns and the portable agent entry guide. The validator now rejects incomplete skill frontmatter.
+
+## 2026-08
+
+- First publication: the Beyond Prompting reading, the hardening guide and skill (2026-08-27), and the single-agent delegation reading (2026-08-28).

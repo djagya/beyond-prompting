@@ -12,7 +12,7 @@ metadata:
 
 # Weekly Learning Extraction
 
-Human guides: [English](https://github.com/djagya/beyond-prompting/blob/main/guides/weekly-learning-extraction.en.md) and [Russian](https://github.com/djagya/beyond-prompting/blob/main/guides/weekly-learning-extraction.ru.md). Human guides are optional rationale; this procedure is self-contained when installed alone.
+Human guides: [English](https://github.com/djagya/beyond-prompting/blob/main/practice/weekly-learning-extraction.en.md) and [Russian](https://github.com/djagya/beyond-prompting/blob/main/practice/weekly-learning-extraction.ru.md). Human guides are optional rationale; this procedure is self-contained when installed alone.
 
 ## Authority and modes
 

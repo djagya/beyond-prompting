@@ -180,7 +180,7 @@ Failure → symptom → fix:
 
 ## 8. Propagating a correction to every owner
 
-A correction ("we no longer use X", "that channel is private") usually lives in several owners at once: SOUL, ARCHITECTURE, a skill, a memory entry, a cron prompt, a notes page. Fix all active owners, replace the superseded text rather than appending "except…", and verify each one. Leave historical evidence alone. Full contract: [Operating Loops §4](operating-loops.en.md#4-propagate-corrections-to-every-active-owner).
+A correction ("we no longer use X", "that channel is private") usually lives in several owners at once: SOUL, ARCHITECTURE, a skill, a memory entry, a cron prompt, a notes page. Fix all active owners, replace the superseded text rather than appending "except…", and verify each one. Leave historical evidence alone. Full contract: [Operating Loops §4](../practice/operating-loops.en.md#4-propagate-corrections-to-every-active-owner).
 
 ## 9. Telling the agent about operator changes
 
@@ -202,8 +202,8 @@ When you change something the agent owns or tracks (a skill it maintains, a task
 - **They write their own SOUL** — or the agent drafts it from a conversation with them and they approve it. Your agent's voice is tuned to you.
 - **Never copy your memory, USER profile, notes or personal skills.** Start memory empty; it fills from their corrections.
 - Ship only genuinely generic skills (governance, hygiene, runtime debugging). Personal skills go in a private overlay, if anywhere.
-- Set the policy trio on day one — `skills.write_approval: true`, `memory.write_approval: false`, `approvals.cron_mode: deny` (cron cannot self-approve dangerous commands) — in every profile, and assert it on every deploy ([setup reference §8](setup-reference.en.md#8-initial-config-baseline)).
+- Set the policy trio on day one — `skills.write_approval: true`, `memory.write_approval: false`, `approvals.cron_mode: deny` (cron cannot self-approve dangerous commands) — in every profile as the baseline, and assert it on every deploy. A home may run `cron_mode: approve` only as a recorded owner decision, as the reference deployment's default home does ([setup reference §8](setup-reference.en.md#8-initial-config-baseline)).
 - Give their agent its own data directory and profile. One gateway per data directory.
 - Add the size guard (§4) and the hijack shield (§5) before the first real session.
 
-Related: [setup patterns](setup-patterns.en.md), [hardening guide](hermes-hardening.md), [Principles §9](../readings/principles-from-hermes-in-practice.en.md#9-convert-experience-into-procedural-competence).
+Related: [Operating Loops](../practice/operating-loops.en.md), [hardening guide](hardening.md), [Principles §9](../readings/principles-from-hermes-in-practice.en.md#9-convert-experience-into-procedural-competence).

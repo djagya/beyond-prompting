@@ -167,4 +167,4 @@ change set with acceptance checks and rollback (previous digest or
 revision). Do not install, update, restart or switch builds.
 ```
 
-See also [Setup Patterns Worth Reusing](setup-patterns.en.md), [Reference Setup](setup-reference.en.md) and [Operations](operations.en.md).
+See also [Reference Setup](setup-reference.en.md) and [Operations](operations.en.md).

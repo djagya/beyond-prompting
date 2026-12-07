@@ -18,7 +18,7 @@ Rules that follow from this:
 
 - **Neither edits behind the other's back.** The coding agent does not rewrite Hermes' memory or skills on the host to "fix" behaviour; it asks Hermes to do it, or changes the git-owned source and deploys. Hermes does not edit the ops repo's scripts; its self-edits come back through the publish path you built for them (see [Identity, Memory and Context](identity-memory-context.en.md)).
 - **Coordinate through durable channels.** A fix that belongs to another session goes to that session. A shared branch gets a heads-up before you push to it. If Hermes publishes into the same repo, tell it to rebase rather than resolving its conflict yourself.
-- **Hermes is a user of your work.** Error messages, skills and scripts you ship are read by an agent. Write them for that reader ([Operating Loops §2](operating-loops.en.md#2-check-the-critical-capability-before-dispatch)).
+- **Hermes is a user of your work.** Error messages, skills and scripts you ship are read by an agent. Write them for that reader ([Operating Loops §2](../practice/operating-loops.en.md#2-check-the-critical-capability-before-dispatch)).
 
 ## 2. The checkout is a dev clone, not the runtime
 
@@ -194,7 +194,7 @@ A maintenance window is not done when the deploy is green. Before closing it:
 - Write a short dated retrospective (what bit, what was fixed, what was left), immutable after the session, and fold its durable items into canon in the same commit.
 - Sweep for docs the change made stale.
 
-The weekly version of this loop is [Weekly Learning Extraction](weekly-learning-extraction.en.md); the health-check side is in [Operations](operations.en.md).
+The weekly version of this loop is [Weekly Learning Extraction](../practice/weekly-learning-extraction.en.md); the health-check side is in [Operations](operations.en.md).
 
 ## Session contract (paste into your coding agent)
 
