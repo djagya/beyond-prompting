@@ -15,7 +15,7 @@ Each section starts with **Applies when**: always, or one or more of the surface
 
 | Surface | Present when |
 | --- | --- |
-| Agent shell | Terminal, code-execution, `browser_exec` or file-write (`write_file`, `patch`) tools are enabled in any profile. |
+| Agent shell | Terminal, code-execution, `browser_exec` or file-write (`write_file`, `patch`) tools are enabled in any profile, or an MCP server or plugin offers command execution or file writes. |
 | Gateway | A gateway is configured or installed as a service, or any messaging platform, API server or webhook is configured, running or not. |
 | Listener | Any dashboard, API, CDP, webhook, metrics or noVNC surface is enabled, or a port is published for one, whatever the bind (loopback behind a proxy or tunnel counts). |
 | Scheduler | The `cronjob` tool or the scheduler is enabled, jobs exist, or the Agent shell or Gateway surface is present (the shell can run `hermes cron create`; chat users can run `/cron`). |
