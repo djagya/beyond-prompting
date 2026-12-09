@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Hermes Agent, the target's own CLI and filesystem evidence; official Hermes documentation is a secondary reference.
 metadata:
   author: Danil and Sera
-  version: "0.3.1"
+  version: "0.4.0"
   category: security
   tags: hermes, security, hardening, deployment, audit
 ---
@@ -176,14 +176,16 @@ Remove one edge where possible. A profile that browses hostile content should no
 
 Load [`references/control-checklist.md`](references/control-checklist.md).
 
-For every applicable control record:
+For every control whose "Applies when" condition holds or cannot be read, record:
 
 - `pass`;
 - `partial`;
 - `fail`;
-- `not_applicable` with rationale;
+- `not_applicable` with the cited fact that rules it out;
 - `needs_decision`;
 - `unsupported` for the current platform/version.
+
+A fact you cannot read is never `not_applicable`; the rule is in [When a control applies](references/control-checklist.md#when-a-control-applies).
 
 Use **Claim → Argument → Evidence**. Distinguish observed fact, inference, recommendation, and taste.
 
