@@ -208,12 +208,10 @@ The weekly version of this loop is [Weekly Learning Extraction](../practice/week
 
 ## 14. Keep changes small and tested
 
-- **Take the smallest design that solves the real problem.** Before adding a mechanism, flag, file or layer, check whether changing or deleting existing code does the job. When a new mechanism replaces old ones, delete the old ones in the same change. When the same kind of bug comes back, fix the cause or simplify the design; don't stack another guard, retry or special case. The [simplify-system](../skills/simplify-system/SKILL.md) skill is the review procedure. Every build report says what it removed and the net line count.
-- **Test each rule where it lives.** Unit tests sit next to the parser, reader or decision function that owns the rule, with named cases. An outside call (an API, a database, a file) is tested at its connector: an answer, an error, a slow answer and a hang. Keep integration tests few and fast, one per plausible path.
-- **A bug gets a named test** on the unit that owns the rule it broke. A new test counts only after it has failed once on the code before the fix.
-- **No real timers in tests.** Inject the clock or use a zero timeout, unless the test is about real time itself.
-- **After fixing a job, run it once on the real host.** Green tests on the fix are not enough. Every new cron or check gets a last-ran heartbeat that something else reads, and must be seen going red on the broken state before you trust it.
-- **Before removing a job, cron or file,** search every repo for readers of its name and output.
+The portable rules for small changes, tests, gates and reviews have one home: [Tests, Gates and Reviews](../practice/tests-gates-and-reviews.en.md). They cover the smallest design, tests where the rule lives, a named test per bug, no real timers, running a fixed job once on the real host with a heartbeat, and searching for readers before you remove a job. Two parts are specific to Hermes:
+
+- **"The real host" is the runtime box, never this dev checkout** (see §2). Run a fixed Hermes job there once, then read the result back.
+- **Host jobs follow the heartbeat rule in [Operations](operations.en.md).** Every new job the coding agent creates gets a last-ran stamp, and the daily check must turn red when the stamp is missing or stale.
 
 ## 15. Hand work over in one file
 
