@@ -5,32 +5,21 @@ Use this checklist as an assessment surface, not as a script. For every control 
 - `pass` — current evidence demonstrates the control;
 - `partial` — present but incomplete or unverified;
 - `fail` — applicable and absent or ineffective;
-- `not_applicable` — the section's surfaces, or the one object the control names, were read on the target and are absent (see below);
+- `not_applicable` — the condition for section G, or the one object the control names, was read on the target and is absent (see below);
 - `needs_decision` — owner choice required, or that fact cannot be read (see below);
 - `unsupported` — the current Hermes/platform version cannot provide it.
 
 ## When a control applies
 
-Each section starts with **Applies when**: always, or one or more of the surfaces below. A section applies when any surface it names is present, and then every control in it is assessed. Three controls name the one config object they are about (HRD-027, HRD-034, HRD-053); that part applies when the object is configured.
+Every control applies, with two exceptions. Section G applies when jobs can run: the `cronjob` tool or the scheduler is enabled, jobs exist, a gateway, messaging platform, API server or webhook is configured (running or not), or the agent can run commands or write files (terminal, code-execution, `browser_exec` or file-write tools, or an MCP server or plugin that offers them), because the shell can run `hermes cron create` and chat users can run `/cron`. Three controls name the one config object they are about (HRD-027, HRD-034, HRD-053); that part applies when the object is configured. Count what is configured or enabled, not only what is running or bound now.
 
-| Surface | Present when |
-| --- | --- |
-| Agent shell | Terminal, code-execution, `browser_exec` or file-write (`write_file`, `patch`) tools are enabled in any profile, or an MCP server or plugin offers command execution or file writes. |
-| Gateway | A gateway is configured or installed as a service, or any messaging platform, API server or webhook is configured, running or not. |
-| Listener | Any dashboard, API, CDP, webhook, metrics or noVNC surface is enabled, or a port is published for one, whatever the bind (loopback behind a proxy or tunnel counts). |
-| Scheduler | The `cronjob` tool or the scheduler is enabled, jobs exist, or the Agent shell or Gateway surface is present (the shell can run `hermes cron create`; chat users can run `/cron`). |
-| MCP and extensions | MCP servers, plugins or shell hooks are configured. |
-| Browser | A browser tool or backend is enabled. |
-
-A surface the agent shell can reach (memory and skill files, the job list, credential files in the shared home) counts as present whenever the agent shell is present. Within a section that applies, a control whose risk is absent on the target, for example because the surface it guards is absent by the definitions above, is `pass` with that reason cited, not `not_applicable`.
+A control whose risk is absent on the target is `pass` with the reason cited, not `not_applicable`.
 
 `not_applicable` needs the fact that rules the control out, read on the target and cited in the evidence. When the assessor cannot read that fact (no access, ambiguous output, outside the mandate), the control is `needs_decision`, and the evidence says what could not be read and why. It is never `not_applicable`. "No sign of it" is not a reading: look in the place the fact lives, or say you did not.
 
 Never record secret values. Evidence should identify the command, source, timestamp, and decision-relevant result.
 
 ## A. Target and recovery
-
-Applies when: always.
 
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
@@ -44,8 +33,6 @@ Applies when: always.
 
 ## B. Identity and isolation
 
-Applies when: always.
-
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
 | HRD-010 | Gateway/service does not run as root. | Effective UID of every Hermes service process from host/runtime (an image entrypoint may start as root to remap UID, then drop); CLI access goes through a wrapper that runs as the runtime user, because a plain `docker exec` lands as root; no root-owned files in the data home. |
@@ -57,8 +44,6 @@ Applies when: always.
 | HRD-016 | Profile policy is stamped per profile and gateway topology is deliberate. | Effective policy per named profile (sparse profiles inherit `true` built-in defaults for `cron.catch_up_missed`, `gateway.auto_multiplex_migration` and `browser.auto_local_for_private_urls`); multiplexed gateway accepted as one crash domain, or `gateway.standalone: true` where a profile needs its own; no sidecar starting a second gateway on the same data. |
 
 ## C. Secrets and data
-
-Applies when: always.
 
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
@@ -72,8 +57,6 @@ Applies when: always.
 | HRD-027 | When an external secret manager is configured, its budget, caching and failure fallback are designed. Backup credentials are not mounted into the agent. | Cache TTL of hours in every home, grouped reads with one shared backoff marker, last-good values kept on a throttled re-pull, cache-only mode for agent shells where the build supports it, budget health row, restarts/upgrades refused while the budget is spent; mount inventory. |
 
 ## D. Tools, approvals, and write boundaries
-
-Applies when: always.
 
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
@@ -90,8 +73,6 @@ Applies when: always.
 
 ## E. Network and gateway
 
-Applies when: always.
-
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
 | HRD-040 | Private URL access is disabled unless explicitly required. | `security.allow_private_urls`, `browser.allow_private_urls` and `browser.auto_local_for_private_urls` explicitly `false` in every home (a missing leaf inherits `true` for the local fallback) plus deny/allow probes. |
@@ -104,8 +85,6 @@ Applies when: always.
 | HRD-047 | Dashboard, API, and webhook authentication, CORS/signature, replay, source, and rate-limit controls match exposure. | Unauthenticated rejection, exact-origin/signature tests, replay/rate-limit canaries. |
 
 ## F. MCP, plugins, skills, and supply chain
-
-Applies when: always.
 
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
@@ -122,7 +101,7 @@ Applies when: always.
 
 ## G. Automation and state
 
-Applies when: Scheduler.
+Applies when: jobs can run (see [When a control applies](#when-a-control-applies)).
 
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
@@ -134,8 +113,6 @@ Applies when: Scheduler.
 | HRD-065 | Execution history is monitored and failures reach an owner. | Recent `hermes cron runs`; end-to-end alert test to the real destination; circuit breaker on background loops; `cron.catch_up_missed` decided per home; jobs paused on purpose still paused. |
 
 ## H. Verification and maintenance
-
-Applies when: always.
 
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
