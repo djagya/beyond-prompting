@@ -185,7 +185,7 @@ For every control, record:
 - `needs_decision`;
 - `unsupported` for the current platform/version.
 
-A fact you cannot read is never `not_applicable`; the rule is in [When a control applies](references/control-checklist.md#when-a-control-applies).
+A fact you cannot read is never `pass` or `not_applicable`; the rule is in [When a control applies](references/control-checklist.md#when-a-control-applies).
 
 Use **Claim → Argument → Evidence**. Distinguish observed fact, inference, recommendation, and taste.
 

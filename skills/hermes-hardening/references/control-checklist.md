@@ -5,17 +5,17 @@ Use this checklist as an assessment surface, not as a script. For every control 
 - `pass` — current evidence demonstrates the control;
 - `partial` — present but incomplete or unverified;
 - `fail` — applicable and absent or ineffective;
-- `not_applicable` — the condition for section G, or the one object the control names, was read on the target and is absent (see below);
+- `not_applicable` — only for section G, when its condition was read on the target and is false (see below);
 - `needs_decision` — owner choice required, or that fact cannot be read (see below);
 - `unsupported` — the current Hermes/platform version cannot provide it.
 
 ## When a control applies
 
-Every control applies, with two exceptions. Section G applies when jobs can run: the `cronjob` tool or the scheduler is enabled, jobs exist, a gateway, messaging platform, API server or webhook is configured (running or not), or the agent can run commands or write files (terminal, code-execution, `browser_exec` or file-write tools, or an MCP server or plugin that offers them), because the shell can run `hermes cron create` and chat users can run `/cron`. Three controls name the one config object they are about (HRD-027, HRD-034, HRD-053); that part applies when the object is configured. Count what is configured or enabled, not only what is running or bound now.
+Every control applies, except section G. Section G applies when jobs can run: the `cronjob` tool or the scheduler is enabled, jobs exist, a gateway, messaging platform, API server or webhook is configured (running or not), or the agent can run commands or write files (terminal, code-execution, `browser_exec` or file-write tools, or an MCP server or plugin that offers them), because the shell can run `hermes cron create` and chat users can run `/cron`. Count what is configured or enabled, not only what is running or bound now.
 
-A control whose risk is absent on the target is `pass` with the reason cited, not `not_applicable`.
+A control whose risk is read as absent on the target (for example, no remote MCP server is configured, so HRD-053 has nothing to check) is `pass` with that reading cited, not `not_applicable`.
 
-`not_applicable` needs the fact that rules the control out, read on the target and cited in the evidence. When the assessor cannot read that fact (no access, ambiguous output, outside the mandate), the control is `needs_decision`, and the evidence says what could not be read and why. It is never `not_applicable`. "No sign of it" is not a reading: look in the place the fact lives, or say you did not.
+Both routes need the fact, read on the target and cited in the evidence: the one that rules section G out, or the one that shows the risk is absent. When the assessor cannot read that fact (no access, ambiguous output, outside the mandate, such as a second Hermes home the mandate does not cover), the control is `needs_decision`, and the evidence says what could not be read and why. It is never `pass` or `not_applicable`. "No sign of it" is not a reading: look in the place the fact lives, or say you did not.
 
 Never record secret values. Evidence should identify the command, source, timestamp, and decision-relevant result.
 
@@ -48,7 +48,7 @@ Never record secret values. Evidence should identify the command, source, timest
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
 | HRD-020 | Secret redaction is enabled. | `hermes config get security.redact_secrets`. |
-| HRD-021 | Credentials are per-purpose, scoped, revocable, and not stored in public/config prose. | Provider-side scope metadata; repository/history scan. A narrow-looking remote root or folder listing does not prove scoped access: check the provider console and test an out-of-scope denial. A credential issued for one bounded task is revoked when the dependent outcome is confirmed complete (not at first use, not past the agreed lifetime), and local copies made for it are destroyed right after use. |
+| HRD-021 | Credentials are per-purpose, scoped, revocable, and not stored in public/config prose. | Provider-side scope metadata; repository/history scan. A narrow-looking remote root or folder listing does not prove scoped access: check the provider console and test an out-of-scope denial. A credential issued for one bounded task is revoked when the dependent outcome is confirmed complete, or earlier when the owner orders it (not at first use, not past the agreed lifetime), and local copies made for it are destroyed right after use. |
 | HRD-022 | The agent-accessible secret store excludes unrelated personal/client/admin secrets. | Secret inventory names/counts only. A store dedicated to the agent still fails if it mixes agent credentials with personal, financial or admin items. |
 | HRD-023 | PII redaction/retention are decided for shared gateways. | Config and documented decision. |
 | HRD-024 | Offboarding removes credentials, pairing, service identities, and retained data. | Tested checklist or completed offboarding evidence. |
