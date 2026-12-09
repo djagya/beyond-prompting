@@ -176,7 +176,7 @@ Remove one edge where possible. A profile that browses hostile content should no
 
 Load [`references/control-checklist.md`](references/control-checklist.md).
 
-For every control whose "Applies when" condition holds or cannot be read, record:
+For every control, record:
 
 - `pass`;
 - `partial`;
