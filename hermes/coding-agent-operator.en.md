@@ -211,7 +211,7 @@ The weekly version of this loop is [Weekly Learning Extraction](../practice/week
 The portable rules for small changes, tests, gates and reviews have one home: [Tests, Gates and Reviews](../practice/tests-gates-and-reviews.en.md). They cover the smallest design, tests where the rule lives, a named test per bug, no real timers, running a fixed job once on the real host with a heartbeat, and searching for readers before you remove a job. Two parts are specific to Hermes:
 
 - **"The real host" is the runtime box, never this dev checkout** (see §2). Run a fixed Hermes job there once, then read the result back.
-- **Host jobs follow the heartbeat rule in [Operations](operations.en.md).** Every new job the coding agent creates writes a last-ran stamp as the last step of a successful run, something outside the job reads it ([heartbeat proves the work, not the loop](../skills/runtime-automation-governance/SKILL.md#7-give-every-background-loop-a-circuit-breaker)), and the daily check must turn red when the stamp is missing or stale. Confirm it goes red on the broken state before you trust it.
+- **Host jobs follow the heartbeat rule in [Operations](operations.en.md#9-alerts).** The portable rule is in [Tests, Gates and Reviews §6](../practice/tests-gates-and-reviews.en.md#6-keep-changes-small-and-tested).
 
 ## 15. Hand work over in one file
 

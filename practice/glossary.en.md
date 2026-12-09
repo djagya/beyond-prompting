@@ -36,7 +36,7 @@ The one agent that owns a task's outcome. It plans, integrates, keeps outside au
 
 ## Done-when list
 
-Three to six lines written before the first review round: the named cases, plus the hard limits that bound the rest. A finding blocks only if the change is reachably worse than the base beyond that list. See [Tests, Gates and Reviews §1](tests-gates-and-reviews.en.md#1-give-review-rounds-a-finish-line).
+Three to six lines written before the first review round: the named cases, plus the hard limits that bound the rest. A finding blocks only if the change breaks that list or is reachably worse than the base. See [Tests, Gates and Reviews §1](tests-gates-and-reviews.en.md#1-give-review-rounds-a-finish-line).
 
 ## Fix check
 

@@ -6,7 +6,7 @@ This page is for people who run AI agents that build, test and review code, and 
 
 ## 1. Give review rounds a finish line
 
-**Write a short done-when list and a round budget before round 1, and let a finding block only when the change is reachably worse than the base.**
+**Write a short done-when list and a round budget before round 1, and let a finding block only when the change breaks the done-when list or is reachably worse than the base.**
 
 Why:
 
@@ -21,7 +21,7 @@ How:
 1. Before round 1, write 3 to 6 lines: the named cases, and the hard limits that bound the rest (a fee cap, a switch that is off, a price gate). Set a round budget: 8, or 12 for the riskiest work. Put the list in every review brief; a pointer to a notes file is not enough.
 2. Ask reviewers one question: does this break the done-when list, or make anything reachably worse than the base? Never ask an open "can any ...".
 3. Rate a finding Medium or higher only when you can name how it happens: your own code produces that state, a specific outside input causes it, or a crash or restart leaves it behind. If nothing can reach the state, it is Low.
-4. Sort every Medium or worse in writing, one line each, against the list and the base. Run the case on the base first. A gap the base also has does not block; log it as a follow-up.
+4. Sort every Medium or worse in writing, one line each, against the list and the base. Run the case on the base first. A gap the base also has does not block, unless the done-when list names it; log it as a follow-up.
 5. The second time a finding class returns (the same mechanism or invariant, not just the same broad topic), stop fixing case by case. Ask a fresh reviewer who gets only the goal, the done-when list and the owner's decisions, with no lane history. It answers one of three: **keep** (build one mechanism, or tests of the class where the rule lives), **change** (one redesign that deletes the second copy), or **split** (merge what passed a full review; the rest becomes the next lane).
 6. Past the budget, carry on only while each final review finds fewer blocking findings than the one before. At twice the budget, stop fixing: a fresh simplify review decides what to keep and what to cut. Merge the last head that passed a full final review and still meets the list. The rest continues as its own lane.
 7. A reviewer's "simpler fix" that deletes a filter or a guard is a behaviour change. Ask what else the filtered value carries, and pin each such rule with a named test. One such suggestion removed a fail-closed rule; the next round's reviewer found it with a probe.
@@ -67,8 +67,8 @@ How:
 2. **Check rows.** At least one check is registered, and every row is `pass` or `skipping`. A skipped required check is never green for the head you are about to merge. A skip is acceptable only while the PR is still a draft; after you mark it ready, wait for a run on that head (the workflow needs the `ready_for_review` trigger, see [CI discipline](../hermes/coding-agent-operator.en.md#4-ci-discipline), item 5). "No checks reported", or a non-zero exit from the watch, means not green. After you open a PR, wait in a bounded loop until rows exist.
 3. **Fresh result.** Delete any old result or exit file as the first step. The waiter checks that the result file is newer than the run start and that the log names this commit.
 4. **Pinned commit and tree.** Record the commit and `git status --porcelain` at the start. Refuse a green if either differs at the end. Pin the merge to the head, after the checks are read.
-5. **Same steps as CI.** The local gate runs every step of CI's test job, such as lint and type checks, not only the tests. Best, CI calls the same script, so there is one list. A gate that was green on tests while CI's lint failed cost another full run after three reviews.
-6. **A negative control.** Run the gate once on a known-bad head and see it fail. Redirect output to a log and test the exit status on its own line; the reason is in [CI discipline](../hermes/coding-agent-operator.en.md#4-ci-discipline), item 3.
+5. **Same steps as CI.** Run every step of CI's test job, not only the tests ([CI discipline](../hermes/coding-agent-operator.en.md#4-ci-discipline), item 2). Best, CI calls the same script, so there is one list.
+6. **A negative control.** Run the gate once on a known-bad head and see it fail ([Operating Loops §7](operating-loops.en.md#7-make-failures-legible-and-gates-falsifiable); [CI discipline](../hermes/coding-agent-operator.en.md#4-ci-discipline), item 3).
 
 ## 4. Fence tests from live and shared state
 
@@ -114,7 +114,7 @@ How:
 
 **Take the smallest design that solves the real problem, and test each rule where it lives.**
 
-- **Smallest design.** Before adding a mechanism, flag, file or layer, check whether changing or deleting existing code does the job. When a new mechanism replaces old ones, delete the old ones in the same change. When the same kind of bug comes back, fix the cause or simplify the design; don't stack another guard, retry or special case. The [simplify-system](../skills/simplify-system/SKILL.md) skill is the review procedure. Every build report says what it removed and the net line count.
+- **Smallest design.** Before adding a mechanism, flag, file or layer, check whether changing or deleting existing code does the job. When a new mechanism replaces old ones, delete the old ones in the same change. When the same kind of bug comes back, see §1, item 5. The [simplify-system](../skills/simplify-system/SKILL.md) skill is the review procedure. Every build report says what it removed and the net line count.
 - **Test each rule where it lives.** Unit tests sit next to the parser, reader or decision function that owns the rule, with named cases. Test an outside call (an API, a database, a file) at its connector: an answer, an error, a slow answer and a hang. Keep integration tests few and fast, one per plausible path.
 - **A bug gets a named test** on the unit that owns the rule it broke. A new test counts only after it has failed once on the code before the fix.
 - **No real timers in tests.** Inject the clock or use a zero timeout, unless the test is about real time itself.
