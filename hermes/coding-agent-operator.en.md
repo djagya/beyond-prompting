@@ -154,7 +154,7 @@ Running:   <item> — what it waits on, how you will know
 Done:      <item> — evidence (commit, run, check output, read-back)
 ```
 
-Carry the *Needs you* list forward in every update until each item is cleared. A decision request buried in prose is a decision nobody makes. A *Done* item that changed a running system names its read-back, not just its merge.
+Carry the *Needs you* list forward in every update until each item is cleared. A decision request buried in prose is a decision nobody makes. A *Done* item that changed a running system names its read-back, not just its merge. Before you send it, re-check each line as a claim with its source and the last step it reached ([Operating Loops §6](../practice/operating-loops.en.md#6-keep-evidence-and-delivery-connected)).
 
 ## 9. Batch restarts; fix what the user sees
 
