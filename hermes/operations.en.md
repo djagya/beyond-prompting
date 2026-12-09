@@ -184,7 +184,7 @@ If you run your own fork image:
 - **Every scheduled job leaves a heartbeat that something else reads.** A stopped cron looks the same as one with nothing to report. Each host job writes a stamp that proves the work, not the loop ([the rule](../skills/runtime-automation-governance/SKILL.md#7-give-every-background-loop-a-circuit-breaker)), and the daily check turns red on a missing or stale one. Let the daily check also flag a failed backup receipt. Let an external uptime monitor and the host check watch each other.
 - **Test the alert path end to end.** An alert failed with "chat not found" for days.
 - **A lost page is not green.** If sending the alert fails, the job keeps its failing exit code, and an otherwise clean run exits non-zero too.
-- **Ignores expire.** An ignore without an expiry is a permanent blind spot. An acknowledgement is bounded the same way and covers only its own failure ([the rule](../skills/runtime-automation-governance/SKILL.md#8-prove-the-alert-path-end-to-end)).
+- **Ignores expire.** An ignore without an expiry is a permanent blind spot. An acknowledgement either expires or names an owner with a fix, and covers only its own failure ([the rule](../skills/runtime-automation-governance/SKILL.md#8-prove-the-alert-path-end-to-end)).
 
 ## 10. Failure-state design
 
