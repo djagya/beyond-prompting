@@ -5,7 +5,7 @@ license: MIT
 compatibility: Written against recent Hermes Agent cron, hooks and plugins in a Docker install with an s6-style supervisor; items specific to the fork build used here are marked. Scheduler details move between releases — verify on your build (scheduler source and CLI help) before relying on a default.
 metadata:
   author: Danil
-  version: "0.3.0"
+  version: "0.3.1"
   category: operations
   tags: hermes, cron, automation, scheduler, hooks, plugins, governance
 ---
