@@ -11,7 +11,7 @@ This page is for people who run AI agents that build, test and review code, and 
 Why:
 
 - In one measured stretch, six of 37 lanes (a lane is one piece of work from build through review to fix) held 155 of 277 review rounds. The longest ran 39. Each round a reviewer found one more narrow case, the builder patched that path, and the next round found its neighbour. 59 review files marked their own findings as unreachable on the live host. Those findings still drove "fix first" rounds.
-- A later study of six lanes (82 rounds) put about 30 of them down to one cause: no finish line. Open questions ("can any ...") let each round's reviewers widen the threat model. Checkpoints at round 5 were written faithfully and never changed course. All 9 posts at round 10 defaulted to one more round.
+- A later study of six lanes (82 rounds) put about 30 of them down to one cause: no finish line. Open questions ("can any ...") let each round's reviewers widen the threat model. Checkpoints at round 5 were written faithfully and never changed course. All 9 progress reports to the owner at round 10 or later chose one more round.
 - A guard lane had a budget of 8 rounds and merged at round 37. One final review's two blocking findings said "the base refuses this shape, the change allows it". Nobody had run the base. When a builder did, the base allowed both shapes. The final then had 0 blocking findings.
 - What closed a class was deleting a second copy of state or a moment in time, not another generator. One lane built a new test generator in each of five rounds and the class returned each time. It stopped when the next round deleted the wait. A free-text heuristic that nobody had asked for cost two final reviews; an approach review said delete it (net -43 lines) and the next final was clean. A fresh reviewer who got only the goal and the constraints said a nine-round, 8,400-line lane had the wrong approach in about six minutes.
 - An outside controlled study of multi-turn language-model review (30 artifacts, 150 injected errors) found 62% more false positives and precision falling from 0.30 to 0.20 in later rounds ([arXiv 2603.16244](https://arxiv.org/abs/2603.16244)). It tested reviewer and author question-and-answer, not fix rounds, so read it as a hint, not as proof.
@@ -20,7 +20,7 @@ How:
 
 1. Before round 1, write 3 to 6 lines: the named cases, and the hard limits that bound the rest (a fee cap, a switch that is off, a price gate). Set a round budget: 8, or 12 for the riskiest work. Put the list in every review brief; a pointer to a notes file is not enough.
 2. Ask reviewers one question: does this break the done-when list, or make anything reachably worse than the base? Never ask an open "can any ...".
-3. Count a finding as Medium or worse only with a path that can happen: your own code writing that state, a named outside input, or a crash or restart point. A state no such path reaches is Low.
+3. Rate a finding Medium or higher only when you can name how it happens: your own code produces that state, a specific outside input causes it, or a crash or restart leaves it behind. If nothing can reach the state, it is Low.
 4. Sort every Medium or worse in writing, one line each, against the list and the base. Run the case on the base first. A gap the base also has does not block; log it as a follow-up.
 5. The second time a finding class returns (the same mechanism or invariant, not just the same broad topic), stop fixing case by case. Ask a fresh reviewer who gets only the goal, the done-when list and the owner's decisions, with no lane history. It answers one of three: **keep** (build one mechanism, or tests of the class where the rule lives), **change** (one redesign that deletes the second copy), or **split** (merge what passed a full review; the rest becomes the next lane).
 6. Past the budget, carry on only while each final review finds fewer blocking findings than the one before. At twice the budget, stop fixing: a fresh simplify review decides what to keep and what to cut. Merge the last head that passed a full final review and still meets the list. The rest continues as its own lane.
@@ -36,7 +36,7 @@ Why:
 - Two reviewers wrote their results into one scratch folder that both could read. The second review returned the same single finding, the same identifier and the same phrase as the first. It counted as an independent second opinion.
 - A later check of 67 reviewed rounds (141 High findings) confirmed that every result file was readable by every reviewer. In one round a reviewer's log says it read the other review "to cross-check" and then took over two High findings; both reviewers were credited with them. Of the 67 rounds, 45 were fix-check rounds, and their briefs carried earlier findings. One reviewer read others' results in 36 of 64 sessions.
 - The leak did not explain the agreement figures. All three reviewers found the same 31% of High findings in fresh first-look rounds (22 rounds, 70 findings) and in later rounds (45 rounds, 71 findings). Any ranking of the reviewers by their share of findings fell within a few points of error, so none was kept.
-- Agreement between reviewers is not recall. There was no answer key. "Any two reviewers find 88 to 90%" equals 100% minus the third reviewer's solo share, so it follows from the definition. A finding counted as "confirmed" when two reviewers found it (115 of 121), which is circular. Overlap also measures what reviewers all miss. Each reviewer found about a tenth of the High findings nobody else found; that is the reason to have several.
+- Agreement between reviewers is not recall. There was no answer key. "Any two reviewers find 88 to 90%" equals 100% minus the third reviewer's solo share, so it follows from the definition. A finding counted as "confirmed" when two reviewers found it (115 of 121 High findings, after matching the same finding across reviewers), which is circular. Overlap also measures what reviewers all miss. Each reviewer found about a tenth of the High findings nobody else found; that is the reason to have several.
 
 How:
 
@@ -63,8 +63,8 @@ Why:
 
 How:
 
-1. **Count.** The summary prints a test count. A count below the last known count is a failure. A retried failure shows in the summary.
-2. **Check rows.** At least one check is registered, and every row is `pass` or `skipping` (a skip is fine only where the workflow is meant to skip, such as drafts). "No checks reported", or a non-zero exit from the watch, means not green. After you open a PR, wait in a bounded loop until rows exist.
+1. **Count.** The summary prints a test count. Compare it with the last count for the same gate or test set; a lower count is a failure (a targeted run is compared only with earlier runs of that same set). A retried failure shows in the summary.
+2. **Check rows.** At least one check is registered, and every row is `pass` or `skipping`. A skipped required check is never green for the head you are about to merge. A skip is acceptable only while the PR is still a draft; after you mark it ready, wait for a run on that head (the workflow needs the `ready_for_review` trigger, see [CI discipline](../hermes/coding-agent-operator.en.md#4-ci-discipline), item 5). "No checks reported", or a non-zero exit from the watch, means not green. After you open a PR, wait in a bounded loop until rows exist.
 3. **Fresh result.** Delete any old result or exit file as the first step. The waiter checks that the result file is newer than the run start and that the log names this commit.
 4. **Pinned commit and tree.** Record the commit and `git status --porcelain` at the start. Refuse a green if either differs at the end. Pin the merge to the head, after the checks are read.
 5. **Same steps as CI.** The local gate runs every step of CI's test job, such as lint and type checks, not only the tests. Best, CI calls the same script, so there is one list. A gate that was green on tests while CI's lint failed cost another full run after three reviews.
@@ -104,7 +104,7 @@ Why:
 
 How:
 
-1. For a config or workflow file, the gate list is every test that reads it: `git grep -l <changed-file> -- '*.test.*'`, not a glob.
+1. For a config or workflow file, the gate list is every test that reads it: search every test path for the file's bare name, for example `git grep -lF ci.yml -- tests/ '*test*'`, not a glob. Adjust the paths to your repo's layout, and search by the bare file name because tests often build paths in pieces.
 2. Keep a named set of repo-wide guards (generated docs, size budgets, allowlists, fixture indexes). Every run includes it, including docs-only changes, rules-file edits and the coordinator's own commits. A builder runs it again after merging the base branch in, before reporting.
 3. When several green branches go out together, merge them first on an integration branch. Run the full suite once on the result. Main sees the result only when it is green.
 4. Prefer behaviour tests to tests that pin source text (`inspect.getsource`). Those break silently when the code moves.
@@ -118,7 +118,7 @@ How:
 - **Test each rule where it lives.** Unit tests sit next to the parser, reader or decision function that owns the rule, with named cases. Test an outside call (an API, a database, a file) at its connector: an answer, an error, a slow answer and a hang. Keep integration tests few and fast, one per plausible path.
 - **A bug gets a named test** on the unit that owns the rule it broke. A new test counts only after it has failed once on the code before the fix.
 - **No real timers in tests.** Inject the clock or use a zero timeout, unless the test is about real time itself.
-- **After fixing a job, run it once on the real host.** Green tests on the fix are not enough. Every new cron job or check gets a last-ran heartbeat that something else reads, and you trust it only after you have seen it go red on the broken state. The heartbeat for Hermes host jobs is in [Operations](../hermes/operations.en.md).
+- **After fixing a job, run it once on the real host.** Green tests on the fix are not enough. Every new cron job or check writes a last-ran stamp as the last step of a successful unit of work, and something outside the job reads it, so the stamp proves the work and not just the loop ([circuit breaker and heartbeat](../skills/runtime-automation-governance/SKILL.md#7-give-every-background-loop-a-circuit-breaker)). Trust it only after you have seen it go red on the broken state. The heartbeat for Hermes host jobs is in [Operations](../hermes/operations.en.md).
 - **Before removing a job, cron or file,** search every repository for readers of its name and output.
 
 ## 7. Five one-line traps

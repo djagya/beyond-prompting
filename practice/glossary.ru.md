@@ -46,6 +46,7 @@
 | timestamp | метка времени | |
 | circuit breaker | автоматический предохранитель | |
 | fixtures | тестовые данные | |
+| pytest fixture | фикстура pytest | код, а не данные |
 | shadow gate | теневой гейт | |
 | rollout, rollback | запуск в работу, откат | |
 | scope | границы, область действия | |

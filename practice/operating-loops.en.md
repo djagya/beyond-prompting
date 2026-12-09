@@ -77,7 +77,7 @@ Whatever its class, page a person when a failure stays stuck past a bound (about
 
 An expected, allowlisted failure prints `WARN` and exits 0. A red signal that people usually ignore teaches everyone to ignore exit codes. Background loops need a circuit breaker: after N consecutive failures they page instead of failing silently.
 
-The second time the same class of finding comes back, stop fixing case by case. Each fix that adds a retry for one failure shape leaves the next shape still raising alarms. Build one mechanism instead, or one whole-input test that also injects failed, slow and timed-out calls, and let that test hold the class.
+When the same class of finding comes back a second time, stop fixing case by case ([Tests, Gates and Reviews §1](tests-gates-and-reviews.en.md#1-give-review-rounds-a-finish-line), item 5). For failure states, build one whole-input test that also injects failed, slow and timed-out calls, and let it hold the class.
 
 Every verification [gate](glossary.en.md#gate) needs a negative control: run it once on a known-bad input and watch it fail. A gate that has never failed is unproven. One gate reported PASS for months because its script exited 0 before it reached the check.
 
