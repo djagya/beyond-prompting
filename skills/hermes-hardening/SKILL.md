@@ -181,7 +181,7 @@ For every control, record:
 - `pass`;
 - `partial`;
 - `fail`;
-- `not_applicable` with the cited fact that rules it out;
+- `not_applicable` (section G only) with the cited fact that rules it out;
 - `needs_decision`;
 - `unsupported` for the current platform/version.
 

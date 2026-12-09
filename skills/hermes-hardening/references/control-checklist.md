@@ -6,12 +6,12 @@ Use this checklist as an assessment surface, not as a script. For every control 
 - `partial` — present but incomplete or unverified;
 - `fail` — applicable and absent or ineffective;
 - `not_applicable` — only for section G, when its condition was read on the target and is false (see below);
-- `needs_decision` — owner choice required, or a needed fact cannot be read (see below);
+- `needs_decision` — owner choice required, or the fact that rules section G out or shows a risk absent cannot be read (see below);
 - `unsupported` — the current Hermes/platform version cannot provide it.
 
 ## When a control applies
 
-Every control applies, except section G. Section G applies when jobs can run: the `cronjob` tool or the scheduler is enabled, jobs exist, a gateway, messaging platform, API server or webhook is configured (running or not), or the agent can run commands or write files (terminal, code-execution, `browser_exec` or file-write tools, or an MCP server or plugin that offers them), because the shell can run `hermes cron create` and chat users can run `/cron`.
+Every control applies, except section G. Section G applies when jobs can run: the `cronjob` tool is enabled, jobs exist, a gateway, messaging platform, API server or webhook is configured (running or not), or the agent can run commands or write files (terminal, code-execution, `browser_exec` or file-write tools, or an MCP server or plugin that offers them), because the shell can run `hermes cron create` and chat users can run `/cron`.
 
 A control whose risk is read as absent on the target (for example, no remote MCP server is configured, so HRD-053 has nothing to check) is `pass` with that reading cited, not `not_applicable`.
 
@@ -52,7 +52,7 @@ Never record secret values. Evidence should identify the command, source, timest
 | HRD-022 | The agent-accessible secret store excludes unrelated personal/client/admin secrets. | Secret inventory names/counts only. A store dedicated to the agent still fails if it mixes agent credentials with personal, financial or admin items. |
 | HRD-023 | PII redaction/retention are decided for shared gateways. | Config and documented decision. |
 | HRD-024 | Offboarding removes credentials, pairing, service identities, and retained data. | Tested checklist or completed offboarding evidence. |
-| HRD-025 | Assessment does not persist hostile or unreviewed content into long-term memory. | `memory.write_approval` decision (with its unattended-job consequence) or `memory` toolset omitted with no agent shell, plus before/after evidence. |
+| HRD-025 | Assessment does not persist hostile or unreviewed content into long-term memory. | `memory.write_approval` decision (with its unattended-job consequence) or `memory` toolset omitted, with no agent shell or file-write tool, plus before/after evidence. |
 | HRD-026 | Agent shells cannot obtain secrets beyond their purpose; no secret sits in a custom config key. | Probe from an agent shell (names only), remembering that local-backend children inherit the gateway's environment minus a built-in blocklist; `config.yaml` scan for literal credential shapes before any mirror/publish; webhook secrets as `${ENV}` interpolations; `.env` files mode `600`; provider-side scope. |
 | HRD-027 | When an external secret manager is configured, its budget, caching and failure fallback are designed. Backup credentials are not mounted into the agent. | Cache TTL of hours in every home, grouped reads with one shared backoff marker, last-good values kept on a throttled re-pull, cache-only mode for agent shells where the build supports it, budget health row, restarts/upgrades refused while the budget is spent; mount inventory. |
 
