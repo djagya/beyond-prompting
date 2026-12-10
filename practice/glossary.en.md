@@ -34,6 +34,14 @@ A short written state that lets the next owner continue without your context: wh
 
 The one agent that owns a task's outcome. It plans, integrates, keeps outside authority and verifies the final result. One controller is enough for most work; see [Single Agent by Default](../readings/single-agent-by-default.en.md).
 
+## Done-when list
+
+Three to six lines written before the first review round: the named cases, plus the hard limits that bound the rest. A finding blocks only if the change breaks that list or is reachably worse than the base. See [Tests, Gates and Reviews §1](tests-gates-and-reviews.en.md#1-give-review-rounds-a-finish-line).
+
+## Fix check
+
+A review round whose job is to confirm that listed findings are closed. Its brief names those findings, so it is not an independent review. See [Tests, Gates and Reviews §2](tests-gates-and-reviews.en.md#2-lock-reviewers-out-of-each-others-results).
+
 ## Fork build
 
 The build of [Danil's Hermes fork](../hermes/fork.en.md) that the reference deployment runs. Text marked "on the fork build used here" may not hold on stock upstream Hermes.
