@@ -27,6 +27,15 @@ State the invariants and the known edge cases. Do not dictate every keystroke to
 
 Match the task to the real limits: network, storage, tools, authentication, runtime and output. Do not match it to a role label. Before you commission a large collection or integration, run a safe probe of the critical path.
 
+Probe for usefulness and real input shapes too, before you harden anything. Review rounds bound the number of fixes, not their value. Before round one of a build:
+
+- run a newcomer trial on a stub or demo with real inputs that a user can actually obtain;
+- for every input, say how a user other than the owner gets it, or that they cannot;
+- list each open design decision as decided by the owner or defaulted, and put the defaulted ones to the owner;
+- probe each read shape on the live system, and print values on several real rows, not only key names. Then make the fakes reproduce those shapes.
+
+Before the final rounds, ask whether each part is worth its lines to a user, not only whether it is correct. One open-source tool went through 21 build and review rounds before anyone asked. A newcomer trial then found that its core already existed elsewhere, that the part nobody else offered was small, that an audit could not fire on the default input format, and that nobody but the owner could feed it data. The one design decision about data readers had been defaulted without asking the owner, and that default removed the piece that made the tool usable. In another project, ten review rounds passed an import that stopped itself on its first live trial, because the fake service never produced two answer shapes the real one does. Reviewers cannot find what the fake never does.
+
 If a worker has no authenticated access, the authorized controller keeps that action and passes the worker a bounded result without secrets. Never hand over credentials or widen permissions for convenience. Keep each credential tied to its origin and pass it only through the native secret mechanism. Before you declare a blocker, look at the approved APIs and helpers you already have, at account access, and at routes that worked before. Keep the security boundaries. One failed browser or RPC path does not prove the outcome is impossible. Likewise, a signed-out browser does not prove an API route is unavailable, and a configured credential does not prove access works.
 
 Error text is part of the agent's interface, because the agent acts on the words it is given. Once a gate refusal was labelled as a permission popup. The agent retried for many hours and moved to new session names to get around it. Make every message name the real cause, the next action and when to stop. In the skill that consumes the message, escalate after two identical failures and keep one session name per task.
@@ -62,6 +71,12 @@ Define acceptance by three separate questions. Are the facts correct? Can the us
 
 A handoff names the source and version or the retrieval date, the scope tested, where the artifact is, what is uncertain, and who owns what remains. The controller verifies the claims that matter and returns the useful synthesis to the request that started the work. A task-status notification is not the result that was promised.
 
+A status report is a list of claims. Give each line its source, when you read it, whether the figure was measured or estimated, and the last step the item reached: decided, built, merged, deployed or effective. A merge is not a deployment, and a deployment is not a setting that takes effect. Before you send the report, re-check every line fresh against the record, not against your earlier summary. When the report drives a decision, have a second reader do the check.
+
+In one case a controller answered "what is left" after 38 tool calls. Asked to re-verify, it answered again after 27 more and corrected nine lines. The model, session, tools and data were the same; only the claim-by-claim check was new. The first answer had said nothing merged that day was live when four releases were, with no read-back on the host. It had called an estimated upper bound "measured" and conditional gains "settled", given a registry's state as the live state, and typed a time anchor from memory that was 20 minutes off. The lines had come from a compaction summary, decision texts and task titles, not from reading the record line by line. One wrong line went into a running builder's brief and cost three commits before the re-check. Older cases are the same shape: a rebuilt subsystem sat on a branch with 36 commits until the owner asked why the old problem persisted.
+
+A handoff is a status report that outlives the session. Build it from the record and audit it against the record: see [Operating Hermes with a Coding Agent §15](../hermes/coding-agent-operator.en.md#15-hand-work-over-in-one-file).
+
 An ambiguous outcome is unknown, not failed. Suppose a non-idempotent action (send, payment, publication, import, resource creation) timed out or lost its response. First look at the exact target, the provider receipt or the log. Repeat the action only when you have proof it was not applied, or when you use a documented idempotency key. Otherwise report a blocker with the evidence you collected.
 
 Do not repeat an unsafe action just to get fresher evidence. Reuse valid evidence for an unchanged exact candidate. Refresh facts that can change when the next decision depends on them. A request to prove a patch does not imply a deployment, purchase, send or negative write test.
@@ -75,7 +90,7 @@ For every component that manages itself (browser slots, background loops, sync j
 
 Whatever its class, page a person when a failure stays stuck past a bound (about 30 minutes). Keep failure history outside the component that fails: container logs vanish when the container is recreated, and the next investigation needs the timestamps.
 
-An expected, allowlisted failure prints `WARN` and exits 0. A red signal that people usually ignore teaches everyone to ignore exit codes. Background loops need a circuit breaker: after N consecutive failures they page instead of failing silently.
+An expected, allowlisted failure prints `WARN` and exits 0. A red signal that people usually ignore teaches everyone to ignore exit codes. Background loops need a circuit breaker: after N consecutive failures they page instead of failing silently. A heartbeat proves the work, not the loop, and an acknowledgement covers only its own failure; both rules, with the alert-path test, are in [Runtime Automation Governance §7 and §8](../skills/runtime-automation-governance/SKILL.md#7-give-every-background-loop-a-circuit-breaker).
 
 When the same class of finding comes back a second time, stop fixing case by case: each fix that adds a retry for one failure shape leaves the next shape still raising alarms ([Tests, Gates and Reviews §1](tests-gates-and-reviews.en.md#1-give-review-rounds-a-finish-line), item 5). For failure states, build one whole-input test that also injects failed, slow and timed-out calls, and let it hold the class.
 

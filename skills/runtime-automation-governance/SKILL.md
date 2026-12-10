@@ -5,7 +5,7 @@ license: MIT
 compatibility: Written against recent Hermes Agent cron, hooks and plugins in a Docker install with an s6-style supervisor; items specific to the fork build used here are marked. Scheduler details move between releases — verify on your build (scheduler source and CLI help) before relying on a default.
 metadata:
   author: Danil
-  version: "0.3.0"
+  version: "0.3.1"
   category: operations
   tags: hermes, cron, automation, scheduler, hooks, plugins, governance
 ---
@@ -132,6 +132,7 @@ A first manual run of a long job goes in the background with a completion notice
 ### 7. Give every background loop a circuit breaker
 
 - Count consecutive failures; after N, page through a channel a human reads, then keep paging at a bounded rate. A loop that fails silently for hours is the default outcome otherwise.
+- A heartbeat proves the work, not the loop. Write the stamp as the last step of a successful unit of work (the last item processed, the last delivery confirmed). A run that checked and found nothing pending is a successful unit (a change it consumed but failed to process must stay pending: keep a pending spool, see [cron pitfalls](references/cron-pitfalls.md)); a run that failed or hit a quota is not. Let a reader outside the loop alarm when the stamp is old. A loop that writes "alive" on a timer says nothing about the work. In one case such a loop kept writing every 10 minutes after the session that owned it had ended. In another the stamp stayed green for hours while three scheduled runs each hit a quota wall and did no work: a heartbeat that needs no model cannot show that the model can work. A heartbeat also proves the producer, not the consumer. A job that files work nobody is woken to read left verdicts unwritten for 5 to 7 hours.
 - An *expected* condition (nothing to do, upstream busy, known skip) prints `WARN` and exits 0. Reserve non-zero exits for real failures so a habitual red does not train people to ignore exit codes.
 - A restarting watchdog must honour a deliberate stop and alert rather than heal silently. One supervisor per process. Do not add an auto-restart watchdog for the gateway itself: a forced restart can kill it mid-write (a state-store corruption trigger), silent revivals hide a recurring fault, and it can revive a deliberately stopped container mid-repair. The install described here has none; the container restart policy covers hard exits and a wanted-down gateway is detected and recovered by a human. A supervisor "down" request is not a maintenance lock: before a serialized state mutation, inspect every restart source (scheduler watchdogs included), hold them, wait for a real graceful exit and re-prove the writer is stopped immediately before applying.
 - A stored job definition does not prove the scheduler comes back after a reboot; check the actual supervisor (container restart policy, s6 service, systemd unit) that starts it.
@@ -141,6 +142,8 @@ A first manual run of a long job goes in the background with a completion notice
 ### 8. Prove the alert path end to end
 
 Trigger a synthetic, harmless failure (a test job or a dry-run flag) and confirm the message lands in the intended channel. Read the delivery log: errors such as "chat not found" or a missing home channel mean alerts have been going nowhere. Re-test after any token, channel or profile change.
+
+An acknowledgement must not mute later, different failures. It either hands the failure to a named owner with a fix to make, or it expires, and it covers only the failure it was given for. In one case a job failed 456 times in a row over 7 days. Its incident was acknowledged early and 441 of the later failure notices were suppressed, so the job stayed red with nobody owning a fix. Keep failure text the same from run to run, so one fault is one incident: in the opposite case a hash of the error chain in the message opened 8 incidents and 8 pings for 9 failures. An alert needs a consumer that fixes things, not only a person's phone.
 
 ## Output
 

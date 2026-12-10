@@ -156,6 +156,10 @@ A source diff does not prove deployment. Deployment does not prove process fresh
 
 This distinction is especially important in long-running agents because their behavior persists across time and ownership boundaries.
 
+The same holds for the model. The configured model is the selected layer; the model that answered is the running one. Record which model actually answered each call, from the provider's receipt and not from your configuration. Make every fallback visible, with its reason, in the log and in the answer. For named work a fallback is an error, not a default. A review that must come from a given model family refuses to run rather than fall through to another one; which reviews need another family is in [Reviewing Other People's Repositories](../practice/reviewing-other-repos.en.md#3-two-independent-passes).
+
+An agent framework once switched to another model whenever a provider failed, and told nobody. The agent could not tell from inside which model it was. Over about seven months this happened about 20 times: work and prose went to a model the owner had excluded, and reviews labelled as one model family were answered by a cheaper model at least three times. The owner found out only by asking, five times. The fallback chain itself broke for a different cause each time: a list saved as a string, a wrong endpoint, an old refresh token, a tier field the next provider rejected (9 failures in one night). In a second setup the launcher fell through to the next model on every quota error. One model became the default builder by accident, with 33 or 34 builds in one day, and some reviews had to be discounted as self-reviews.
+
 ## 6. Treat external actions as transactions
 
 Any process that changes external state should distinguish at least:
@@ -211,6 +215,10 @@ Counts alone are weak evidence. The archive may contain the right number of file
 
 Evidence establishes recoverability; it does not itself authorize deletion. Confirm that the exact frozen set is covered by an explicit mandate before deleting it. Reproducible caches can use a proportionate recovery/rebuild path rather than this full archival protocol; preserve required authority and irreplaceable evidence.
 
+Approve concrete items, not a rule. A rule-shaped list ("everything inactive since March") shows the owner no names. Show each item with two independent signals next to it. A proxy signal such as a last-login date, a last commit or a last payment may build the candidate list, never the decision. Approval for a reversible step does not carry over to an irreversible one: read the list again before each irreversible step in a batch, such as the delete, even when an earlier approval seems to cover it. The irreversible batch acts on the item list the owner saw, not on a proxy signal recomputed later. Log the exact identifiers of everything a mutation touched, and write the reverse runbook before the destructive one runs.
+
+In one clean-up, a list of accounts to shut down was built from a single test, the last sign-in date. That date records only the last fresh password sign-in, and browsers stay signed in for weeks, so a person who worked every day looked inactive. The owner approved a rule-shaped list, not names. The account was deactivated, and the approval for "deactivate" was carried silently into "delete". The error surfaced three days later. The restore took about an hour and was mechanical only because every step's identifiers were in the run logs.
+
 ## 8. Put security boundaries outside the model
 
 A useful minimum assumption for tool-using agents is:
@@ -231,6 +239,10 @@ Real controls include:
 
 NIST’s work on agent hijacking shows why adaptive and repeated evaluation matters: one failed attack does not establish a reliable boundary.[5]
 
+Deny-lists fail open. A filter that decides "is this safe?" by listing bad shapes passes every wording nobody listed. A filter placed in front of another program's parser is a second parser that disagrees with the first, and each gap fails open. Prefer to allow plain, known shapes and refuse whatever you cannot read plainly. At a privilege boundary, build the command yourself from a closed grammar of allowed options, pass files as typed fields rather than caller-supplied paths, and keep the service's own configuration and programs read-only to it.
+
+In one project, two full reviews in a row found wrong results from a text gate that used deny-lists, and each fix round added the reviewers' wordings to the lists. A fresh reviewer then tried 30 new wordings, and 26 still gave a wrong result. That project's own sweep stayed green because it varied only the model's outputs, never the input wording. In another case an argument filter in front of a command-line tool let four bypasses through in four review steps in a row, each a spelling the tool's own parser accepted. The last one let a read overwrite a file that the service later ran as code. To test a gate like this, draw the input words from a list kept in the test, not from the code's own lists, and expect refusal outside a fixed vocabulary. Ask in the first round whether each classification is an allow-list (fails closed) or a deny-list (fails open).
+
 Simon Willison’s “lethal trifecta” provides a compact threat model: private data, untrusted content, and external communication become dangerous when combined in one agentic system.[6] OWASP’s AI Agent Security Cheat Sheet addresses related risks including prompt injection, tool abuse, excessive autonomy, sensitive-data exposure, and inadequate human oversight.[7]
 
 For mutable sources, attach the checked version or retrieval date, authority and applicability. Top-k retrieval absence does not prove absence from the corpus or establish the latest event; refresh decision-relevant current facts.
@@ -242,6 +254,8 @@ A long-running assistant should improve through skills, not through uncontrolled
 Use a separate store for each kind of continuity; the five stores are listed in [Beyond Prompting §7](beyond-prompting.en.md#7-turn-repeated-experience-into-skills).
 
 The always-loaded stores are the scarcest and the least forgiving. Identity, topology, and memory files each have a character cap, and overflow fails quietly: an identity file past its cap loses its middle, and a memory store past its limit keeps loading but refuses every new fact, with nothing louder than a log line; memory is also frozen at session start. Layer accordingly: identity and voice in the persona file, channel and ownership invariants in a compact topology file, only pre-lookup facts in memory, procedures in skills, and rich material in notes. A fact promoted into an always-loaded store displaces another one, so promotion should pass an explicit retention test and every store should be measured against its cap mechanically: identity and topology files before each deploy, which refuses on overflow, and memory in a regular health sweep. The practical layering, size guards, and sync rules are in [Identity, Memory and Context](../hermes/identity-memory-context.en.md).
+
+A rule in an always-loaded file does not stay followed by being written. In a trial, many new one-line rules were broken again within weeks. A rule that keeps breaking needs a check that runs, such as a hook, a test or a field in a template, and a test of the rule must use the real corrections people make. The measurement and the procedure are in [Weekly Learning Extraction](../practice/weekly-learning-extraction.en.md#verify-the-real-outcome).
 
 A skill grows through the loop in [Beyond Prompting §7](beyond-prompting.en.md#7-turn-repeated-experience-into-skills), from a real task to a tested and later corrected procedure. The skill should preserve the method’s essence rather than every historical incident. Its description must explain when to load it. Its verification should reflect the real outcome. If later work exposes a missing step or false assumption, patch the skill instead of merely remembering the embarrassment.
 

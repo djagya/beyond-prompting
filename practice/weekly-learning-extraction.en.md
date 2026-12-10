@@ -97,6 +97,10 @@ Use the narrowest proof that fits:
 
 A check that a source string exists proves only that the text exists. A fresh-context LLM canary proves behavior only in its own scenario. Neither is production acceptance. Report the checks you did not run and the blockers explicitly. Never count prepared tests as passed tests.
 
+A lesson that is only a line of text decays. After a lesson becomes a one-line rule in an always-loaded file, count its new breaks over the next two weeks from the same sources as the review. A rule that is broken twice moves to a check that runs: a hook, a test or a field in a brief template. Keep a line that nobody had an occasion to break, and re-read it later. In one trial, four of ten new one-line rules were broken at least twice within about two weeks (counted by one reader from incident titles, so a floor).
+
+To test a change to always-loaded text, replay probes built from the real corrections people made, weighted by how often each kind occurs. One probe set had about 20 of 30 probes on tone, which was about 6% of the owner's real corrections, while the largest class (37%) had one probe. Give the judge the same context as the agent. Require a stored case that fails without the change: a proposed rule replayed on three stored failures passed 0 of 3 and was not installed.
+
 By default, source locators belong in a private evidence report. When sharing is authorized, write a separate generic summary with no private locators, account identifiers or internal topology. Do not publish or save it automatically.
 
 ## Keep the useful lesson, not the whole week

@@ -154,7 +154,7 @@ Running:   <item> — what it waits on, how you will know
 Done:      <item> — evidence (commit, run, check output, read-back)
 ```
 
-Carry the *Needs you* list forward in every update until each item is cleared. A decision request buried in prose is a decision nobody makes. A *Done* item that changed a running system names its read-back, not just its merge.
+Carry the *Needs you* list forward in every update until each item is cleared. A decision request buried in prose is a decision nobody makes. A *Done* item that changed a running system names its read-back, not just its merge. Before you send it, re-check each line as a claim with its source and the last step it reached ([Operating Loops §6](../practice/operating-loops.en.md#6-keep-evidence-and-delivery-connected)).
 
 ## 9. Batch restarts; fix what the user sees
 
@@ -215,7 +215,9 @@ The portable rules for small changes, tests, gates and reviews have one home: [T
 
 ## 15. Hand work over in one file
 
-When a session ends with work left, or one agent hands a task to another, write one self-contained file for the receiving agent: the current state, the blocker, the exact next commands, and what not to touch. Keep it in the repo's ignored scratch area, not in a temporary folder that gets wiped. Write it fresh for each handover; don't append to an old one. The receiver re-checks every claim in it on the branch and host that will ship the change, whoever wrote it. Live state the earlier session may have left half-done (a running job, a stopped service) is checked before anything is built on it.
+When a session ends with work left, or one agent hands a task to another, write one self-contained file for the receiving agent: the current state, the blocker, the exact next commands, and what not to touch. Keep it in the repo's ignored scratch area, not in a temporary folder that gets wiped. Write it fresh for each handover; don't append to an old one. Build it from the record, not from the recent conversation: the open items on the task list, the decisions answered but not yet carried out, the jobs the session started or left running, and the owner's open asks and offers. A file written from the last few hours of talk drops what came earlier. Copy the full text of any choice the owner has not yet answered (what each option does, cost, your recommendation) into the file, and never point back to chat the next session cannot see. Before you hand over, audit the file against the record: mark each item in it done, tracked, lost or moot, and add what is lost. For a long session, read its transcript in slices for this. The receiver re-checks every claim in it on the branch and host that will ship the change, whoever wrote it. Live state the earlier session may have left half-done (a running job, a stopped service) is checked before anything is built on it.
+
+A handoff for a very long session once left out finished work that came after its main thread, and several jobs the session had left "running". An audit that read the transcript in slices against the task list and the main branch found 28 items that both the handoff and the task list had missed. They included an owner-approved setting never applied, a high-impact risk with no decision posted, a live unattended job whose security check never ran, and six checks promised "after the release" that lived only on a results page. In another case a handoff kept one-line labels for three options the owner had been offered, and "I reminded the owner" in place of the options. The resumed session passed the thin version on, and the owner had to ask again.
 
 ## Session contract (paste into your coding agent)
 
