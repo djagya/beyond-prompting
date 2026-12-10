@@ -2,12 +2,20 @@
 
 Use this checklist as an assessment surface, not as a script. For every control record one status:
 
-- `pass` — current evidence demonstrates the control;
+- `pass` — current evidence demonstrates the control, or the risk was read as absent (see below);
 - `partial` — present but incomplete or unverified;
 - `fail` — applicable and absent or ineffective;
-- `not_applicable` — justified by the deployment model;
-- `needs_decision` — owner choice required;
+- `not_applicable` — only for section G, when its condition was read on the target and is false (see below);
+- `needs_decision` — owner choice required, or the fact that rules section G out or shows a risk absent cannot be read (see below);
 - `unsupported` — the current Hermes/platform version cannot provide it.
+
+## When a control applies
+
+Every control applies, except section G. Section G applies when jobs can run: the `cronjob` tool is enabled, jobs exist, a gateway, messaging platform, API server or webhook is configured (running or not), or the agent can run commands or write files (terminal, code-execution, `browser_exec` or file-write tools, or an MCP server or plugin that offers them), because the shell can run `hermes cron create` and chat users can run `/cron`.
+
+A control whose risk is read as absent on the target (for example, no remote MCP server is configured, so HRD-053 has nothing to check) is `pass` with that reading cited, not `not_applicable`.
+
+Both routes need the fact, read on the target and cited in the evidence: the one that rules section G out, or the one that shows the risk is absent. Count what is configured or enabled, not only what is running or bound now: a stopped gateway whose config enables a platform still has that platform's risk. When the assessor cannot read that fact (no access, ambiguous output, outside the mandate, such as a second Hermes home the mandate does not cover), the control is `needs_decision`, and the evidence says what could not be read and why. It is never `pass` or `not_applicable`. "No sign of it" is not a reading: look in the place the fact lives, or say you did not.
 
 Never record secret values. Evidence should identify the command, source, timestamp, and decision-relevant result.
 
@@ -21,12 +29,13 @@ Never record secret values. Evidence should identify the command, source, timest
 | HRD-004 | Restore was exercised on an isolated target without touching the live gateway/home. | Restore log plus functional acceptance result; gateway/import preconditions verified. |
 | HRD-005 | Rollback and owner access survive proposed changes. | Tested recovery route; no reliance on the agent being repaired. |
 | HRD-006 | Assessment runtime writes are separated from the target and explicitly accounted for. | Evidence-workspace path; pre/post target snapshot; session/log/cache/checkpoint/output-capture locations. |
+| HRD-066 | State-store backups are verified copies and scratch stays out of the data home. | Database copied with the image's own engine, not host SQLite; integrity check of the staged copy, with no known-good tag on failure; encrypted off-site copy with bounded retention and freshness alert; separately mounted roots listed; exclusion list plus test; archive-before-prune for session history. |
 
 ## B. Identity and isolation
 
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
-| HRD-010 | Gateway/service does not run as root. | Effective UID of the gateway process from host/runtime (an image entrypoint may start as root to remap UID, then drop); CLI access goes through a wrapper that runs as the runtime user, because a plain `docker exec` lands as root; no root-owned files in the data home. |
+| HRD-010 | Gateway/service does not run as root. | Effective UID of every Hermes service process from host/runtime (an image entrypoint may start as root to remap UID, then drop); CLI access goes through a wrapper that runs as the runtime user, because a plain `docker exec` lands as root; no root-owned files in the data home. |
 | HRD-011 | Privileged and low-trust workloads use separate profiles and, where needed, separate OS/container identities. | Profile inventory and runtime mapping. |
 | HRD-012 | No two live agent processes write the same Hermes home. | Process/service inventory. |
 | HRD-013 | `terminal.cwd` is explicit for bounded profiles. | Resolved config plus real tool cwd. |
@@ -39,13 +48,13 @@ Never record secret values. Evidence should identify the command, source, timest
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
 | HRD-020 | Secret redaction is enabled. | `hermes config get security.redact_secrets`. |
-| HRD-021 | Credentials are per-purpose, scoped, revocable, and not stored in public/config prose. | Provider-side scope metadata; repository/history scan. A narrow-looking remote root or folder listing does not prove scoped access: check the provider console and test an out-of-scope denial. |
+| HRD-021 | Credentials are per-purpose, scoped, revocable, and not stored in public/config prose. | Provider-side scope metadata; repository/history scan. A narrow-looking remote root or folder listing does not prove scoped access: check the provider console and test an out-of-scope denial. A credential issued for one bounded task is revoked when the dependent outcome is confirmed complete, or earlier when the owner orders it (not at first use, not past the agreed lifetime), and local copies made for it are destroyed right after use. |
 | HRD-022 | The agent-accessible secret store excludes unrelated personal/client/admin secrets. | Secret inventory names/counts only. A store dedicated to the agent still fails if it mixes agent credentials with personal, financial or admin items. |
 | HRD-023 | PII redaction/retention are decided for shared gateways. | Config and documented decision. |
 | HRD-024 | Offboarding removes credentials, pairing, service identities, and retained data. | Tested checklist or completed offboarding evidence. |
-| HRD-025 | Assessment does not persist hostile or unreviewed content into long-term memory. | `memory.write_approval` decision (with its unattended-job consequence) or `memory` toolset omitted, plus before/after evidence. |
+| HRD-025 | Assessment does not persist hostile or unreviewed content into long-term memory. | `memory.write_approval` decision (with its unattended-job consequence) or `memory` toolset omitted, with no agent shell or file-write tool, plus before/after evidence. |
 | HRD-026 | Agent shells cannot obtain secrets beyond their purpose; no secret sits in a custom config key. | Probe from an agent shell (names only), remembering that local-backend children inherit the gateway's environment minus a built-in blocklist; `config.yaml` scan for literal credential shapes before any mirror/publish; webhook secrets as `${ENV}` interpolations; `.env` files mode `600`; provider-side scope. |
-| HRD-027 | External secret-manager budget, caching and failure fallback are designed; backup credentials are not mounted into the agent. | Cache TTL of hours in every home, grouped reads with one shared backoff marker, last-good values kept on a throttled re-pull, cache-only mode for agent shells where the build supports it, budget health row, restarts/upgrades refused while the budget is spent; mount inventory. |
+| HRD-027 | When an external secret manager is configured, its budget, caching and failure fallback are designed. Backup credentials are not mounted into the agent. | Cache TTL of hours in every home, grouped reads with one shared backoff marker, last-good values kept on a throttled re-pull, cache-only mode for agent shells where the build supports it, budget health row, restarts/upgrades refused while the budget is spent; mount inventory. |
 
 ## D. Tools, approvals, and write boundaries
 
@@ -55,7 +64,7 @@ Never record secret values. Evidence should identify the command, source, timest
 | HRD-031 | Interactive approval mode is `smart` or `manual`. | `hermes config get approvals.mode`. Do not make `manual` global without first separating low-trust ingestion from privileged work; unusable security gets bypassed. |
 | HRD-032 | Cron, one-shot and supported unattended API/webhook sessions fail closed. | `approvals.cron_mode=deny`, or an owner-recorded `approve` in a named home with the hardline floor and deny rules verified; `approvals.single_query_mode` and `approvals.unattended_mode` read back as `deny` (their default); effective `terminal.backend` per profile (container/sandbox backends skip dangerous-command checks); non-mutating `hermes approvals test` verdicts. Never execute a dangerous command to test denial. |
 | HRD-033 | YOLO is absent from services, aliases, and privileged automation. | Service unit/launcher inspection. |
-| HRD-034 | Permanent command allowlist is reviewed and narrow. | `command_allowlist` inspection; entries are approval classes, so record what each pre-approves in every session (the class `script execution via -e/-c flag` covers every interpreter one-liner); owner decision recorded for any class kept; approval-history review. |
+| HRD-034 | When the permanent `command_allowlist` has entries, they are reviewed and narrow. | `command_allowlist` inspection; entries are approval classes, so record what each pre-approves in every session (the class `script execution via -e/-c flag` covers every interpreter one-liner); owner decision recorded for any class kept; approval-history review. |
 | HRD-039 | Effective approval and write-gate policy is asserted after every deploy; list-valued keys have list type. | `hermes config get` per profile for `skills.write_approval=true`, `memory.write_approval=false`, `approvals.cron_mode` (the intended value per home), compared to intended values with the deploy failing on mismatch (an unreadable value is a retryable state, not a pass); whether any managed config seed is a lock or only a default on this build; type read-back. |
 | HRD-035 | Deterministic deny rules exist for prohibited actions when useful. | Config plus `hermes approvals test`; note that this is not a sandbox. |
 | HRD-036 | File-write safe roots and OS permissions match the workspace boundary. | Effective environment, deny tests, and terminal boundary analysis. |
@@ -82,7 +91,7 @@ Never record secret values. Evidence should identify the command, source, timest
 | HRD-050 | Every MCP/plugin/skill has an owner, source, version/update policy, and purpose. | Extension inventory. |
 | HRD-051 | MCP tools use explicit includes; resources/prompts are disabled unless needed. | Resolved MCP config and effective tool list. |
 | HRD-052 | Uncontrolled MCP servers are marked untrusted; real write restrictions exist at the credential/provider layer. | Permission metadata; denied write canary only on explicitly authorized disposable resources or non-mutating validation endpoints. Otherwise denial behavior is unverified. |
-| HRD-053 | TLS verification is enabled for remote MCPs. | Resolved config and connection test. |
+| HRD-053 | When remote MCP servers are configured, TLS verification is enabled for each. | Resolved config and connection test. |
 | HRD-054 | Shell hooks are explicitly reviewed and authorized. | Hook inventory and consent state. |
 | HRD-055 | Supply-chain audit runs after install/update/extension changes. | `hermes security audit` result and disposition. |
 | HRD-056 | Runtime dependency installation policy is explicit. | `security.allow_lazy_installs` plus provisioned dependency test. |
@@ -92,6 +101,8 @@ Never record secret values. Evidence should identify the command, source, timest
 
 ## G. Automation and state
 
+Applies when: jobs can run (see [When a control applies](#when-a-control-applies)).
+
 | ID | Control | Minimum evidence |
 | --- | --- | --- |
 | HRD-060 | Every autonomous job has a self-contained prompt or attached maintained skill. | Job read-back. |
@@ -100,7 +111,6 @@ Never record secret values. Evidence should identify the command, source, timest
 | HRD-063 | Stateful jobs use atomic state, overlap control, idempotency, and bounded retention. | State design plus repeated/interrupted canary. |
 | HRD-064 | Jobs are managed through supported Hermes commands/tools, not direct store edits. | Canonical owner and mutation path; `enabled_toolsets` (which `hermes cron edit` cannot set) edited atomically, alone, as the runtime user, with read-back; script jobs reference a basename under `$HERMES_HOME/scripts/` with one canonical source copy. |
 | HRD-065 | Execution history is monitored and failures reach an owner. | Recent `hermes cron runs`; end-to-end alert test to the real destination; circuit breaker on background loops; `cron.catch_up_missed` decided per home; jobs paused on purpose still paused. |
-| HRD-066 | State-store backups are verified copies and scratch stays out of the data home. | Database copied with the image's own engine, not host SQLite; integrity check of the staged copy, with no known-good tag on failure; encrypted off-site copy with bounded retention and freshness alert; separately mounted roots listed; exclusion list plus test; archive-before-prune for session history. |
 
 ## H. Verification and maintenance
 
